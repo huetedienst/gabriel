@@ -16,20 +16,22 @@ Project memory and operating guidelines for AI agents and contributors working i
    ```bash
    gh pr create --base main --head <branch-name> --title "..." --body "..."
    ```
-5. Merge the Pull Request into `main` (and delete the feature branch):
+5. Review the **live PR preview** automatically deployed by `.github/workflows/pages.yml` to **`https://huetedienst.github.io/gabriel/preview/`** (while production at `https://huetedienst.github.io/gabriel/` stays pinned to `main`).
+6. Merge the Pull Request into `main` (and delete the feature branch) once approved:
    ```bash
    gh pr merge <pr-number> --squash --delete-branch
    ```
-6. After merging to `main`, verify that the GitHub Pages `pages-build-deployment` workflow completes cleanly and that the live site serves the change.
-7. Sync local `main` back (`git checkout main && git pull --ff-only`).
+7. After merging to `main`, verify that the `Deploy GitHub Pages (Production & PR Preview)` workflow completes cleanly and that the live production URL serves the change.
+8. Sync local `main` back (`git checkout main && git pull --ff-only`).
 
 ---
 
 ## Project Overview
 
 - **Product:** Hütedienst Gabriel — **HAUS • TIER • STALL** online booking app for Manuela Gabriel (Ferien- & Alltagshilfe in Ennetmoos, Sarnen & Umgebung, NW/OW, Switzerland).
-- **Live URL:** https://huetedienst.github.io/gabriel/
-- **Hosting:** GitHub Pages (legacy branch deploy from `main`, root `/`, HTTPS enforced, `.nojekyll` enabled).
+- **Live Production URL:** https://huetedienst.github.io/gabriel/ (deployed from `main`)
+- **PR Preview URL:** https://huetedienst.github.io/gabriel/preview/ (automatically built for open PRs without touching production)
+- **Hosting:** GitHub Pages via GitHub Actions (`.github/workflows/pages.yml`, HTTPS enforced, `.nojekyll` enabled).
 - **Tech Stack:** Single-file static HTML + Tailwind CSS (via CDN) + Google Fonts (`Fraunces` display, `Plus Jakarta Sans` body) + vanilla JavaScript. No build pipeline or package manager is required.
 
 ## Repository Structure
