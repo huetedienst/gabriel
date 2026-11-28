@@ -4,7 +4,7 @@ Project memory and operating guidelines for AI agents and contributors working i
 
 ## Mandatory Git & Release Workflow
 
-**Never push directly to `main`. Every change must go through a Pull Request and be merged via PR.**
+**Never push directly to `main`. Everything ALWAYS goes to the preview page first for verification, and only later to `main` (production) via Pull Request merge.**
 
 1. Start from an up-to-date `main` branch and create a descriptive feature/fix branch (e.g., `feat/month-calendar`, `fix/slot-times`, `docs/agents-md`).
 2. Commit changes to the branch with a clear commit message.
@@ -16,8 +16,8 @@ Project memory and operating guidelines for AI agents and contributors working i
    ```bash
    gh pr create --base main --head <branch-name> --title "..." --body "..."
    ```
-5. Review the **live PR preview** automatically deployed by `.github/workflows/pages.yml` to **`https://huetedienst.github.io/gabriel/preview/`** (while production at `https://huetedienst.github.io/gabriel/` stays pinned to `main`).
-6. Merge the Pull Request into `main` (and delete the feature branch) once approved:
+5. **Verify on the Preview Page FIRST:** Wait for `.github/workflows/pages.yml` to deploy the PR automatically to **`https://huetedienst.github.io/gabriel/preview/`** (production at `https://huetedienst.github.io/gabriel/` remains untouched on `main`). Verify the preview URL and share it with the user before merging.
+6. **Promote to Main only after verification & approval:** Merge the Pull Request into `main` (and delete the feature branch):
    ```bash
    gh pr merge <pr-number> --squash --delete-branch
    ```
@@ -30,7 +30,7 @@ Project memory and operating guidelines for AI agents and contributors working i
 
 - **Product:** Hütedienst Gabriel — **HAUS • TIER • STALL** online booking app for Manuela Gabriel (Ferien- & Alltagshilfe in Ennetmoos, Sarnen & Umgebung, NW/OW, Switzerland).
 - **Live Production URL:** https://huetedienst.github.io/gabriel/ (deployed from `main`)
-- **PR Preview URL:** https://huetedienst.github.io/gabriel/preview/ (automatically built for open PRs without touching production)
+- **PR Preview URL:** https://huetedienst.github.io/gabriel/preview/ (automatically built for every open PR before merging to production)
 - **Hosting:** GitHub Pages via GitHub Actions (`.github/workflows/pages.yml`, HTTPS enforced, `.nojekyll` enabled).
 - **Tech Stack:** Single-file static HTML + Tailwind CSS (via CDN) + Google Fonts (`Fraunces` display, `Plus Jakarta Sans` body) + vanilla JavaScript. No build pipeline or package manager is required.
 
@@ -38,21 +38,32 @@ Project memory and operating guidelines for AI agents and contributors working i
 
 ```text
 .
-├── AGENTS.md           # Project memory & agent guidelines (this file)
-├── index.html          # Complete 4-step booking UI, calendar, .ics export & Host Admin modal
-├── .nojekyll           # Bypasses Jekyll processing on GitHub Pages
-├── readme.md           # Repository README
+├── AGENTS.md                   # Project memory & agent guidelines (this file)
+├── index.html                  # Complete 4-step multilingual booking UI, calendar, .ics export & Host Admin modal
+├── .nojekyll                   # Bypasses Jekyll processing on GitHub Pages
+├── .github/workflows/pages.yml # Production (main) & PR Preview (/preview/) GitHub Pages workflow
+├── readme.md                   # Repository README
 └── assets/
-    ├── logo.png        # Cropped transparent-background emblem (header, favicon, touch icon)
-    └── og-image.jpg    # 1200x630 Open Graph preview image for WhatsApp & social links
+    ├── logo.png                # Cropped transparent-background emblem (header, favicon, touch icon)
+    ├── og-image.jpg            # 1200x630 Open Graph preview image for WhatsApp & social links
+    ├── service-gruppe-a.webp   # Illustration for Gruppe A (light care & walks)
+    ├── service-gruppe-b.webp   # Illustration for Gruppe B (stable work & large animals)
+    ├── service-overnight.webp  # Illustration for overnight care
+    ├── section-addons.webp     # Editorial vignette for Add-ons section
+    └── section-zones.webp      # Editorial vignette for Location & Travel Zones section
 ```
 
 ## Key Domain & Implementation Conventions
 
-### Swiss German (`de-CH`) & Locale
-- Keep all user-facing copy in Swiss Standard German (`de-CH`): **use `ss`, never `ß`** (e.g., `giessen`, `Grüsse`, `Grosstiere`, `Strasse`).
-- Currency is **CHF** (`CHF 38/Std.`, `CHF 52/Std.`, `CHF 135`).
-- Dates use Swiss format (`DD.MM.YYYY`) and the calendar follows Swiss week order (**Monday–Sunday**: `Mo.`, `Di.`, `Mi.`, `Do.`, `Fr.`, `Sa.`, `So.`).
+### Multilingual Support (`DE` / `EN` / `FR` / `IT`) & Swiss Locale
+- Maintain all **4 languages** in `index.html`'s `I18N` dictionary:
+  - **`de` (`de-CH`, default):** Swiss Standard German — **use `ss`, never `ß`** (e.g., `giessen`, `Grüsse`, `Grosstiere`, `Strasse`).
+  - **`en`:** Clear, friendly English.
+  - **`fr` (`fr-CH`):** Natural Swiss French.
+  - **`it` (`it-CH`):** Natural Swiss Italian.
+- Whenever any user-facing text is added or edited, update all four language entries together.
+- Currency is always **CHF** (`CHF 38`, `CHF 52`, `CHF 135`).
+- Dates use Swiss format (`DD.MM.YYYY`) and the calendar follows Swiss week order (**Monday–Sunday**).
 
 ### Visual Design System
 Defined in `tailwind.config` inside `index.html`:
