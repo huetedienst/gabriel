@@ -606,6 +606,7 @@
 
           <div class="p-5 space-y-4 text-sm">
             <div class="space-y-1">
+              <div data-i18n="dossierSelectedService" class="text-[11px] font-semibold text-[#C9D6CA]">Gewählte Leistung</div>
               <div id="dossierServiceTitle" class="font-bold text-base text-white leading-snug"></div>
               <div id="dossierZoneLine" class="text-xs text-[#C9D6CA]"></div>
             </div>
@@ -877,6 +878,7 @@
         detailsToggle: 'Preisdetails',
 
         dossierTitle: 'Unverbindliche Anfrage',
+        dossierSelectedService: 'Gewählte Leistung',
         dossierBase: 'Grundleistung / Tag',
         dossierTravel: 'Anfahrt',
         dossierSubtotalDay: 'Grundleistung × Einsatztage',
@@ -1034,17 +1036,17 @@
 
         services: {
           group_a: {
-            name: 'Haus, Garten & Haustiere',
+            name: 'Haus · Garten · Haustiere',
             subtitle: 'Füttern, Kistchen/Käfige reinigen, Spaziergänge, Beschäftigung und Zuwendung, Fellpflege, einfache Medikamentengabe. Topf- und Gartenpflanzen giessen, Briefkasten leeren, Pakete versorgen, Lüften und Kontrollgänge.',
             infoPoints: [
-              'Gilt für Tiere im Haus sowie Spaziergänge (Aussenställe und Aussengehege fallen unter «Stall, Weide & Hoftiere»).',
+              'Gilt für Tiere im Haus sowie Spaziergänge (Aussenställe und Aussengehege fallen unter «Stall · Weide · Hoftiere»).',
               'Einfache Medikamentengabe (z. B. Tabletten, Tropfen) ausschliesslich nach Ihrer klaren Instruktion.',
               'Pflanzendienst umfasst Giessen sowie bei Bedarf reifes Gemüse abnehmen (kein Rasenmähen, Jäten oder Heckenschneiden).',
               'Auf Wunsch inkl. Sichtkontrolle von Aquarien, Storen bedienen, Kehricht bereitstellen sowie tägliches Foto-Update.'
             ]
           },
           group_b: {
-            name: 'Stall, Weide & Hoftiere',
+            name: 'Stall · Weide · Hoftiere',
             subtitle: 'Ausmisten, Einstreuen, Heu-/Wasserversorgung, Weidegang, Kontrollgänge, Fellpflege, Beschäftigung und Zuwendung sowie einfache Medikamentengabe in Stall und Aussengehege.',
             infoPoints: [
               'Gilt für Privat- und Kleinställe sowie Aussenställe und Aussengehege.',
@@ -1064,7 +1066,7 @@
         },
         zones: {
           included: {
-            name: 'Anfahrt inklusive',
+            name: 'Nahgebiet',
             detail: 'Alpnach, Buochs, Dallenwil, Ennetbürgen, Ennetmoos, Hergiswil, Kerns (Dorf), Oberdorf, Sarnen, Stans, Stansstad.'
           },
           extended: {
@@ -1145,6 +1147,7 @@
         detailsToggle: 'Breakdown',
 
         dossierTitle: 'Non-binding inquiry',
+        dossierSelectedService: 'Selected service',
         dossierBase: 'Base service / day',
         dossierTravel: 'Travel',
         dossierSubtotalDay: 'Base service × active days',
@@ -1302,17 +1305,17 @@
 
         services: {
           group_a: {
-            name: 'Home, Garden & Pets',
+            name: 'Home · Garden · Pets',
             subtitle: 'Feeding, cleaning litter boxes/cages, walks, play and attention, coat grooming, simple medication. Watering potted and garden plants, emptying mail, storing parcels, airing rooms, and checks.',
             infoPoints: [
-              'Applies to indoor pets and walks (outdoor stables and enclosures fall under "Stable, Pasture & Farm Animals").',
+              'Applies to indoor pets and walks (outdoor stables and enclosures fall under "Stable · Pasture · Farm Animals").',
               'Simple medication (e.g. tablets, drops) strictly according to your clear instructions.',
               'Plant service covers watering and harvesting ripe vegetables if needed (no lawn mowing, weeding, or hedge trimming).',
               'Optional visual check of aquariums, blinds, setting out waste, and daily photo updates.'
             ]
           },
           group_b: {
-            name: 'Stable, Pasture & Farm Animals',
+            name: 'Stable · Pasture · Farm Animals',
             subtitle: 'Mucking out, fresh bedding, hay/water supply, pasture turnout, routine checks, coat grooming, attention, and simple medication in stables and outdoor enclosures.',
             infoPoints: [
               'Applies to private and small stables as well as outdoor stables and enclosures.',
@@ -1332,7 +1335,7 @@
         },
         zones: {
           included: {
-            name: 'Travel included',
+            name: 'Local area',
             detail: 'Alpnach, Buochs, Dallenwil, Ennetbürgen, Ennetmoos, Hergiswil, Kerns (village), Oberdorf, Sarnen, Stans, Stansstad.'
           },
           extended: {
@@ -1414,6 +1417,7 @@
         detailsToggle: 'Dettagli',
 
         dossierTitle: 'Richiesta non vincolante',
+        dossierSelectedService: 'Servizio scelto',
         dossierBase: 'Servizio base / giorno',
         dossierTravel: 'Trasferta',
         dossierSubtotalDay: 'Servizio base × giorni attivi',
@@ -1571,17 +1575,17 @@
 
         services: {
           group_a: {
-            name: 'Casa, Giardino & Animali domestici',
+            name: 'Casa · Giardino · Animali domestici',
             subtitle: 'Pasti, pulizia lettiere/gabbie, passeggiate, gioco e attenzioni, cura del pelo, semplice somministrazione di farmaci. Annaffiare piante in vaso e giardino, ritirare posta e pacchi, arieggiare e giri di controllo.',
             infoPoints: [
-              'Vale per animali in casa e passeggiate (stalle esterne e recinti rientrano in «Stalla, Pascolo & Animali da cortile»).',
+              'Vale per animali in casa e passeggiate (stalle esterne e recinti rientrano in «Stalla · Pascolo · Animali da cortile»).',
               'Semplice somministrazione di farmaci (es. compresse, gocce) esclusivamente secondo le tue istruzioni chiare.',
               'Il servizio piante comprende irrigazione e, se necessario, raccolta di verdura matura (nessun taglio erba, diserbo o potatura siepi).',
               'Su richiesta incl. controllo visivo di acquari, tapparelle, preparazione rifiuti e aggiornamento fotografico quotidiano.'
             ]
           },
           group_b: {
-            name: 'Stalla, Pascolo & Animali da cortile',
+            name: 'Stalla · Pascolo · Animali da cortile',
             subtitle: 'Pulizia box, lettiera, fieno/acqua, pascolo, giri di controllo, cura del pelo, attenzioni e semplice somministrazione di farmaci in stalla e nei recinti esterni.',
             infoPoints: [
               'Vale per stalle private e piccole nonché stalle esterne e recinti esterni.',
@@ -1601,7 +1605,7 @@
         },
         zones: {
           included: {
-            name: 'Trasferta inclusa',
+            name: 'Zona locale',
             detail: 'Alpnach, Buochs, Dallenwil, Ennetbürgen, Ennetmoos, Hergiswil, Kerns (paese), Oberdorf, Sarnen, Stans, Stansstad.'
           },
           extended: {
