@@ -307,6 +307,45 @@
         font-size: 28px;
       }
     }
+
+    .service-card {
+      position: relative;
+      overflow: visible;
+      display: flex;
+      flex-direction: column;
+    }
+    .service-photo-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border-radius: 10px 10px 0 0;
+      background-color: var(--ground);
+    }
+    .service-photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .service-card-check {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      box-shadow: 0 2px 6px rgba(35, 30, 24, 0.2);
+    }
+    .service-card-body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 12px;
+    }
+    .service-card.is-active .service-card-body {
+      padding: 14px 15px 15px;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between pb-28 lg:pb-12 overflow-x-hidden">
@@ -1094,6 +1133,7 @@
         services: {
           group_a: {
             name: 'Haus · Garten · Haustiere',
+            imageAlt: 'Entspannte Katze neben Paket, Kräutertöpfen und Giesskanne vor einem modernen Hauseingang',
             subtitle: 'Füttern, Kistchen/Käfige reinigen, Spaziergänge, Beschäftigung und Zuwendung, Fellpflege, einfache Medikamentengabe. Topf- und Gartenpflanzen giessen, Briefkasten leeren, Pakete versorgen, Lüften und Kontrollgänge.',
             infoPoints: [
               'Gilt für Tiere im Haus sowie Spaziergänge (Aussenställe und Aussengehege fallen unter «Stall · Weide · Hoftiere»).',
@@ -1104,6 +1144,7 @@
           },
           group_b: {
             name: 'Stall · Weide · Hoftiere',
+            imageAlt: 'Ruhiges Pferd an einer gepflegten, modernen Privatstall-Box mit Weide im Hintergrund',
             subtitle: 'Ausmisten, Einstreuen, Heu-/Wasserversorgung, Weidegang, Kontrollgänge, Fellpflege, Beschäftigung und Zuwendung sowie einfache Medikamentengabe in Stall und Aussengehege.',
             infoPoints: [
               'Gilt für Privat- und Kleinställe sowie Aussenställe und Aussengehege.',
@@ -1113,6 +1154,7 @@
           },
           overnight: {
             name: 'Übernachtung vor Ort',
+            imageAlt: 'Schlafender Hund auf einer Decke in einem modernen Wohnzimmer bei warmem Lampenlicht am Abend',
             subtitle: 'Präsenz über Nacht in Ihrem Zuhause inkl. Abend-/Morgenversorgung und Kontrollgänge. Ausschliesslich nach vorgängigem Kennenlernen und individueller Absprache.',
             infoPoints: [
               'Buchung und definitiver Preis ausschliesslich nach persönlichem Kennenlernen vor Ort (Schlüsselübergabe, Ablauf, Notfallkontakte) und individueller Absprache.',
@@ -1363,6 +1405,7 @@
         services: {
           group_a: {
             name: 'Home · Garden · Pets',
+            imageAlt: 'Relaxed cat next to a parcel, herb pots, and watering can in front of a modern house entrance',
             subtitle: 'Feeding, cleaning litter boxes/cages, walks, play and attention, coat grooming, simple medication. Watering potted and garden plants, emptying mail, storing parcels, airing rooms, and checks.',
             infoPoints: [
               'Applies to indoor pets and walks (outdoor stables and enclosures fall under "Stable · Pasture · Farm Animals").',
@@ -1373,6 +1416,7 @@
           },
           group_b: {
             name: 'Stable · Pasture · Farm Animals',
+            imageAlt: 'Calm horse next to a well-kept modern private stable box with pasture in the background',
             subtitle: 'Mucking out, fresh bedding, hay/water supply, pasture turnout, routine checks, coat grooming, attention, and simple medication in stables and outdoor enclosures.',
             infoPoints: [
               'Applies to private and small stables as well as outdoor stables and enclosures.',
@@ -1382,6 +1426,7 @@
           },
           overnight: {
             name: 'Overnight on-site stay',
+            imageAlt: 'Sleeping dog on a blanket in a modern living room under warm evening lamplight',
             subtitle: 'Overnight presence in your home incl. evening/morning feeding and checks. Strictly after a prior meet-and-greet and individual agreement.',
             infoPoints: [
               'Booking and final price strictly after a personal on-site meet-and-greet (key handover, routines, emergency contacts) and individual agreement.',
@@ -1633,6 +1678,7 @@
         services: {
           group_a: {
             name: 'Casa · Giardino · Animali domestici',
+            imageAlt: 'Gatto rilassato accanto a un pacco, vasi di erbe aromatiche e annaffiatoio davanti a un moderno ingresso di casa',
             subtitle: 'Pasti, pulizia lettiere/gabbie, passeggiate, gioco e attenzioni, cura del pelo, semplice somministrazione di farmaci. Annaffiare piante in vaso e giardino, ritirare posta e pacchi, arieggiare e giri di controllo.',
             infoPoints: [
               'Vale per animali in casa e passeggiate (stalle esterne e recinti rientrano in «Stalla · Pascolo · Animali da cortile»).',
@@ -1643,6 +1689,7 @@
           },
           group_b: {
             name: 'Stalla · Pascolo · Animali da cortile',
+            imageAlt: 'Cavallo tranquillo vicino a un moderno box di scuderia privata curato con pascolo sullo sfondo',
             subtitle: 'Pulizia box, lettiera, fieno/acqua, pascolo, giri di controllo, cura del pelo, attenzioni e semplice somministrazione di farmaci in stalla e nei recinti esterni.',
             infoPoints: [
               'Vale per stalle private e piccole nonché stalle esterne e recinti esterni.',
@@ -1652,6 +1699,7 @@
           },
           overnight: {
             name: 'Pernottamento sul posto',
+            imageAlt: 'Cane che dorme su una coperta in un moderno soggiorno alla calda luce serale della lampada',
             subtitle: 'Presenza notturna a casa tua incl. pasti serali/mattutini e giri di controllo. Esclusivamente previo incontro conoscitivo e accordo individuale.',
             infoPoints: [
               'Prenotazione e prezzo definitivo esclusivamente dopo incontro conoscitivo personale sul posto (consegna chiavi, routine, contatti d’emergenza) e accordo individuale.',
@@ -1720,7 +1768,7 @@
         defaultHours: 1,
         minHours: 1,
         maxHours: 4,
-        image: 'assets/service-gruppe-a.webp'
+        image: 'assets/service-haus-garten.webp'
       },
       {
         id: 'group_b',
@@ -1729,7 +1777,7 @@
         defaultHours: 1,
         minHours: 1,
         maxHours: 4,
-        image: 'assets/service-gruppe-b.webp'
+        image: 'assets/service-stall-weide.webp'
       },
       {
         id: 'overnight',
@@ -1739,7 +1787,7 @@
         minHours: 10,
         maxHours: 14,
         presets: [12],
-        image: 'assets/service-overnight.webp'
+        image: 'assets/service-uebernachtung.webp'
       }
     ];
 
@@ -2482,39 +2530,39 @@
           : t('unitPerHour');
 
         return `
-          <div role="button" tabindex="0" onclick="selectService('${s.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectService('${s.id}');}" aria-pressed="${active}" class="group rounded-xl text-left flex flex-col justify-between gap-3 transition bg-sheet cursor-pointer ${
+          <div role="button" tabindex="0" onclick="selectService('${s.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectService('${s.id}');}" aria-pressed="${active}" class="service-card group rounded-xl text-left transition bg-sheet cursor-pointer ${
             active
-              ? 'border-2 border-pine p-[15px] shadow-[0_4px_14px_rgba(30,55,41,0.08)]'
-              : 'border border-stoneRule p-4 hover:border-pine/55'
+              ? 'is-active border-2 border-pine shadow-[0_4px_14px_rgba(30,55,41,0.08)]'
+              : 'border border-stoneRule hover:border-pine/55'
           }">
-            <div class="w-full">
-              <div class="flex items-center justify-between gap-2 mb-2.5">
-                <span aria-hidden="true"></span>
-                <span class="w-5 h-5 rounded-full flex items-center justify-center transition ${
-                  active ? 'bg-pine text-white' : 'border border-stoneRule bg-sheet text-transparent'
-                }">${CHECK_SVG}</span>
-              </div>
-
-              <div class="w-full h-32 sm:h-36 flex items-center justify-center p-1 mb-3 overflow-hidden">
-                <img
-                  src="${s.image}"
-                  alt="${copy.name}"
-                  class="w-full h-full object-contain illustration-blend"
-                />
-              </div>
-
-              <div class="font-bold text-base text-timber leading-snug">${copy.name}</div>
-              <p class="text-xs sm:text-[13px] text-slateMoss mt-1.5 leading-relaxed">${copy.subtitle}</p>
-              <div>
-                <button type="button" class="info-trigger-btn" data-card-info="${s.id}" aria-expanded="false" onclick="event.stopPropagation(); toggleCardInfoPopover('${s.id}', this)" onkeydown="event.stopPropagation();">
-                  ${INFO_ICON_SVG}<span>${t('moreInfoLabel')}</span>
-                </button>
-              </div>
+            <div class="service-photo-wrap">
+              <img
+                src="${s.image}"
+                alt="${escapeHTML(copy.imageAlt || copy.name)}"
+                loading="lazy"
+                decoding="async"
+                class="service-photo-img"
+              />
+              <span class="service-card-check w-5 h-5 rounded-full flex items-center justify-center transition ${
+                active ? 'bg-pine text-white' : 'border border-stoneRule bg-sheet text-transparent'
+              }">${CHECK_SVG}</span>
             </div>
 
-            <div class="pt-3 mt-1 border-t border-stoneRule/80 flex items-baseline justify-between gap-2 w-full tabular">
-              <span class="text-xs text-slateMoss">${unitDisplay}</span>
-              <span class="font-bold text-base text-timber">${priceDisplay}</span>
+            <div class="service-card-body">
+              <div>
+                <div class="font-bold text-base text-timber leading-snug">${copy.name}</div>
+                <p class="text-xs sm:text-[13px] text-slateMoss mt-1.5 leading-relaxed">${copy.subtitle}</p>
+                <div>
+                  <button type="button" class="info-trigger-btn" data-card-info="${s.id}" aria-expanded="false" onclick="event.stopPropagation(); toggleCardInfoPopover('${s.id}', this)" onkeydown="event.stopPropagation();">
+                    ${INFO_ICON_SVG}<span>${t('moreInfoLabel')}</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="pt-3 mt-1 border-t border-stoneRule/80 flex items-baseline justify-between gap-2 w-full tabular">
+                <span class="text-xs text-slateMoss">${unitDisplay}</span>
+                <span class="font-bold text-base text-timber">${priceDisplay}</span>
+              </div>
             </div>
           </div>
         `;
