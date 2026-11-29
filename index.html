@@ -598,7 +598,7 @@
     <section aria-labelledby="trustSectionTitle" class="bg-sheet rounded-xl border border-stoneRule p-5 sm:p-7">
       <div class="max-w-2xl mb-5">
         <h2 id="trustSectionTitle" data-i18n="trustTitle" class="font-display font-bold text-lg sm:text-xl text-timber">
-          Persönlich &amp; verlässlich: So läuft Ihre Betreuung mit Manuela Gabriel ab
+          Persönlich &amp; verlässlich: So läuft Ihr Einsatz mit Manuela Gabriel ab
         </h2>
         <p data-i18n="trustIntro" class="text-xs sm:text-sm text-slateMoss mt-1 leading-relaxed">
           Ob Haustiere, Hauspflanzen oder Stallarbeit — Sie übergeben Ihr Zuhause in ruhige, erfahrene Hände aus der Region Nid- und Obwalden.
@@ -632,7 +632,7 @@
             <span data-i18n="trustStep3Title">Sorgfältige Pflege &amp; Update</span>
           </div>
           <p data-i18n="trustStep3Body" class="text-xs sm:text-[13px] text-slateMoss leading-relaxed">
-            Ihre Tiere, Pflanzen und Ställe werden zuverlässig wie besprochen betreut — auf Wunsch mit täglichem kurzen Foto-Gruss per WhatsApp.
+            Ihre Tiere, Pflanzen und Ställe werden zuverlässig wie besprochen versorgt — auf Wunsch mit täglichem kurzen Foto-Gruss per WhatsApp.
           </p>
         </div>
       </div>
@@ -727,7 +727,7 @@
         <div class="pt-3 border-t border-stoneRule">
           <div data-i18n="impressumPrivacyTitle" class="font-bold text-timber mb-1">Datenschutz (Schweizer nDSG)</div>
           <p data-i18n="impressumPrivacyBody">
-            Ihre im Anfrageformular eingegebenen Kontaktdaten und Betreuungshinweise werden ausschliesslich zur Prüfung Ihrer Terminanfrage, zur Kontaktaufnahme und zur Durchführung der vereinbarten Betreuung verwendet und nicht an Dritte zu Werbezwecken weitergegeben.
+            Ihre im Anfrageformular eingegebenen Kontaktdaten und Einsatzhinweise werden ausschliesslich zur Prüfung Ihrer Terminanfrage, zur Kontaktaufnahme und zur Durchführung des vereinbarten Dienstes verwendet und nicht an Dritte zu Werbezwecken weitergegeben.
           </p>
         </div>
       </div>
@@ -820,7 +820,7 @@
         step2Title: 'Zeitraum und Uhrzeit wählen',
         step2Subtitle: 'Schritt 2 von 3 · Start- & Enddatum im Kalender markieren',
         step3Title: 'Angaben zu Tier, Haus & Kontakt',
-        step3Subtitle: 'Schritt 3 von 3 · Persönliche Hinweise für die Betreuung',
+        step3Subtitle: 'Schritt 3 von 3 · Persönliche Hinweise für den Einsatz',
         step4Title: 'Buchungsanfrage bereit',
         step4Subtitle: 'Automatisch ans Formular gesendet · E-Mail, WhatsApp & Kalender bereit',
 
@@ -838,7 +838,10 @@
         dossierNoObligation: 'Unverbindliche Anfrage · Zahlung erst nach persönlicher Bestätigung',
 
         unitPerHour: 'Stundensatz',
-        unitPerNight: 'pro Nacht',
+        unitPerNight: 'auf Anfrage',
+        priceFrom: 'ab {amount}',
+        priceFromOnRequest: 'ab {amount} (auf Anfrage)',
+        onRequestSuffix: '(auf Anfrage)',
         perHourShort: '/Std.',
         hourShort: 'Std.',
         perDay: '/ Tag',
@@ -850,10 +853,10 @@
         activeDayPlural: 'Einsatztage',
 
         hoursTitle: 'Gewünschte Einsatzdauer pro Tag',
-        hoursSubtitle: 'Wählen Sie die Stunden für {badge} (CHF {rate} / Stunde)',
-        overnightTitle: 'Übernachtungs-Betreuung vor Ort',
-        overnightSubtitle: 'Anwesenheit über Nacht (ca. 19:00 bis 07:00 Uhr), damit Ihr Hund nicht allein bleibt',
-        overnightPill: 'Pauschale CHF {rate} pro Nacht (inkl. Abend- & Morgenbetreuung)',
+        hoursSubtitle: 'Wählen Sie die Stunden für {service} (CHF {rate} / Stunde)',
+        overnightTitle: 'Übernachtung vor Ort',
+        overnightSubtitle: 'Präsenz über Nacht in Ihrem Zuhause (ca. 19:00 bis 07:00 Uhr, nur auf Anfrage)',
+        overnightPill: 'ab CHF {rate} pro Nacht (auf Anfrage · definitiver Preis nach Kennenlernen und Absprache)',
 
         addonsHeading: 'Zusatzleistungen pro Besuch',
         addonsSubheading: 'Optional hinzubuchbar: Garten giessen, Medikamentengabe, Extrarunde oder tägliches Foto-Update.',
@@ -881,7 +884,7 @@
         skippedNoticePlural: '{count} Sperrtage im Zeitraum nicht verrechnet',
         mixedWeekdayHint: 'Hinweis: An Werktagen innerhalb des Zeitraums findet der Besuch automatisch nach Feierabend statt (ab {weekdayTime} Uhr).',
         timeFormat: '{time} Uhr',
-        overnightShort: 'Übernachtung',
+        overnightShort: 'Übernachtung vor Ort',
         recapSingle: 'Termin: {start} um {time} Uhr',
         recapRange: 'Zeitraum: {start} bis {end} · Start {time} Uhr',
         changeBtn: 'Ändern',
@@ -928,25 +931,25 @@
         copiedBtn: 'Kopiert',
         googleFormBtn: 'Vorausgefülltes Formular öffnen',
         gformSending: 'Wird gleichzeitig an das Google-Formular übermittelt…',
-        gformSent: 'Automatisch an Google-Formular (Betreuungsanfrage) übermittelt',
+        gformSent: 'Automatisch an das Google-Formular übermittelt',
         gformPending: 'Wird beim Öffnen von E-Mail oder WhatsApp automatisch ans Google-Formular gesendet',
         gformError: 'Direkt-Übermittlung blockiert · Bitte vorausgefülltes Formular nutzen',
         gformRetryBtn: 'Erneut senden',
         newBookingBtn: 'Weitere Buchung erfassen',
 
-        trustTitle: 'Persönlich & verlässlich: So läuft Ihre Betreuung mit Manuela Gabriel ab',
+        trustTitle: 'Persönlich & verlässlich: So läuft Ihr Einsatz mit Manuela Gabriel ab',
         trustIntro: 'Ob Haustiere, Hauspflanzen oder Stallarbeit — Sie übergeben Ihr Zuhause in ruhige, erfahrene Hände aus der Region Nid- und Obwalden.',
         trustStep1Title: 'Unverbindlich anfragen',
         trustStep1Body: 'Wählen Sie Leistung, Start- und Enddatum sowie Ihre Wünsche bequem online aus. Ich prüfe die Verfügbarkeit umgehend persönlich.',
         trustStep2Title: 'Kennenlernen vor Ort',
         trustStep2Body: 'Vor dem ersten Einsatz treffen wir uns in Ruhe bei Ihnen zu Hause oder im Stall für die Schlüsselübergabe, Fütterungsabläufe und Fragen.',
         trustStep3Title: 'Sorgfältige Pflege & Update',
-        trustStep3Body: 'Ihre Tiere, Pflanzen und Ställe werden zuverlässig wie besprochen betreut — auf Wunsch mit täglichem kurzen Foto-Gruss per WhatsApp.',
+        trustStep3Body: 'Ihre Tiere, Pflanzen und Ställe werden zuverlässig wie besprochen versorgt — auf Wunsch mit täglichem kurzen Foto-Gruss per WhatsApp.',
 
         impressumTitle: 'Kontakt, Impressum & Datenschutz',
         impressumRegion: 'Einsatzgebiet: Ennetmoos, Stans, Sarnen & Umgebung (NW / OW, Schweiz)',
         impressumPrivacyTitle: 'Datenschutz (Schweizer nDSG)',
-        impressumPrivacyBody: 'Ihre im Anfrageformular eingegebenen Kontaktdaten und Betreuungshinweise werden ausschliesslich zur Prüfung Ihrer Terminanfrage, zur Kontaktaufnahme und zur Durchführung der vereinbarten Betreuung verwendet und nicht an Dritte zu Werbezwecken weitergegeben.',
+        impressumPrivacyBody: 'Ihre im Anfrageformular eingegebenen Kontaktdaten und Einsatzhinweise werden ausschliesslich zur Prüfung Ihrer Terminanfrage, zur Kontaktaufnahme und zur Durchführung des vereinbarten Dienstes verwendet und nicht an Dritte zu Werbezwecken weitergegeben.',
 
         adminTitle: 'Host-Ansicht & Kalender-Sync (Manuela Gabriel)',
         adminSubtitle: 'Sperrtage verwalten, Anfragen bestätigen & Google Kalender verbinden',
@@ -976,19 +979,16 @@
 
         services: {
           group_a: {
-            badge: 'Gruppe A',
-            name: 'Leichte Betreuung & Spaziergänge',
-            subtitle: 'Katzen & Kleintiere füttern, Kistchen reinigen, Hunde ausführen / Gassi gehen, Pflanzen giessen & Briefkasten'
+            name: 'Haus, Garten & Haustiere',
+            subtitle: 'Hausdienst, Garten giessen und Tiere im Wohnbereich – z. B. Katzen, Hunde und Kleintiere füttern, Kistchen oder Käfige reinigen, Spaziergänge, einfache Pflege, Briefkasten, Lüften und Storen.'
           },
           group_b: {
-            badge: 'Gruppe B',
-            name: 'Stallarbeit & Grosstiere',
-            subtitle: 'Körperlich anspruchsvollere Hofarbeit: Stall ausmisten, Heu & Wasser, Pferde, Schafe oder Kühe versorgen'
+            name: 'Stall, Weide & Hoftiere',
+            subtitle: 'Privat- und Kleinställe sowie Aussengehege (max. 5 Tiere/Tag) – z. B. Pferde, Esel, Schafe, Ziegen, Rinder, Hühner oder Kaninchen draussen versorgen, ausmisten, Heu, Wasser, Weidegang und einfache Pflege.'
           },
           overnight: {
-            badge: 'Übernachtung',
-            name: 'Übernachtungs-Betreuung (Hund / Haus)',
-            subtitle: 'Anwesenheit über Nacht bei Ihrem Hund (oder im Haus), damit er nicht allein bleibt, inkl. Abend- & Morgenrunde'
+            name: 'Übernachtung vor Ort',
+            subtitle: 'Präsenz über Nacht in Ihrem Zuhause (nur auf Anfrage) – z. B. Abend- und Morgenversorgung der Tiere inkl. Spaziergänge sowie laufender Hausdienst. Definitiver Preis nach Kennenlernen und Absprache.'
           }
         },
         addons: {
@@ -1008,13 +1008,13 @@
           }
         },
         mail: {
-          subject: 'Buchungsanfrage Hütedienst Gabriel: {badge} – {range} ({client})',
+          subject: 'Buchungsanfrage Hütedienst Gabriel: {service} – {range} ({client})',
           greeting: 'Grüezi Frau Gabriel,',
-          intro: 'gerne möchte ich folgende Betreuung über Hütedienst Gabriel anfragen:',
+          intro: 'gerne möchte ich folgenden Einsatz über Hütedienst Gabriel anfragen:',
           secBooking: '--- BUCHUNGSDETAILS ({id}) ---',
           category: 'Kategorie',
           rate: 'Einsatzdauer & Tarif',
-          overnightRate: 'Übernachtungs-Pauschale (CHF {rate} / Nacht)',
+          overnightRate: 'ab CHF {rate} / Nacht (auf Anfrage · definitiver Preis nach Kennenlernen und Absprache)',
           hourlyRate: '{hours} pro Tag à CHF {rate}/Std. (= CHF {daily} / Tag)',
           addons: 'Zusatzleistungen',
           zone: 'Einsatzort & Anfahrt',
@@ -1036,9 +1036,9 @@
         },
         moreInfoLabel: 'Gut zu wissen',
         optionInfo: {
-          group_a: 'Ideal für Katzen, Kleintiere, Hunde und das Zuhause. Ich füttere Ihre Tiere, reinige das Katzenkistchen, gehe mit dem Hund spazieren, giesse Zimmer- oder Balkonpflanzen und leere den Briefkasten. Wählen Sie diese Option für alle leichteren Alltags- und Ferienaufgaben ohne schwere Stallarbeit.',
-          group_b: 'Für Höfe, Ställe und Grosstiere wie Pferde, Schafe, Ziegen oder Kühe. Dazu gehören körperlich anspruchsvollere Arbeiten wie Ausmisten, Einstreuen, Heu und Wasser auffüllen sowie das Füttern und Kontrollieren der Tiere auf der Weide oder im Stall.',
-          overnight: 'Ich übernachte direkt bei Ihnen zu Hause (ca. 19:00 bis 07:00 Uhr), damit Ihr Hund in seiner gewohnten Umgebung bleibt und nachts nicht allein ist. Eine entspannte Abendrunde, die Morgenrunde sowie Füttern sind in der Pauschale bereits inbegriffen.',
+          group_a: 'Ideal für Hausdienst, Garten und Tiere im Wohnbereich wie Katzen, Hunde und Kleintiere. Ich füttere Ihre Tiere, reinige Kistchen oder Käfige, übernehme Spaziergänge und einfache Pflege, giesse Garten und Pflanzen, leere den Briefkasten und kümmere mich um Lüften und Storen.',
+          group_b: 'Für Privat- und Kleinställe sowie Aussengehege bis maximal 5 Tiere pro Tag – zum Beispiel Pferde, Esel, Schafe, Ziegen, Rinder, Hühner oder Kaninchen draussen. Dazu gehören Versorgen, Ausmisten, Heu und Wasser, Weidegang sowie einfache Pflege.',
+          overnight: 'Präsenz über Nacht direkt in Ihrem Zuhause (ca. 19:00 bis 07:00 Uhr, nur auf Anfrage), inklusive Abend- und Morgenversorgung der Tiere mit Spaziergängen sowie laufendem Hausdienst. Richtpreis ab CHF 135 pro Nacht – der definitive Preis wird nach dem Kennenlernen und persönlicher Absprache festgelegt.',
           plants_extra: 'Wählen Sie dies, wenn neben normalen Zimmerpflanzen auch ein grösserer Garten, Hochbeete oder ein Gewächshaus gegossen werden sollen. So plane ich genügend Zeit für das sorgfältige Wässern ein.',
           meds: 'Für Tiere, die nach genauem Plan Tabletten, Tropfen, Salben oder Spezialfutter benötigen. Wir besprechen die genaue Dosierung vorab in Ruhe, damit alles zuverlässig klappt.',
           extra_walk: 'Eine zusätzliche Spazierrunde am Morgen oder Abend — ideal für bewegungsfreudige Hunde oder wenn Sie einen ganzen Tag unterwegs sind und Ihr Hund zweimal raus sollte.',
@@ -1090,7 +1090,10 @@
         dossierNoObligation: 'Non-binding inquiry · No payment until personal confirmation',
 
         unitPerHour: 'hourly rate',
-        unitPerNight: 'per night',
+        unitPerNight: 'on request',
+        priceFrom: 'from {amount}',
+        priceFromOnRequest: 'from {amount} (on request)',
+        onRequestSuffix: '(on request)',
         perHourShort: '/hr',
         hourShort: 'hrs',
         perDay: '/ day',
@@ -1102,10 +1105,10 @@
         activeDayPlural: 'care days',
 
         hoursTitle: 'Desired care duration per day',
-        hoursSubtitle: 'Choose how many hours per day for {badge} (CHF {rate} / hour)',
-        overnightTitle: 'Overnight on-site care',
-        overnightSubtitle: 'Overnight stay (approx. 19:00 to 07:00) so your dog is never left alone',
-        overnightPill: 'Flat rate CHF {rate} per night (incl. evening & morning walk)',
+        hoursSubtitle: 'Choose how many hours per day for {service} (CHF {rate} / hour)',
+        overnightTitle: 'Overnight on-site stay',
+        overnightSubtitle: 'Overnight presence in your home (approx. 19:00 to 07:00, on request only)',
+        overnightPill: 'from CHF {rate} per night (on request · final price after meet-and-greet and agreement)',
 
         addonsHeading: 'Optional add-ons per visit',
         addonsSubheading: 'Add extra help as needed: garden watering, medication, an extra walk, or daily WhatsApp photo updates.',
@@ -1133,7 +1136,7 @@
         skippedNoticePlural: '{count} blocked days excluded from total',
         mixedWeekdayHint: 'Note: On weekdays within your selected range, visits automatically take place after work (from {weekdayTime}).',
         timeFormat: '{time}',
-        overnightShort: 'Overnight',
+        overnightShort: 'Overnight on-site',
         recapSingle: 'Date: {start} at {time}',
         recapRange: 'Range: {start} to {end} · Start {time}',
         changeBtn: 'Edit',
@@ -1180,7 +1183,7 @@
         copiedBtn: 'Copied',
         googleFormBtn: 'Open prefilled Google Form',
         gformSending: 'Submitting to Google Form simultaneously…',
-        gformSent: 'Automatically submitted to Google Form (Betreuungsanfrage)',
+        gformSent: 'Automatically submitted to Google Form',
         gformPending: 'Will submit to Google Form automatically when you open email or WhatsApp',
         gformError: 'Direct sync blocked · Use prefilled Google Form button below',
         gformRetryBtn: 'Retry sync',
@@ -1228,19 +1231,16 @@
 
         services: {
           group_a: {
-            badge: 'Group A',
-            name: 'Light care & dog walks',
-            subtitle: 'Feeding cats & small pets, litter box care, dog walking, watering plants & collecting mail'
+            name: 'Home, Garden & Pets',
+            subtitle: 'Home service, garden watering, and indoor pets – e.g. feeding cats, dogs, and small pets, cleaning litter boxes or cages, walks, simple care, mail, airing rooms, and blinds.'
           },
           group_b: {
-            badge: 'Group B',
-            name: 'Stable work & large animals',
-            subtitle: 'Hands-on farm & stable care: mucking out stalls, hay & water, caring for horses, sheep, or cattle'
+            name: 'Stable, Pasture & Farm Animals',
+            subtitle: 'Private and small stables plus outdoor enclosures (max. 5 animals/day) – e.g. caring for horses, donkeys, sheep, goats, cattle, chickens, or outdoor rabbits, mucking out, hay, water, turnout, and simple care.'
           },
           overnight: {
-            badge: 'Overnight',
-            name: 'Overnight care (dog / home)',
-            subtitle: 'Overnight stay with your dog (or in your home) so they are never alone, incl. evening & morning walk'
+            name: 'Overnight on-site stay',
+            subtitle: 'Overnight presence in your home (on request only) – e.g. evening and morning animal care incl. walks plus ongoing home service. Final price after meet-and-greet and agreement.'
           }
         },
         addons: {
@@ -1260,13 +1260,13 @@
           }
         },
         mail: {
-          subject: 'Booking inquiry Hütedienst Gabriel: {badge} – {range} ({client})',
+          subject: 'Booking inquiry Hütedienst Gabriel: {service} – {range} ({client})',
           greeting: 'Hello Ms Gabriel,',
-          intro: 'I would like to request the following care via Hütedienst Gabriel:',
+          intro: 'I would like to request the following service via Hütedienst Gabriel:',
           secBooking: '--- BOOKING DETAILS ({id}) ---',
           category: 'Category',
           rate: 'Duration & rate',
-          overnightRate: 'Overnight flat rate (CHF {rate} / night)',
+          overnightRate: 'from CHF {rate} / night (on request · final price after meet-and-greet and agreement)',
           hourlyRate: '{hours} per day at CHF {rate}/hr (= CHF {daily} / day)',
           addons: 'Add-ons',
           zone: 'Location & travel',
@@ -1288,9 +1288,9 @@
         },
         moreInfoLabel: 'Good to know',
         optionInfo: {
-          group_a: 'Best for cats, small pets, dogs, and everyday home care. I feed your animals, clean litter boxes, walk your dog, water indoor or balcony plants, and collect the mail. Pick this option for light daily care without heavy barn or stable work.',
-          group_b: 'Made for farms, stables, and large animals like horses, sheep, goats, or cattle. This covers hands-on physical tasks such as mucking out stalls, fresh bedding, hay and water refills, plus feeding and checking on animals in the barn or pasture.',
-          overnight: 'I stay overnight right in your home (roughly 19:00 to 07:00) so your dog can sleep in their familiar place and never feel alone. A calm evening walk, morning walk, and feeding are already included in the flat nightly rate.',
+          group_a: 'Ideal for home service, garden watering, and indoor pets such as cats, dogs, and small animals. Includes feeding, cleaning litter boxes or cages, walks, simple care, collecting mail, airing rooms, and operating blinds.',
+          group_b: 'For private or small stables and outdoor enclosures (max. 5 animals per day) — such as horses, donkeys, sheep, goats, cattle, chickens, or outdoor rabbits. Covers feeding, mucking out, hay, water, turnout, and simple care.',
+          overnight: 'Overnight presence right in your home (approx. 19:00 to 07:00, on request only), including evening and morning animal care with walks plus ongoing home service. Indicative rate from CHF 135 per night — final price is agreed after a personal meet-and-greet.',
           plants_extra: 'Pick this if you have a larger outdoor garden, raised beds, or a greenhouse in addition to normal houseplants. It lets me schedule enough extra time to water everything thoroughly.',
           meds: 'For pets that need pills, drops, ointments, or a special medical diet on a set schedule. We go through the exact instructions together beforehand so every dose is given safely.',
           extra_walk: 'An extra walk in the morning or evening — great for energetic dogs or full days away when your dog needs a second outing.',
@@ -1343,7 +1343,10 @@
         dossierNoObligation: 'Richiesta non vincolante · Nessun pagamento prima della conferma',
 
         unitPerHour: 'tariffa oraria',
-        unitPerNight: 'a notte',
+        unitPerNight: 'su richiesta',
+        priceFrom: 'da {amount}',
+        priceFromOnRequest: 'da {amount} (su richiesta)',
+        onRequestSuffix: '(su richiesta)',
         perHourShort: '/ora',
         hourShort: 'ore',
         perDay: '/ giorno',
@@ -1355,10 +1358,10 @@
         activeDayPlural: 'giorni attivi',
 
         hoursTitle: 'Durata desiderata al giorno',
-        hoursSubtitle: 'Scegli quante ore al giorno per {badge} (CHF {rate} / ora)',
-        overnightTitle: 'Assistenza notturna sul posto',
-        overnightSubtitle: 'Presenza notturna (ca. 19:00 alle 07:00) affinché il tuo cane non resti mai solo',
-        overnightPill: 'Forfait CHF {rate} a notte (passeggiata serale e mattutina incluse)',
+        hoursSubtitle: 'Scegli quante ore al giorno per {service} (CHF {rate} / ora)',
+        overnightTitle: 'Pernottamento sul posto',
+        overnightSubtitle: 'Presenza notturna a casa tua (ca. 19:00 alle 07:00, solo su richiesta)',
+        overnightPill: 'da CHF {rate} a notte (su richiesta · prezzo definitivo dopo incontro e accordo)',
 
         addonsHeading: 'Servizi aggiuntivi per visita',
         addonsSubheading: 'Opzionali: irrigazione giardino, somministrazione farmaci, passeggiata extra o foto quotidiane su WhatsApp.',
@@ -1386,7 +1389,7 @@
         skippedNoticePlural: '{count} giorni bloccati esclusi dal totale',
         mixedWeekdayHint: 'Nota: nei giorni feriali inclusi nel periodo la visita avviene automaticamente dopo il lavoro (dalle {weekdayTime}).',
         timeFormat: 'ore {time}',
-        overnightShort: 'Pernottamento',
+        overnightShort: 'Pernottamento sul posto',
         recapSingle: 'Data: {start} alle {time}',
         recapRange: 'Periodo: {start} al {end} · Inizio {time}',
         changeBtn: 'Modifica',
@@ -1433,7 +1436,7 @@
         copiedBtn: 'Copiato',
         googleFormBtn: 'Apri Google Form precompilato',
         gformSending: 'Invio simultaneo a Google Form in corso…',
-        gformSent: 'Inviato automaticamente a Google Form (Betreuungsanfrage)',
+        gformSent: 'Inviato automaticamente a Google Form',
         gformPending: 'Verrà inviato automaticamente a Google Form all’apertura di e-mail o WhatsApp',
         gformError: 'Invio diretto bloccato · Usa il modulo precompilato qui sotto',
         gformRetryBtn: 'Riprova',
@@ -1481,19 +1484,16 @@
 
         services: {
           group_a: {
-            badge: 'Gruppo A',
-            name: 'Cura leggera & passeggiate',
-            subtitle: 'Dare da mangiare a gatti e piccoli animali, pulire la lettiera, portare a spasso i cani, annaffiare le piante e ritirare la posta'
+            name: 'Casa, Giardino & Animali domestici',
+            subtitle: 'Servizio casa, irrigazione giardino e animali domestici – es. nutrire gatti, cani e piccoli animali, pulire lettiere o gabbie, passeggiate, cure semplici, posta, arieggiare e tapparelle.'
           },
           group_b: {
-            badge: 'Gruppo B',
-            name: 'Lavori di stalla & grandi animali',
-            subtitle: 'Lavori agricoli più impegnativi: pulire i box, fieno e acqua, cura di cavalli, pecore o mucche'
+            name: 'Stalla, Pascolo & Animali da cortile',
+            subtitle: 'Stalle private o piccole e recinti esterni (max. 5 animali/giorno) – es. cura di cavalli, asini, pecore, capre, bovini, galline o conigli all’esterno, pulizia box, fieno, acqua, pascolo e cure semplici.'
           },
           overnight: {
-            badge: 'Pernottamento',
-            name: 'Assistenza notturna (cane / casa)',
-            subtitle: 'Presenza durante la notte con il tuo cane (o in casa) così non rimane solo, passeggiata serale e mattutina incluse'
+            name: 'Pernottamento sul posto',
+            subtitle: 'Presenza notturna a casa tua (solo su richiesta) – es. cura serale e mattutina degli animali incl. passeggiate e servizio casa. Prezzo definitivo dopo incontro conoscitivo e accordo.'
           }
         },
         addons: {
@@ -1513,13 +1513,13 @@
           }
         },
         mail: {
-          subject: 'Richiesta di custodia Hütedienst Gabriel: {badge} – {range} ({client})',
+          subject: 'Richiesta di servizio Hütedienst Gabriel: {service} – {range} ({client})',
           greeting: 'Gentile Signora Gabriel,',
           intro: 'desidero richiedere il seguente servizio tramite Hütedienst Gabriel:',
           secBooking: '--- DETTAGLI RICHIESTA ({id}) ---',
           category: 'Categoria',
           rate: 'Durata & tariffa',
-          overnightRate: 'Forfait notturno (CHF {rate} / notte)',
+          overnightRate: 'da CHF {rate} / notte (su richiesta · prezzo definitivo dopo incontro conoscitivo e accordo)',
           hourlyRate: '{hours} al giorno a CHF {rate}/ora (= CHF {daily} / giorno)',
           addons: 'Servizi aggiuntivi',
           zone: 'Luogo & trasferta',
@@ -1533,7 +1533,7 @@
           email: 'E-mail',
           address: 'Indirizzo / NPA',
           secNotes: '--- NOTE ANIMALI & CASA ---',
-          pets: 'Animale/i & nome(s)',
+          pets: 'Animale/i & nome/i',
           key: 'Consegna chiavi',
           notes: 'Note',
           icsNote: 'Nota: ho scaricato il file calendario (.ics) dalla pagina di prenotazione e posso allegarlo se necessario.',
@@ -1541,9 +1541,9 @@
         },
         moreInfoLabel: 'Buono a sapersi',
         optionInfo: {
-          group_a: 'Ideale per gatti, piccoli animali, cani e la cura della casa. Do da mangiare agli animali, pulisco la lettiera, porto a spasso il cane, annaffio le piante e ritiro la posta. Scegli questa opzione per le cure quotidiane leggere, senza lavori di stalla.',
-          group_b: 'Pensato per fattorie, stalle e grandi animali come cavalli, pecore, capre o mucche. Include lavori fisici come pulire i box, cambiare la lettiera, rifornire fieno e acqua, oltre a nutrire e controllare gli animali in stalla o al pascolo.',
-          overnight: 'Resto a dormire direttamente a casa tua (ca. 19:00 – 07:00) affinché il tuo cane resti nel suo ambiente abituale e non sia mai solo. La passeggiata serale, quella mattutina e i pasti sono già inclusi nel forfait.',
+          group_a: 'Ideale per servizio casa, giardino e animali domestici come gatti, cani e piccoli animali. Include pasti, pulizia lettiere o gabbie, passeggiate, cure semplici, posta, arieggiare e tapparelle.',
+          group_b: 'Per stalle private o piccole e recinti esterni (max. 5 animali al giorno) – come cavalli, asini, pecore, capre, bovini, galline o conigli all’esterno. Include cura, pulizia box, fieno, acqua, pascolo e cure semplici.',
+          overnight: 'Presenza notturna direttamente a casa tua (ca. 19:00 – 07:00, solo su richiesta), incluse cura serale e mattutina degli animali con passeggiate e servizio casa. Tariffa indicativa da CHF 135 a notte – prezzo definitivo concordato dopo incontro conoscitivo.',
           plants_extra: 'Scegli questa opzione se, oltre alle piante da interno, bisogna annaffiare un grande giardino, aiuole o una serra. Così posso prevedere il tempo necessario.',
           meds: 'Per animali che necessitano di compresse, gocce, pomate o diete speciali a orari precisi. Concordiamo insieme le dosi esatte in anticipo per la massima sicurezza.',
           extra_walk: 'Una passeggiata in più al mattino o alla sera — ideale per cani pieni di energia o quando stai via tutto il giorno.',
@@ -1750,8 +1750,7 @@
 
     function getOptionInfoTitle(key) {
       if (SERVICES.some(sv => sv.id === key)) {
-        const sCopy = getServiceText(key);
-        return `${sCopy.badge} · ${sCopy.name}`;
+        return getServiceText(key).name;
       }
       if (ADDONS.some(a => a.id === key)) {
         return getAddonName(key);
@@ -2148,6 +2147,18 @@
       return SERVICES.find(s => s.id === state.selectedServiceId) || SERVICES[0];
     }
 
+    function formatServiceAmount(amount, service) {
+      return service && service.billingType === 'overnight'
+        ? t('priceFrom', { amount: formatCHF(amount) })
+        : formatCHF(amount);
+    }
+
+    function formatServiceTotal(amount, service) {
+      return service && service.billingType === 'overnight'
+        ? t('priceFromOnRequest', { amount: formatCHF(amount) })
+        : formatCHF(amount);
+    }
+
     function getBaseDailyServiceCost(service = getSelectedService(), hours = state.hoursPerDay) {
       if (service.billingType === 'overnight') {
         return service.flatNightRate;
@@ -2191,7 +2202,7 @@
         const active = s.id === state.selectedServiceId;
         const copy = getServiceText(s.id);
         const priceDisplay = s.billingType === 'overnight'
-          ? `CHF ${s.flatNightRate}`
+          ? t('priceFrom', { amount: `CHF ${s.flatNightRate}` })
           : `CHF ${s.hourlyRate}${t('perHourShort')}`;
         const unitDisplay = s.billingType === 'overnight'
           ? t('unitPerNight')
@@ -2205,7 +2216,7 @@
           }">
             <div class="w-full">
               <div class="flex items-center justify-between gap-2 mb-2.5">
-                <span class="px-2 py-0.5 rounded text-[11px] font-bold ${s.badgeStyle}">${copy.badge}</span>
+                <span aria-hidden="true"></span>
                 <span class="w-5 h-5 rounded-full flex items-center justify-center transition ${
                   active ? 'bg-pine text-white' : 'border border-stoneRule bg-sheet text-transparent'
                 }">${CHECK_SVG}</span>
@@ -2294,7 +2305,7 @@
         `;
       } else {
         titleEl.textContent = t('hoursTitle');
-        subtitleEl.textContent = t('hoursSubtitle', { badge: sCopy.badge, rate: service.hourlyRate });
+        subtitleEl.textContent = t('hoursSubtitle', { service: sCopy.name, rate: service.hourlyRate });
         stepperEl.classList.remove('hidden');
         labelEl.textContent = `${formatHours(state.hoursPerDay)} ${t('perDay')}`;
 
@@ -2885,17 +2896,31 @@
           ? t('ctaStep2')
           : t('ctaStep3');
 
-      document.getElementById('totalPriceDisplay').textContent = formatCHF(b.grandTotal);
+      const isOvernight = b.service.billingType === 'overnight';
+      const totalEl = document.getElementById('totalPriceDisplay');
+      if (totalEl) {
+        if (isOvernight) {
+          totalEl.innerHTML = `${formatServiceAmount(b.grandTotal, b.service)} <span class="text-xs font-semibold text-slateMoss">${t('onRequestSuffix')}</span>`;
+        } else {
+          totalEl.textContent = formatCHF(b.grandTotal);
+        }
+      }
       document.getElementById('primaryCtaBtn').textContent = ctaLabel;
 
       const desktopTotal = document.getElementById('desktopTotalPriceDisplay');
       const desktopCtaText = document.getElementById('desktopPrimaryCtaText');
       const stepBadge = document.getElementById('dossierStepBadge');
-      if (desktopTotal) desktopTotal.textContent = formatCHF(b.grandTotal);
+      if (desktopTotal) {
+        if (isOvernight) {
+          desktopTotal.innerHTML = `<span class="block text-right">${formatServiceAmount(b.grandTotal, b.service)}</span><span class="block text-xs font-semibold text-[#C9D6CA] text-right">${t('onRequestSuffix')}</span>`;
+        } else {
+          desktopTotal.textContent = formatCHF(b.grandTotal);
+        }
+      }
       if (desktopCtaText) desktopCtaText.textContent = ctaLabel;
       if (stepBadge) stepBadge.textContent = `${Math.min(state.step, 3)} / 3`;
 
-      const durationLabel = b.service.billingType === 'overnight'
+      const durationLabel = isOvernight
         ? t('overnightShort')
         : `${formatHours(state.hoursPerDay)} × CHF ${b.service.hourlyRate}`;
 
@@ -2903,7 +2928,7 @@
       const dossierZone = document.getElementById('dossierZoneLine');
       const dossierScheduleVal = document.getElementById('dossierScheduleValue');
 
-      if (dossierService) dossierService.textContent = `${sCopy.badge} · ${sCopy.name}`;
+      if (dossierService) dossierService.textContent = sCopy.name;
       if (dossierZone) dossierZone.textContent = zCopy.name;
 
       if (dossierScheduleVal && stats.startISO) {
@@ -2918,7 +2943,7 @@
       const lineRows = [];
       lineRows.push({
         label: `${t('dossierBase')} (${durationLabel})`,
-        value: formatCHF(b.baseDaily)
+        value: formatServiceAmount(b.baseDaily, b.service)
       });
 
       b.selectedAddonObjs.forEach(addon => {
@@ -2936,7 +2961,7 @@
       if (stats.activeCount > 1 || stats.skippedDates.length > 0) {
         lineRows.push({
           label: `${t('dossierSubtotalDay')}`,
-          value: `${formatCHF(b.perDayTotal)} × ${stats.activeCount}`
+          value: `${formatServiceAmount(b.perDayTotal, b.service)} × ${stats.activeCount}`
         });
       }
 
@@ -2974,7 +2999,7 @@
         : `${formatHours(state.hoursPerDay)}${t('perDayCompact')}`;
       const daysText = stats.activeCount > 1 ? `, ${formatActiveDayCount(stats.activeCount)}` : '';
 
-      document.getElementById('recapService').textContent = `${sCopy.badge}: ${sCopy.name} (${durationText}${daysText}) · ${zCopy.name}`;
+      document.getElementById('recapService').textContent = `${sCopy.name} (${durationText}${daysText}) · ${zCopy.name}`;
       document.getElementById('recapDateTime').textContent = stats.endISO > stats.startISO
         ? t('recapRange', { start: formatSwissDate(selStart), end: formatSwissDate(selEnd), time: state.selectedTime })
         : t('recapSingle', { start: formatSwissDate(selStart), time: state.selectedTime });
@@ -3052,7 +3077,7 @@
 
       const deService = I18N.de.services[booking.service.id] || getServiceText(booking.service.id);
       const deDuration = booking.service.billingType === 'overnight'
-        ? 'Übernachtung'
+        ? 'Übernachtung vor Ort'
         : `${Number.isInteger(booking.hoursPerDay) ? booking.hoursPerDay : booking.hoursPerDay.toFixed(1)} Std./Tag`;
       const deAddons = booking.addons.length > 0
         ? booking.addons.map(a => I18N.de.addons[a.id] || getAddonName(a.id)).join(', ')
@@ -3062,11 +3087,15 @@
         ? `${booking.dateStr} bis ${booking.endDateStr} (${booking.visitDays} Einsatztage)`
         : `${booking.dateStr} (1 Einsatztag)`;
 
+      const deTotalText = booking.service.billingType === 'overnight'
+        ? `ab ${formatCHF(booking.total)} (auf Anfrage)`
+        : formatCHF(booking.total);
+
       const structuredNotes = [
-        `[${booking.id} · Geschätzt: ${formatCHF(booking.total)}]`,
+        `[${booking.id} · Geschätzt: ${deTotalText}]`,
         `Zeitraum: ${rangeText}`,
         `Adresse: ${booking.clientAddress}`,
-        `Leistung: ${deService.badge} — ${deService.name} (${deDuration} × ${booking.visitDays} ${booking.visitDays === 1 ? 'Tag' : 'Tage'})`,
+        `Leistung: ${deService.name} (${deDuration} × ${booking.visitDays} ${booking.visitDays === 1 ? 'Tag' : 'Tage'})`,
         `Zusatzleistungen: ${deAddons}`,
         `Tiere: ${booking.petDetails}`,
         `Schlüsselübergabe: ${booking.keyHandover}`,
@@ -3284,9 +3313,10 @@
       state.pendingRequests.unshift({
         id: booking.id,
         client: `${booking.clientName}, ${booking.clientAddress}`,
-        service: `${sCopy.badge}: ${sCopy.name} (${durationSummary} × ${formatDayCount(booking.visitDays)})`,
+        service: `${sCopy.name} (${durationSummary} × ${formatDayCount(booking.visitDays)})`,
         dateTime: `${rangeDisplay} · ${formatTimeLabel(booking.time)}`,
         total: booking.total,
+        isOnRequest: booking.service.billingType === 'overnight',
         status: 'pending'
       });
       try {
@@ -3330,7 +3360,7 @@
         </div>
         <div class="flex justify-between gap-3">
           <span class="text-slateMoss">${t('receiptService')}</span>
-          <span class="font-semibold text-timber text-right">${sCopy.badge}: ${sCopy.name} (${durationSummary} × ${formatActiveDayCount(booking.visitDays)})</span>
+          <span class="font-semibold text-timber text-right">${sCopy.name} (${durationSummary} × ${formatActiveDayCount(booking.visitDays)})</span>
         </div>
         <div class="flex justify-between gap-3">
           <span class="text-slateMoss">${t('receiptAddons')}</span>
@@ -3350,7 +3380,7 @@
         </div>
         <div class="flex justify-between gap-3 border-t border-stoneRule pt-2.5 text-base">
           <span class="font-bold text-timber">${t('receiptTotal')}</span>
-          <span class="font-bold text-pine">${formatCHF(booking.total)}</span>
+          <span class="font-bold text-pine text-right">${formatServiceTotal(booking.total, booking.service)}</span>
         </div>
       `;
 
@@ -3375,7 +3405,7 @@
 
       return (
         `HÜTEDIENST GABRIEL (${booking.id})\n` +
-        `• ${m.category}: ${sCopy.badge} — ${sCopy.name}\n` +
+        `• ${m.category}: ${sCopy.name}\n` +
         `• ${m.period}: ${periodLine}\n` +
         `• ${m.startTime}: ${formatTimeLabel(booking.time)}\n` +
         `• ${m.zone}: ${booking.clientAddress} (${zCopy.name})\n` +
@@ -3384,7 +3414,7 @@
         `• ${m.pets}: ${booking.petDetails}\n` +
         `• ${m.key}: ${booking.keyHandover}\n` +
         `• ${m.notes}: ${booking.careNotes}\n` +
-        `• ${m.total}: ${formatCHF(booking.total)}`
+        `• ${m.total}: ${formatServiceTotal(booking.total, booking.service)}`
       );
     }
 
@@ -3422,7 +3452,7 @@
         : t('noneLabel');
 
       const subject = m.subject
-        .replace('{badge}', sCopy.badge)
+        .replace('{service}', sCopy.name)
         .replace('{range}', dateRangeSubject)
         .replace('{client}', booking.clientName);
 
@@ -3432,13 +3462,13 @@
         m.intro,
         '',
         m.secBooking.replace('{id}', booking.id),
-        `${m.category}: ${sCopy.badge} — ${sCopy.name}`,
+        `${m.category}: ${sCopy.name}`,
         `${m.rate}: ${rateDetail}`,
         `${m.addons}: ${addonsText}`,
         `${m.zone}: ${zCopy.name} (${booking.zone.fee > 0 ? '+CHF ' + booking.zone.fee + ' ' + t('perDay') : 'CHF 0'})`,
         `${m.period}: ${dateRangeSubject} (${formatActiveDayCount(booking.visitDays)})`,
         `${m.startTime}: ${formatTimeLabel(booking.time)}`,
-        `${m.total}: ${formatCHF(booking.total)}`,
+        `${m.total}: ${formatServiceTotal(booking.total, booking.service)}`,
         '',
         m.secClient,
         `${m.name}: ${booking.clientName}`,
@@ -3494,14 +3524,14 @@
       const { start, end } = getEventStartEnd(booking);
       const sCopy = getServiceText(booking.service.id);
       const m = dict().mail;
-      const title = encodeURIComponent(`Hütedienst Gabriel: ${sCopy.badge} — ${sCopy.name}`);
+      const title = encodeURIComponent(`Hütedienst Gabriel: ${sCopy.name}`);
       const details = encodeURIComponent(
         `${t('receiptRef')}: ${booking.id}\n` +
         `${m.name}: ${booking.clientName} (${booking.clientPhone})\n` +
         `${m.pets}: ${booking.petDetails}\n` +
         `${m.key}: ${booking.keyHandover}\n` +
         `${m.notes}: ${booking.careNotes}\n` +
-        `${m.total}: ${formatCHF(booking.total)} (${formatActiveDayCount(booking.visitDays)})`
+        `${m.total}: ${formatServiceTotal(booking.total, booking.service)} (${formatActiveDayCount(booking.visitDays)})`
       );
       const location = encodeURIComponent(booking.clientAddress);
       const calSpan = booking.calendarDays || booking.visitDays;
@@ -3528,12 +3558,12 @@
 
       const desc = [
         `${t('receiptRef')}: ${b.id}`,
-        `${m.category}: ${sCopy.badge} - ${sCopy.name}`,
+        `${m.category}: ${sCopy.name}`,
         `${m.name}: ${b.clientName} (${b.clientPhone}, ${b.clientEmail})`,
         `${m.pets}: ${b.petDetails}`,
         `${m.key}: ${b.keyHandover}`,
         `${m.notes}: ${b.careNotes}`,
-        `${m.total}: ${formatCHF(b.total)}`
+        `${m.total}: ${formatServiceTotal(b.total, b.service)}`
       ].join('\\n');
 
       const icsContent =
@@ -3548,7 +3578,7 @@
         `DTEND:${formatICSDate(end)}\r\n` +
         rruleLine +
         exdateLines +
-        `SUMMARY:Hütedienst Gabriel — ${sCopy.badge}: ${sCopy.name}\r\n` +
+        `SUMMARY:Hütedienst Gabriel — ${sCopy.name}\r\n` +
         `LOCATION:${b.clientAddress}\r\n` +
         `DESCRIPTION:${desc}\r\n` +
         'END:VEVENT\r\n' +
@@ -3657,7 +3687,7 @@
           <div class="p-3 rounded-lg bg-ground border border-stoneRule flex items-center justify-between gap-2">
             <div>
               <div class="font-bold text-timber">${r.client}</div>
-              <div class="text-slateMoss">${r.service} · ${r.dateTime} · <strong>${formatCHF(r.total)}</strong></div>
+              <div class="text-slateMoss">${r.service} · ${r.dateTime} · <strong>${r.isOnRequest ? t('priceFromOnRequest', { amount: formatCHF(r.total) }) : formatCHF(r.total)}</strong></div>
             </div>
             ${r.status === 'pending'
               ? `<button type="button" onclick="approveRequest('${r.id}')" class="px-3 py-1.5 rounded-md bg-pine text-white font-bold hover:bg-pineHover flex-shrink-0">${t('adminApproveBtn')}</button>`
