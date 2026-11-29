@@ -22,7 +22,7 @@
     "url": "https://huetedienst.github.io/gabriel/",
     "image": "https://huetedienst.github.io/gabriel/assets/og-image.jpg",
     "email": "manoualady@gmail.com",
-    "priceRange": "CHF 38–135",
+    "priceRange": "CHF 50–150",
     "currenciesAccepted": "CHF",
     "areaServed": [
       { "@type": "AdministrativeArea", "name": "Nidwalden" },
@@ -186,6 +186,58 @@
       border-radius: 9999px;
       background-color: #FAF9F5;
     }
+
+    .info-trigger-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 10px;
+      padding: 3px 8px 3px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--rule);
+      background-color: var(--ground);
+      color: var(--slate);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.25;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .info-trigger-btn:hover,
+    .info-trigger-btn[aria-expanded="true"] {
+      background-color: var(--tint);
+      border-color: var(--pine);
+      color: var(--pine);
+    }
+
+    .info-points-list {
+      margin-top: 8px;
+      padding-left: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--slate);
+    }
+    .info-points-list.hidden {
+      display: none;
+    }
+    .info-points-list li {
+      position: relative;
+      padding-left: 14px;
+    }
+    .info-points-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 5px;
+      height: 5px;
+      border-radius: 9999px;
+      background-color: var(--pine);
+      opacity: 0.75;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between pb-28 lg:pb-12 overflow-x-hidden">
@@ -289,7 +341,7 @@
                 <button type="button" onclick="changeHours(-0.5)" class="w-9 h-9 rounded-lg border border-stoneRule bg-sheet hover:bg-tint font-bold text-timber flex items-center justify-center transition" aria-label="−">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M5 12h14"/></svg>
                 </button>
-                <span id="hoursLabel" class="text-sm font-bold text-timber tabular min-w-[100px] text-center">1.5 Std. / Tag</span>
+                <span id="hoursLabel" class="text-sm font-bold text-timber tabular min-w-[100px] text-center">1 Std. / Tag</span>
                 <button type="button" onclick="changeHours(0.5)" class="w-9 h-9 rounded-lg border border-stoneRule bg-sheet hover:bg-tint font-bold text-timber flex items-center justify-center transition" aria-label="+">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
                 </button>
@@ -327,14 +379,11 @@
                 />
               </div>
               <div>
-                <div class="flex flex-wrap items-center gap-2">
-                  <h3 data-i18n="zonesHeading" class="text-base font-bold text-timber">Einsatzort &amp; Startzeiten</h3>
-                  <span data-i18n="zonesBadge" class="text-[11px] px-2 py-0.5 rounded-md bg-pineSoft text-pine font-semibold">Auto-Fahrzeit aktiv</span>
-                </div>
-                <p data-i18n="zonesSubheading" class="text-xs sm:text-sm text-slateMoss mt-1 leading-relaxed max-w-[60ch]">Unter der Woche starten Einsätze nach Arbeitsschluss in Sarnen (ab 17:15 Uhr) oder inkl. 30 Min. Anfahrt in Ennetmoos/Stans (ab 17:45 Uhr).</p>
+                <h3 data-i18n="zonesHeading" class="text-base font-bold text-timber">Einsatzort &amp; Anfahrt</h3>
+                <p data-i18n="zonesSubheading" class="text-xs sm:text-sm text-slateMoss mt-1 leading-relaxed max-w-[60ch]">Wählen Sie das Gebiet Ihres Einsatzorts in Obwalden oder Nidwalden. Allfällige Fahrtspesen gelten pro Besuch (bei Übernachtungen einmalig pro Aufenthalt).</p>
               </div>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="zoneList"></div>
+            <div class="grid grid-cols-1 gap-2.5" id="zoneList"></div>
           </div>
         </section>
 
@@ -345,6 +394,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 data-i18n="rangeHeaderTitle" class="text-sm sm:text-base font-bold text-timber">Zeitraum im Kalender wählen (Start- &amp; Enddatum)</h3>
+                <p data-i18n="holidaySubtext" class="text-xs text-slateMoss mt-0.5">Ideal für Haus-, Tier- oder Stalldienst während den Ferien</p>
                 <p id="rangeInstructionText" class="text-xs text-slateMoss mt-0.5">Klicken Sie im Kalender auf das Startdatum und danach auf das Enddatum.</p>
               </div>
               <div class="flex items-center gap-1.5">
@@ -408,7 +458,7 @@
             <div class="p-4 sm:p-6 bg-ground/25 flex flex-col">
               <div class="mb-3">
                 <h3 id="slotsHeadingEl" data-i18n="slotsHeading" class="text-sm sm:text-base font-bold text-timber">Startzeit am ersten Tag</h3>
-                <p id="slotsSubheadingEl" data-i18n="slotsSubheading" class="text-xs text-slateMoss mt-0.5">Werktags ab Feierabend, am Wochenende ganztags wählbar</p>
+                <p id="slotsSubheadingEl" data-i18n="slotsSubheading" class="text-xs text-slateMoss mt-0.5">Mo–Mi &amp; Fr–So ganztägig, donnerstags ab 13:30 Uhr wählbar</p>
               </div>
               <div id="timeSlotList" class="space-y-2 flex-1"></div>
             </div>
@@ -421,6 +471,7 @@
             <div>
               <div id="recapService" class="font-bold text-timber"></div>
               <div id="recapDateTime" class="text-slateMoss mt-0.5 tabular"></div>
+              <div id="recapPrice" class="text-pine font-bold mt-1 tabular"></div>
             </div>
             <button type="button" onclick="goToStep(2)" data-i18n="changeBtn" class="px-2.5 py-1 rounded-md border border-stoneRule bg-sheet hover:bg-tint text-pine font-semibold text-xs transition">Ändern</button>
           </div>
@@ -576,7 +627,7 @@
 
             <div class="flex items-baseline justify-between gap-3 pt-1">
               <span data-i18n="totalLabel" class="text-xs font-semibold text-[#C9D6CA]">Gesamtsumme</span>
-              <span id="desktopTotalPriceDisplay" class="text-2xl font-bold text-white tabular">CHF 65</span>
+              <span id="desktopTotalPriceDisplay" class="text-2xl font-bold text-white tabular">CHF 50</span>
             </div>
 
             <button id="desktopPrimaryCtaBtn" type="button" onclick="nextStep()" class="w-full py-3 px-4 rounded-lg bg-[#FAF9F5] hover:bg-[#E8EDE2] active:scale-[0.99] text-pine font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
@@ -667,7 +718,7 @@
           <span data-i18n="totalLabel">Gesamtsumme</span>
           <span class="underline decoration-stoneRule group-hover:text-timber" data-i18n="detailsToggle">Preisdetails</span>
         </div>
-        <div id="totalPriceDisplay" class="text-lg font-bold text-timber tabular">CHF 65</div>
+        <div id="totalPriceDisplay" class="text-lg font-bold text-timber tabular">CHF 50</div>
       </button>
       <button id="primaryCtaBtn" type="button" onclick="nextStep()" class="px-5 sm:px-7 py-3 rounded-lg bg-pine hover:bg-pineHover active:scale-[0.99] text-white font-bold text-sm shadow-sm transition">
         Datum und Uhrzeit wählen
@@ -675,7 +726,7 @@
     </div>
   </div>
 
-  <!-- 3-SECOND HOVER PLAIN-LANGUAGE INFO POPUP -->
+  <!-- GUT ZU WISSEN / OPTION INFO POPOVER -->
   <div
     id="optionInfoPopup"
     role="dialog"
@@ -701,6 +752,7 @@
     </div>
     <h4 id="optionInfoTitle" class="mt-1.5 text-sm font-bold text-timber leading-snug"></h4>
     <p id="optionInfoBody" class="mt-1.5 text-xs sm:text-[13px] text-slateMoss leading-relaxed"></p>
+    <ul id="optionInfoList" class="info-points-list hidden"></ul>
   </div>
 
   <!-- TOAST MESSAGE BOX -->
@@ -834,6 +886,7 @@
         dossierBase: 'Grundleistung / Tag',
         dossierTravel: 'Anfahrt',
         dossierSubtotalDay: 'Tagessatz × Einsatztage',
+        dossierSubtotalNight: 'Übernachtung × Nächte',
         dossierSchedule: 'Wunschzeitraum',
         dossierNoObligation: 'Unverbindliche Anfrage · Zahlung erst nach persönlicher Bestätigung',
 
@@ -841,7 +894,13 @@
         unitPerNight: 'auf Anfrage',
         priceFrom: 'ab {amount}',
         priceFromOnRequest: 'ab {amount} (auf Anfrage)',
+        pricePlusTravelOnRequest: '{amount} + Anfahrt (auf Anfrage)',
+        priceFromExclTravelOnRequest: 'ab {amount} (zzgl. Anfahrt, auf Anfrage)',
         onRequestSuffix: '(auf Anfrage)',
+        travelExclHint: 'zzgl. Anfahrt nach Absprache',
+        travelPerVisit: '+CHF {fee} / Besuch',
+        travelOneTime: 'einmalig pro Aufenthalt',
+        travelOnRequest: 'auf Anfrage',
         perHourShort: '/Std.',
         hourShort: 'Std.',
         perDay: '/ Tag',
@@ -853,18 +912,18 @@
         activeDayPlural: 'Einsatztage',
 
         hoursTitle: 'Gewünschte Einsatzdauer pro Tag',
-        hoursSubtitle: 'Wählen Sie die Stunden für {service} (CHF {rate} / Stunde)',
-        overnightTitle: 'Übernachtung vor Ort',
-        overnightSubtitle: 'Präsenz über Nacht in Ihrem Zuhause (ca. 19:00 bis 07:00 Uhr, nur auf Anfrage)',
-        overnightPill: 'ab CHF {rate} pro Nacht (auf Anfrage · definitiver Preis nach Kennenlernen und Absprache)',
+        hoursSubtitle: 'Mindesteinsatz 1 Stunde (reine Einsatzzeit vor Ort) – CHF {rate} / Stunde',
+        overnightTitle: 'Übernachtung vor Ort (auf Anfrage)',
+        overnightSubtitle: 'Präsenz über Nacht nach persönlichem Kennenlernen und individueller Absprache',
+        overnightPill: 'Ab CHF {rate} pro Nacht (definitiver Preis nach Absprache)',
 
         addonsHeading: 'Zusatzleistungen pro Besuch',
         addonsSubheading: 'Optional hinzubuchbar: Garten giessen, Medikamentengabe, Extrarunde oder tägliches Foto-Update.',
-        zonesHeading: 'Einsatzort & Startzeiten',
-        zonesBadge: 'Auto-Fahrzeit aktiv',
-        zonesSubheading: 'Unter der Woche starten Einsätze nach Arbeitsschluss in Sarnen (ab 17:15 Uhr) oder inkl. 30 Min. Anfahrt in Ennetmoos/Stans (ab 17:45 Uhr).',
+        zonesHeading: 'Einsatzort & Anfahrt',
+        zonesSubheading: 'Wählen Sie das Gebiet Ihres Einsatzorts in Obwalden oder Nidwalden. Allfällige Fahrtspesen gelten pro Besuch (bei Übernachtungen einmalig pro Aufenthalt).',
 
         rangeHeaderTitle: 'Zeitraum im Kalender wählen (Start- & Enddatum)',
+        holidaySubtext: 'Ideal für Haus-, Tier- oder Stalldienst während den Ferien',
         rangeHintIdle: 'Klicken Sie im Kalender auf das Startdatum und danach auf das Enddatum.',
         rangeHintPickEnd: 'Start gewählt ({start}) — klicken Sie jetzt auf das gewünschte Enddatum (oder nochmals {start} für 1 Tag).',
         startDateLabel: 'Startdatum (Von)',
@@ -874,7 +933,7 @@
         prevMonth: 'Vorheriger',
         nextMonth: 'Nächster',
         slotsHeading: 'Startzeit am ersten Tag',
-        slotsSubheading: 'Werktags ab Feierabend, am Wochenende ganztags wählbar',
+        slotsSubheading: 'Mo–Mi & Fr–So ganztägig, donnerstags ab 13:30 Uhr wählbar',
         slotsOvernightHeading: 'Ankunftszeit am Abend',
         slotsOvernightSubheading: 'Übernachtung vor Ort bis ca. 07:00 Uhr am Folgetag',
         blockedDayTitle: 'Gesperrter Tag (kein Einsatz)',
@@ -882,7 +941,7 @@
         selectedRange: 'Zeitraum: {start} bis {end} ({active} {activeLabel})',
         skippedNotice: '{count} Sperrtag im Zeitraum nicht verrechnet',
         skippedNoticePlural: '{count} Sperrtage im Zeitraum nicht verrechnet',
-        mixedWeekdayHint: 'Hinweis: An Werktagen innerhalb des Zeitraums findet der Besuch automatisch nach Feierabend statt (ab {weekdayTime} Uhr).',
+        thursdayHint: 'Donnerstags sind Einsätze ab dem frühen Nachmittag möglich.',
         timeFormat: '{time} Uhr',
         overnightShort: 'Übernachtung vor Ort',
         recapSingle: 'Termin: {start} um {time} Uhr',
@@ -957,7 +1016,7 @@
         adminWhatsappLabel: 'WhatsApp-Nummer (optional, +41…)',
         adminAutoMailto: 'E-Mail-Programm & Google-Formular beim Absenden automatisch auslösen (<code class="bg-tint px-1 rounded">mailto:</code> + Connector)',
         adminBlockedTitle: 'Wöchentliche Sperrtage (Negative Blockierung)',
-        adminBlockedDesc: 'Deaktivierte Wochentage erscheinen im Buchungskalender durchgestrichen und werden bei mehrtägigen Zeiträumen nicht verrechnet.',
+        adminBlockedDesc: 'Deaktivierte Wochentage erscheinen im Buchungskalender durchgestrichen und werden bei mehrtägigen Zeiträumen nicht verrechnet (standardmässig sind alle Wochentage buchbar).',
         adminRequestsTitle: 'Lokal gespeicherte Buchungsanfragen',
         adminEmptyRequests: 'Noch keine lokalen Test- oder Buchungsanfragen in diesem Browser gespeichert.',
         adminApproveBtn: 'Bestätigen',
@@ -980,15 +1039,31 @@
         services: {
           group_a: {
             name: 'Haus, Garten & Haustiere',
-            subtitle: 'Hausdienst, Garten giessen und Tiere im Wohnbereich – z. B. Katzen, Hunde und Kleintiere füttern, Kistchen oder Käfige reinigen, Spaziergänge, einfache Pflege, Briefkasten, Lüften und Storen.'
+            subtitle: 'Füttern, Kistchen/Käfige reinigen, Spaziergänge, Beschäftigung und Zuwendung, Fellpflege, einfache Medikamentengabe. Topf- und Gartenpflanzen giessen, Briefkasten leeren, Pakete versorgen, Lüften und Kontrollgänge.',
+            infoPoints: [
+              'Gilt für Tiere im Haus sowie Spaziergänge (Aussenställe und Aussengehege fallen unter «Stall, Weide & Hoftiere»).',
+              'Einfache Medikamentengabe (z. B. Tabletten, Tropfen) ausschliesslich nach Ihrer klaren Instruktion.',
+              'Pflanzendienst umfasst Giessen sowie bei Bedarf reifes Gemüse abnehmen (kein Rasenmähen, Jäten oder Heckenschneiden).',
+              'Auf Wunsch inkl. Sichtkontrolle von Aquarien, Storen bedienen, Kehricht bereitstellen sowie tägliches Foto-Update.'
+            ]
           },
           group_b: {
             name: 'Stall, Weide & Hoftiere',
-            subtitle: 'Privat- und Kleinställe sowie Aussengehege (max. 5 Tiere/Tag) – z. B. Pferde, Esel, Schafe, Ziegen, Rinder, Hühner oder Kaninchen draussen versorgen, ausmisten, Heu, Wasser, Weidegang und einfache Pflege.'
+            subtitle: 'Ausmisten, Einstreuen, Heu-/Wasserversorgung, Weidegang, Kontrollgänge, Fellpflege, Beschäftigung und Zuwendung sowie einfache Medikamentengabe in Stall und Aussengehege.',
+            infoPoints: [
+              'Gilt für Privat- und Kleinställe sowie Aussenställe und Aussengehege.',
+              'Umfasst nach Bedarf auch Zaun- und Stallkontrolle, Decken-/Fliegenmaskenwechsel nach Wetter sowie Führen an der Hand.',
+              'Stallroutine und einfache Medikamentengabe erfolgen strikt nach Ihrer Einführung und Instruktion.'
+            ]
           },
           overnight: {
             name: 'Übernachtung vor Ort',
-            subtitle: 'Präsenz über Nacht in Ihrem Zuhause (nur auf Anfrage) – z. B. Abend- und Morgenversorgung der Tiere inkl. Spaziergänge sowie laufender Hausdienst. Definitiver Preis nach Kennenlernen und Absprache.'
+            subtitle: 'Präsenz über Nacht in Ihrem Zuhause inkl. Abend-/Morgenversorgung und Kontrollgänge. Ausschliesslich nach vorgängigem Kennenlernen und individueller Absprache.',
+            infoPoints: [
+              'Buchung und definitiver Preis ausschliesslich nach persönlichem Kennenlernen vor Ort (Schlüsselübergabe, Ablauf, Notfallkontakte) und individueller Absprache.',
+              'Der Preis richtet sich nach Tierbestand, Aufwand und Dauer.',
+              'Präsenzzeiten tagsüber und über Nacht werden individuell vereinbart.'
+            ]
           }
         },
         addons: {
@@ -998,13 +1073,17 @@
           photo_update: 'Tägliches Foto-Update per WhatsApp'
         },
         zones: {
-          sarnen: {
-            name: 'Sarnen & Umgebung',
-            detail: 'Werktags ab 17:15 Uhr (direkt nach Arbeitsschluss, +0 Min.)'
+          included: {
+            name: 'Anfahrt inklusive',
+            detail: 'Alpnach, Buochs, Dallenwil, Ennetbürgen, Ennetmoos, Hergiswil, Kerns (Dorf), Oberdorf, Sarnen, Stans, Stansstad.'
           },
-          ennetmoos: {
-            name: 'Ennetmoos / Stans & Umgebung',
-            detail: 'Werktags ab 17:45 Uhr (inkl. 30 Min. Anfahrt)'
+          extended: {
+            name: 'Erweitertes Gebiet',
+            detail: 'Beckenried, Emmetten, Giswil (Tal), Sachseln, Wolfenschiessen (Tal) sowie höher gelegene Höfe und Berggebiete in OW/NW (z. B. Melchtal, Flüeli-Ranft, Schwendi, Oberrickenbach).'
+          },
+          other: {
+            name: 'Weitere Ortschaften',
+            detail: 'Engelberg, Lungern sowie Ortschaften ausserhalb der erwähnten Gebiete und abgelegene Berglagen – Fahrtspesen und Machbarkeit nach Absprache.'
           }
         },
         mail: {
@@ -1014,7 +1093,7 @@
           secBooking: '--- BUCHUNGSDETAILS ({id}) ---',
           category: 'Kategorie',
           rate: 'Einsatzdauer & Tarif',
-          overnightRate: 'ab CHF {rate} / Nacht (auf Anfrage · definitiver Preis nach Kennenlernen und Absprache)',
+          overnightRate: 'Ab CHF {rate} / Nacht (auf Anfrage · definitiver Preis nach Kennenlernen und Absprache)',
           hourlyRate: '{hours} pro Tag à CHF {rate}/Std. (= CHF {daily} / Tag)',
           addons: 'Zusatzleistungen',
           zone: 'Einsatzort & Anfahrt',
@@ -1036,15 +1115,13 @@
         },
         moreInfoLabel: 'Gut zu wissen',
         optionInfo: {
-          group_a: 'Ideal für Hausdienst, Garten und Tiere im Wohnbereich wie Katzen, Hunde und Kleintiere. Ich füttere Ihre Tiere, reinige Kistchen oder Käfige, übernehme Spaziergänge und einfache Pflege, giesse Garten und Pflanzen, leere den Briefkasten und kümmere mich um Lüften und Storen.',
-          group_b: 'Für Privat- und Kleinställe sowie Aussengehege bis maximal 5 Tiere pro Tag – zum Beispiel Pferde, Esel, Schafe, Ziegen, Rinder, Hühner oder Kaninchen draussen. Dazu gehören Versorgen, Ausmisten, Heu und Wasser, Weidegang sowie einfache Pflege.',
-          overnight: 'Präsenz über Nacht direkt in Ihrem Zuhause (ca. 19:00 bis 07:00 Uhr, nur auf Anfrage), inklusive Abend- und Morgenversorgung der Tiere mit Spaziergängen sowie laufendem Hausdienst. Richtpreis ab CHF 135 pro Nacht – der definitive Preis wird nach dem Kennenlernen und persönlicher Absprache festgelegt.',
           plants_extra: 'Wählen Sie dies, wenn neben normalen Zimmerpflanzen auch ein grösserer Garten, Hochbeete oder ein Gewächshaus gegossen werden sollen. So plane ich genügend Zeit für das sorgfältige Wässern ein.',
           meds: 'Für Tiere, die nach genauem Plan Tabletten, Tropfen, Salben oder Spezialfutter benötigen. Wir besprechen die genaue Dosierung vorab in Ruhe, damit alles zuverlässig klappt.',
           extra_walk: 'Eine zusätzliche Spazierrunde am Morgen oder Abend — ideal für bewegungsfreudige Hunde oder wenn Sie einen ganzen Tag unterwegs sind und Ihr Hund zweimal raus sollte.',
           photo_update: 'Kostenlos inklusive: Auf Wunsch schicke ich Ihnen nach jedem Besuch ein kurzes Update und ein Foto per WhatsApp, damit Sie unterwegs beruhigt sehen, dass es allen gut geht.',
-          sarnen: 'Für Einsätze direkt in Sarnen und der näheren Umgebung. Unter der Woche kann ich direkt nach Arbeitsschluss ab 17:15 Uhr bei Ihnen sein — es fällt keine Anfahrtspauschale an.',
-          ennetmoos: 'Für Einsätze in Ennetmoos, Stans und Umgebung. Wegen rund 30 Minuten Fahrzeit ab Sarnen starten Einsätze unter der Woche ab 17:45 Uhr (Anfahrtspauschale CHF 8 pro Tag). Am Wochenende sind alle Zeiten ab 08:30 Uhr möglich.'
+          included: 'Für Einsätze in Alpnach, Buochs, Dallenwil, Ennetbürgen, Ennetmoos, Hergiswil, Kerns (Dorf), Oberdorf, Sarnen, Stans und Stansstad ist die Anfahrt kostenlos inklusive (CHF 0).',
+          extended: 'Für Beckenried, Emmetten, Giswil (Tal), Sachseln, Wolfenschiessen (Tal) sowie höher gelegene Höfe und Berggebiete in OW/NW gelten +CHF 15 Fahrtspesen pro Besuch (bei Übernachtungen einmalig pro Aufenthalt).',
+          other: 'Für Engelberg, Lungern sowie Ortschaften ausserhalb der erwähnten Gebiete und abgelegene Berglagen klären wir Fahrtspesen und Machbarkeit gerne persönlich nach Absprache.'
         }
       },
 
@@ -1083,9 +1160,10 @@
         detailsToggle: 'Breakdown',
 
         dossierTitle: 'Your inquiry summary',
-        dossierBase: 'Base care / day',
+        dossierBase: 'Base service / day',
         dossierTravel: 'Travel',
-        dossierSubtotalDay: 'Daily rate × care days',
+        dossierSubtotalDay: 'Daily rate × active days',
+        dossierSubtotalNight: 'Overnight × nights',
         dossierSchedule: 'Selected period',
         dossierNoObligation: 'Non-binding inquiry · No payment until personal confirmation',
 
@@ -1093,7 +1171,13 @@
         unitPerNight: 'on request',
         priceFrom: 'from {amount}',
         priceFromOnRequest: 'from {amount} (on request)',
+        pricePlusTravelOnRequest: '{amount} + travel (on request)',
+        priceFromExclTravelOnRequest: 'from {amount} (excl. travel, on request)',
         onRequestSuffix: '(on request)',
+        travelExclHint: 'excl. travel by arrangement',
+        travelPerVisit: '+CHF {fee} / visit',
+        travelOneTime: 'once per stay',
+        travelOnRequest: 'on request',
         perHourShort: '/hr',
         hourShort: 'hrs',
         perDay: '/ day',
@@ -1101,22 +1185,22 @@
         included: 'Incl.',
         daySingular: 'day',
         dayPlural: 'days',
-        activeDaySingular: 'care day',
-        activeDayPlural: 'care days',
+        activeDaySingular: 'visit day',
+        activeDayPlural: 'visit days',
 
-        hoursTitle: 'Desired care duration per day',
-        hoursSubtitle: 'Choose how many hours per day for {service} (CHF {rate} / hour)',
-        overnightTitle: 'Overnight on-site stay',
-        overnightSubtitle: 'Overnight presence in your home (approx. 19:00 to 07:00, on request only)',
-        overnightPill: 'from CHF {rate} per night (on request · final price after meet-and-greet and agreement)',
+        hoursTitle: 'Desired duration per day',
+        hoursSubtitle: 'Minimum 1 hour (actual on-site time) – CHF {rate} / hour',
+        overnightTitle: 'Overnight on-site stay (on request)',
+        overnightSubtitle: 'Overnight presence after a personal meet-and-greet and individual agreement',
+        overnightPill: 'From CHF {rate} per night (final price by agreement)',
 
         addonsHeading: 'Optional add-ons per visit',
         addonsSubheading: 'Add extra help as needed: garden watering, medication, an extra walk, or daily WhatsApp photo updates.',
-        zonesHeading: 'Location & start times',
-        zonesBadge: 'Auto travel time',
-        zonesSubheading: 'On weekdays, visits start after work in Sarnen (from 17:15) or with 30 min travel in Ennetmoos/Stans (from 17:45).',
+        zonesHeading: 'Location & travel',
+        zonesSubheading: 'Choose your service area in Obwalden or Nidwalden. Any travel fees apply per visit (once per stay for overnight bookings).',
 
         rangeHeaderTitle: 'Select date range on calendar (start & end date)',
+        holidaySubtext: 'Ideal for home, pet, or stable service during your holidays',
         rangeHintIdle: 'Click your start date on the calendar, then click your end date.',
         rangeHintPickEnd: 'Start date set ({start}) — now click your end date (or click {start} again for 1 day).',
         startDateLabel: 'Start date (From)',
@@ -1126,15 +1210,15 @@
         prevMonth: 'Previous',
         nextMonth: 'Next',
         slotsHeading: 'Start time on day 1',
-        slotsSubheading: 'Weekday evenings after work, or full-day slots on weekends',
+        slotsSubheading: 'Full-day slots Mon–Wed & Fri–Sun, from 13:30 on Thursdays',
         slotsOvernightHeading: 'Evening arrival time',
         slotsOvernightSubheading: 'Overnight stay until approx. 07:00 the next morning',
         blockedDayTitle: 'Blocked day (no visit)',
-        selectedSingle: 'Selected: {start} (1 care day)',
+        selectedSingle: 'Selected: {start} (1 visit day)',
         selectedRange: 'Range: {start} to {end} ({active} {activeLabel})',
         skippedNotice: '{count} blocked day excluded from total',
         skippedNoticePlural: '{count} blocked days excluded from total',
-        mixedWeekdayHint: 'Note: On weekdays within your selected range, visits automatically take place after work (from {weekdayTime}).',
+        thursdayHint: 'On Thursdays, visits are available from early afternoon.',
         timeFormat: '{time}',
         overnightShort: 'Overnight on-site',
         recapSingle: 'Date: {start} at {time}',
@@ -1189,19 +1273,19 @@
         gformRetryBtn: 'Retry sync',
         newBookingBtn: 'Create another booking',
 
-        trustTitle: 'Personal & dependable: How care with Manuela Gabriel works',
+        trustTitle: 'Personal & dependable: How service with Manuela Gabriel works',
         trustIntro: 'Whether pets, houseplants, or stable chores — your home and animals stay in calm, experienced hands from Nidwalden & Obwalden.',
         trustStep1Title: 'Non-binding inquiry',
-        trustStep1Body: 'Select your service, start and end dates, and care notes online. I personally review availability right away.',
+        trustStep1Body: 'Select your service, start and end dates, and notes online. I personally review availability right away.',
         trustStep2Title: 'Personal meet-and-greet',
         trustStep2Body: 'Before the first visit, we meet calmly at your home or stable for key handover, feeding routines, and any questions.',
-        trustStep3Title: 'Reliable care & updates',
-        trustStep3Body: 'Your animals, plants, and stables are cared for just as agreed — with a quick daily WhatsApp photo update whenever desired.',
+        trustStep3Title: 'Reliable service & updates',
+        trustStep3Body: 'Your animals, plants, and stables are looked after just as agreed — with a quick daily WhatsApp photo update whenever desired.',
 
         impressumTitle: 'Contact, Imprint & Privacy',
         impressumRegion: 'Service area: Ennetmoos, Stans, Sarnen & surroundings (NW / OW, Switzerland)',
         impressumPrivacyTitle: 'Privacy Notice (Swiss FADP / nDSG)',
-        impressumPrivacyBody: 'Contact details and care instructions submitted through this page are used solely to review availability, contact you, and carry out your requested care, and are never shared with third parties for marketing.',
+        impressumPrivacyBody: 'Contact details and instructions submitted through this page are used solely to review availability, contact you, and carry out your requested service, and are never shared with third parties for marketing.',
 
         adminTitle: 'Host View & Calendar Sync (Manuela Gabriel)',
         adminSubtitle: 'Manage blocked weekdays, confirm requests & connect Google Calendar',
@@ -1209,7 +1293,7 @@
         adminWhatsappLabel: 'WhatsApp number (optional, +41…)',
         adminAutoMailto: 'Automatically trigger email app & Google Form on submit (<code class="bg-tint px-1 rounded">mailto:</code> + Connector)',
         adminBlockedTitle: 'Weekly blocked days',
-        adminBlockedDesc: 'Disabled weekdays appear crossed out on the calendar and are automatically excluded from multi-day billing.',
+        adminBlockedDesc: 'Disabled weekdays appear crossed out on the calendar and are automatically excluded from multi-day billing (all weekdays are open by default).',
         adminRequestsTitle: 'Locally saved booking inquiries',
         adminEmptyRequests: 'No local test or booking inquiries stored in this browser yet.',
         adminApproveBtn: 'Confirm',
@@ -1232,15 +1316,31 @@
         services: {
           group_a: {
             name: 'Home, Garden & Pets',
-            subtitle: 'Home service, garden watering, and indoor pets – e.g. feeding cats, dogs, and small pets, cleaning litter boxes or cages, walks, simple care, mail, airing rooms, and blinds.'
+            subtitle: 'Feeding, cleaning litter boxes/cages, walks, play and attention, coat grooming, simple medication. Watering potted and garden plants, emptying mail, storing parcels, airing rooms, and checks.',
+            infoPoints: [
+              'Applies to indoor pets and walks (outdoor stables and enclosures fall under "Stable, Pasture & Farm Animals").',
+              'Simple medication (e.g. tablets, drops) strictly according to your clear instructions.',
+              'Plant service covers watering and harvesting ripe vegetables if needed (no lawn mowing, weeding, or hedge trimming).',
+              'Optional visual check of aquariums, blinds, setting out waste, and daily photo updates.'
+            ]
           },
           group_b: {
             name: 'Stable, Pasture & Farm Animals',
-            subtitle: 'Private and small stables plus outdoor enclosures (max. 5 animals/day) – e.g. caring for horses, donkeys, sheep, goats, cattle, chickens, or outdoor rabbits, mucking out, hay, water, turnout, and simple care.'
+            subtitle: 'Mucking out, fresh bedding, hay/water supply, pasture turnout, routine checks, coat grooming, attention, and simple medication in stables and outdoor enclosures.',
+            infoPoints: [
+              'Applies to private and small stables as well as outdoor stables and enclosures.',
+              'Includes fence and stable checks, blanket/fly-mask changes depending on weather, and hand-leading as needed.',
+              'Stable routine and simple medication follow your introduction and instructions strictly.'
+            ]
           },
           overnight: {
             name: 'Overnight on-site stay',
-            subtitle: 'Overnight presence in your home (on request only) – e.g. evening and morning animal care incl. walks plus ongoing home service. Final price after meet-and-greet and agreement.'
+            subtitle: 'Overnight presence in your home incl. evening/morning feeding and checks. Strictly after a prior meet-and-greet and individual agreement.',
+            infoPoints: [
+              'Booking and final price strictly after a personal on-site meet-and-greet (key handover, routines, emergency contacts) and individual agreement.',
+              'The price depends on the number of animals, workload, and duration.',
+              'Daytime and overnight presence times are agreed individually.'
+            ]
           }
         },
         addons: {
@@ -1250,13 +1350,17 @@
           photo_update: 'Daily photo update via WhatsApp'
         },
         zones: {
-          sarnen: {
-            name: 'Sarnen & surroundings',
-            detail: 'Weekdays from 17:15 (directly after work, +0 min)'
+          included: {
+            name: 'Travel included',
+            detail: 'Alpnach, Buochs, Dallenwil, Ennetbürgen, Ennetmoos, Hergiswil, Kerns (village), Oberdorf, Sarnen, Stans, Stansstad.'
           },
-          ennetmoos: {
-            name: 'Ennetmoos / Stans & surroundings',
-            detail: 'Weekdays from 17:45 (incl. 30 min travel time)'
+          extended: {
+            name: 'Extended area',
+            detail: 'Beckenried, Emmetten, Giswil (valley), Sachseln, Wolfenschiessen (valley) plus elevated farms and mountain areas in OW/NW (e.g. Melchtal, Flüeli-Ranft, Schwendi, Oberrickenbach).'
+          },
+          other: {
+            name: 'Other locations',
+            detail: 'Engelberg, Lungern and locations outside the listed areas or remote mountain sites – travel fees and feasibility by arrangement.'
           }
         },
         mail: {
@@ -1266,7 +1370,7 @@
           secBooking: '--- BOOKING DETAILS ({id}) ---',
           category: 'Category',
           rate: 'Duration & rate',
-          overnightRate: 'from CHF {rate} / night (on request · final price after meet-and-greet and agreement)',
+          overnightRate: 'From CHF {rate} / night (on request · final price after meet-and-greet and agreement)',
           hourlyRate: '{hours} per day at CHF {rate}/hr (= CHF {daily} / day)',
           addons: 'Add-ons',
           zone: 'Location & travel',
@@ -1288,15 +1392,13 @@
         },
         moreInfoLabel: 'Good to know',
         optionInfo: {
-          group_a: 'Ideal for home service, garden watering, and indoor pets such as cats, dogs, and small animals. Includes feeding, cleaning litter boxes or cages, walks, simple care, collecting mail, airing rooms, and operating blinds.',
-          group_b: 'For private or small stables and outdoor enclosures (max. 5 animals per day) — such as horses, donkeys, sheep, goats, cattle, chickens, or outdoor rabbits. Covers feeding, mucking out, hay, water, turnout, and simple care.',
-          overnight: 'Overnight presence right in your home (approx. 19:00 to 07:00, on request only), including evening and morning animal care with walks plus ongoing home service. Indicative rate from CHF 135 per night — final price is agreed after a personal meet-and-greet.',
           plants_extra: 'Pick this if you have a larger outdoor garden, raised beds, or a greenhouse in addition to normal houseplants. It lets me schedule enough extra time to water everything thoroughly.',
           meds: 'For pets that need pills, drops, ointments, or a special medical diet on a set schedule. We go through the exact instructions together beforehand so every dose is given safely.',
           extra_walk: 'An extra walk in the morning or evening — great for energetic dogs or full days away when your dog needs a second outing.',
           photo_update: 'Included at no extra cost: if checked, I send you a quick WhatsApp message and photo after each visit so you can relax knowing everyone is happy at home.',
-          sarnen: 'For visits in Sarnen and the immediate area. On weekdays I can arrive right after work starting at 17:15, with no extra travel fee.',
-          ennetmoos: 'For visits in Ennetmoos, Stans, and nearby villages. Because of the ~30-minute drive from Sarnen, weekday slots start at 17:45 (CHF 8/day travel fee). On weekends, daytime slots start from 08:30.'
+          included: 'For visits in Alpnach, Buochs, Dallenwil, Ennetbürgen, Ennetmoos, Hergiswil, Kerns (village), Oberdorf, Sarnen, Stans, and Stansstad, travel is included free of charge (CHF 0).',
+          extended: 'For Beckenried, Emmetten, Giswil (valley), Sachseln, Wolfenschiessen (valley) and elevated farms/mountain areas in OW/NW, a +CHF 15 travel fee applies per visit (once per stay for overnight bookings).',
+          other: 'For Engelberg, Lungern, and locations outside the listed areas or remote mountain sites, we clarify travel fees and feasibility individually.'
         }
       },
 
@@ -1339,6 +1441,7 @@
         dossierBase: 'Servizio base / giorno',
         dossierTravel: 'Trasferta',
         dossierSubtotalDay: 'Tariffa giornaliera × giorni attivi',
+        dossierSubtotalNight: 'Pernottamento × notti',
         dossierSchedule: 'Periodo desiderato',
         dossierNoObligation: 'Richiesta non vincolante · Nessun pagamento prima della conferma',
 
@@ -1346,7 +1449,13 @@
         unitPerNight: 'su richiesta',
         priceFrom: 'da {amount}',
         priceFromOnRequest: 'da {amount} (su richiesta)',
+        pricePlusTravelOnRequest: '{amount} + trasferta (su richiesta)',
+        priceFromExclTravelOnRequest: 'da {amount} (escl. trasferta, su richiesta)',
         onRequestSuffix: '(su richiesta)',
+        travelExclHint: 'escl. trasferta su accordo',
+        travelPerVisit: '+CHF {fee} / visita',
+        travelOneTime: 'una tantum per soggiorno',
+        travelOnRequest: 'su richiesta',
         perHourShort: '/ora',
         hourShort: 'ore',
         perDay: '/ giorno',
@@ -1358,18 +1467,18 @@
         activeDayPlural: 'giorni attivi',
 
         hoursTitle: 'Durata desiderata al giorno',
-        hoursSubtitle: 'Scegli quante ore al giorno per {service} (CHF {rate} / ora)',
-        overnightTitle: 'Pernottamento sul posto',
-        overnightSubtitle: 'Presenza notturna a casa tua (ca. 19:00 alle 07:00, solo su richiesta)',
-        overnightPill: 'da CHF {rate} a notte (su richiesta · prezzo definitivo dopo incontro e accordo)',
+        hoursSubtitle: 'Minimo 1 ora (tempo effettivo sul posto) – CHF {rate} / ora',
+        overnightTitle: 'Pernottamento sul posto (su richiesta)',
+        overnightSubtitle: 'Presenza notturna dopo incontro conoscitivo personale e accordo individuale',
+        overnightPill: 'Da CHF {rate} a notte (prezzo definitivo su accordo)',
 
         addonsHeading: 'Servizi aggiuntivi per visita',
         addonsSubheading: 'Opzionali: irrigazione giardino, somministrazione farmaci, passeggiata extra o foto quotidiane su WhatsApp.',
-        zonesHeading: 'Luogo d’intervento & orari',
-        zonesBadge: 'Tempo di viaggio auto',
-        zonesSubheading: 'Nei giorni feriali gli interventi iniziano dopo il lavoro a Sarnen (dalle 17:15) o con 30 min di tragitto a Ennetmoos/Stans (dalle 17:45).',
+        zonesHeading: 'Luogo & trasferta',
+        zonesSubheading: 'Scegli la zona del luogo d’intervento in Obvaldo o Nidvaldo. Eventuali spese di trasferta valgono per visita (una tantum per soggiorno nei pernottamenti).',
 
         rangeHeaderTitle: 'Seleziona il periodo nel calendario (inizio & fine)',
+        holidaySubtext: 'Ideale per servizio casa, animali o stalla durante le vacanze',
         rangeHintIdle: 'Clicca sulla data d’inizio nel calendario e poi sulla data di fine.',
         rangeHintPickEnd: 'Inizio scelto ({start}) — ora clicca sulla data di fine (o di nuovo su {start} per 1 giorno).',
         startDateLabel: 'Data d’inizio (Dal)',
@@ -1379,7 +1488,7 @@
         prevMonth: 'Precedente',
         nextMonth: 'Successivo',
         slotsHeading: 'Orario d’inizio (giorno 1)',
-        slotsSubheading: 'La sera nei feriali, tutto il giorno nel fine settimana',
+        slotsSubheading: 'Tutto il giorno lun–mer & ven–dom, giovedì dalle 13:30',
         slotsOvernightHeading: 'Orario d’arrivo serale',
         slotsOvernightSubheading: 'Pernottamento sul posto fino alle ore 07:00 circa del mattino seguente',
         blockedDayTitle: 'Giorno bloccato (nessuna visita)',
@@ -1387,7 +1496,7 @@
         selectedRange: 'Periodo: {start} al {end} ({active} {activeLabel})',
         skippedNotice: '{count} giorno bloccato escluso dal totale',
         skippedNoticePlural: '{count} giorni bloccati esclusi dal totale',
-        mixedWeekdayHint: 'Nota: nei giorni feriali inclusi nel periodo la visita avviene automaticamente dopo il lavoro (dalle {weekdayTime}).',
+        thursdayHint: 'Il giovedì gli interventi sono disponibili dal primo pomeriggio.',
         timeFormat: 'ore {time}',
         overnightShort: 'Pernottamento sul posto',
         recapSingle: 'Data: {start} alle {time}',
@@ -1442,7 +1551,7 @@
         gformRetryBtn: 'Riprova',
         newBookingBtn: 'Inserisci un’altra richiesta',
 
-        trustTitle: 'Personale & affidabile: come funziona l’assistenza con Manuela Gabriel',
+        trustTitle: 'Personale & affidabile: come funziona il servizio con Manuela Gabriel',
         trustIntro: 'Animali, piante o stalla — affidi la tua casa a mani tranquille ed esperte della regione di Nidvaldo e Obvaldo.',
         trustStep1Title: 'Richiesta non vincolante',
         trustStep1Body: 'Scegli online il servizio, le date di inizio e fine e le tue indicazioni. Verifico personalmente la disponibilità.',
@@ -1462,7 +1571,7 @@
         adminWhatsappLabel: 'Numero WhatsApp (opzionale, +41…)',
         adminAutoMailto: 'Apri automaticamente app e-mail & Google Form all’invio (<code class="bg-tint px-1 rounded">mailto:</code> + Connettore)',
         adminBlockedTitle: 'Giorni settimanali bloccati',
-        adminBlockedDesc: 'I giorni disattivati appaiono barrati nel calendario e vengono esclusi dal totale nei periodi di più giorni.',
+        adminBlockedDesc: 'I giorni disattivati appaiono barrati nel calendario e vengono esclusi dal totale nei periodi di più giorni (di default tutti i giorni sono disponibili).',
         adminRequestsTitle: 'Richieste salvate localmente',
         adminEmptyRequests: 'Nessuna richiesta salvata localmente in questo browser.',
         adminApproveBtn: 'Conferma',
@@ -1485,15 +1594,31 @@
         services: {
           group_a: {
             name: 'Casa, Giardino & Animali domestici',
-            subtitle: 'Servizio casa, irrigazione giardino e animali domestici – es. nutrire gatti, cani e piccoli animali, pulire lettiere o gabbie, passeggiate, cure semplici, posta, arieggiare e tapparelle.'
+            subtitle: 'Pasti, pulizia lettiere/gabbie, passeggiate, gioco e attenzioni, cura del pelo, semplice somministrazione di farmaci. Annaffiare piante in vaso e giardino, ritirare posta e pacchi, arieggiare e giri di controllo.',
+            infoPoints: [
+              'Vale per animali in casa e passeggiate (stalle esterne e recinti rientrano in «Stalla, Pascolo & Animali da cortile»).',
+              'Semplice somministrazione di farmaci (es. compresse, gocce) esclusivamente secondo le tue istruzioni chiare.',
+              'Il servizio piante comprende irrigazione e, se necessario, raccolta di verdura matura (nessun taglio erba, diserbo o potatura siepi).',
+              'Su richiesta incl. controllo visivo di acquari, tapparelle, preparazione rifiuti e aggiornamento fotografico quotidiano.'
+            ]
           },
           group_b: {
             name: 'Stalla, Pascolo & Animali da cortile',
-            subtitle: 'Stalle private o piccole e recinti esterni (max. 5 animali/giorno) – es. cura di cavalli, asini, pecore, capre, bovini, galline o conigli all’esterno, pulizia box, fieno, acqua, pascolo e cure semplici.'
+            subtitle: 'Pulizia box, lettiera, fieno/acqua, pascolo, giri di controllo, cura del pelo, attenzioni e semplice somministrazione di farmaci in stalla e nei recinti esterni.',
+            infoPoints: [
+              'Vale per stalle private e piccole nonché stalle esterne e recinti esterni.',
+              'Comprende al bisogno anche controllo recinzioni e stalla, cambio coperte/maschere antimosche secondo il meteo e conduzione alla mano.',
+              'La routine di stalla e la semplice somministrazione di farmaci seguono rigorosamente la tua introduzione e istruzione.'
+            ]
           },
           overnight: {
             name: 'Pernottamento sul posto',
-            subtitle: 'Presenza notturna a casa tua (solo su richiesta) – es. cura serale e mattutina degli animali incl. passeggiate e servizio casa. Prezzo definitivo dopo incontro conoscitivo e accordo.'
+            subtitle: 'Presenza notturna a casa tua incl. pasti serali/mattutini e giri di controllo. Esclusivamente previo incontro conoscitivo e accordo individuale.',
+            infoPoints: [
+              'Prenotazione e prezzo definitivo esclusivamente dopo incontro conoscitivo personale sul posto (consegna chiavi, routine, contatti d’emergenza) e accordo individuale.',
+              'Il prezzo dipende dal numero di animali, dall’impegno e dalla durata.',
+              'Gli orari di presenza diurna e notturna vengono concordati individualmente.'
+            ]
           }
         },
         addons: {
@@ -1503,13 +1628,17 @@
           photo_update: 'Aggiornamento fotografico quotidiano via WhatsApp'
         },
         zones: {
-          sarnen: {
-            name: 'Sarnen & dintorni',
-            detail: 'Nei giorni feriali dalle 17:15 (subito dopo il lavoro, +0 min)'
+          included: {
+            name: 'Trasferta inclusa',
+            detail: 'Alpnach, Buochs, Dallenwil, Ennetbürgen, Ennetmoos, Hergiswil, Kerns (paese), Oberdorf, Sarnen, Stans, Stansstad.'
           },
-          ennetmoos: {
-            name: 'Ennetmoos / Stans & dintorni',
-            detail: 'Nei giorni feriali dalle 17:45 (30 min di tragitto inclusi)'
+          extended: {
+            name: 'Zona estesa',
+            detail: 'Beckenried, Emmetten, Giswil (valle), Sachseln, Wolfenschiessen (valle) nonché fattorie in quota e zone di montagna in OW/NW (es. Melchtal, Flüeli-Ranft, Schwendi, Oberrickenbach).'
+          },
+          other: {
+            name: 'Altre località',
+            detail: 'Engelberg, Lungern nonché località al di fuori delle zone indicate e zone di montagna isolate – spese di trasferta e fattibilità su accordo.'
           }
         },
         mail: {
@@ -1519,7 +1648,7 @@
           secBooking: '--- DETTAGLI RICHIESTA ({id}) ---',
           category: 'Categoria',
           rate: 'Durata & tariffa',
-          overnightRate: 'da CHF {rate} / notte (su richiesta · prezzo definitivo dopo incontro conoscitivo e accordo)',
+          overnightRate: 'Da CHF {rate} / notte (su richiesta · prezzo definitivo dopo incontro conoscitivo e accordo)',
           hourlyRate: '{hours} al giorno a CHF {rate}/ora (= CHF {daily} / giorno)',
           addons: 'Servizi aggiuntivi',
           zone: 'Luogo & trasferta',
@@ -1541,15 +1670,13 @@
         },
         moreInfoLabel: 'Buono a sapersi',
         optionInfo: {
-          group_a: 'Ideale per servizio casa, giardino e animali domestici come gatti, cani e piccoli animali. Include pasti, pulizia lettiere o gabbie, passeggiate, cure semplici, posta, arieggiare e tapparelle.',
-          group_b: 'Per stalle private o piccole e recinti esterni (max. 5 animali al giorno) – come cavalli, asini, pecore, capre, bovini, galline o conigli all’esterno. Include cura, pulizia box, fieno, acqua, pascolo e cure semplici.',
-          overnight: 'Presenza notturna direttamente a casa tua (ca. 19:00 – 07:00, solo su richiesta), incluse cura serale e mattutina degli animali con passeggiate e servizio casa. Tariffa indicativa da CHF 135 a notte – prezzo definitivo concordato dopo incontro conoscitivo.',
           plants_extra: 'Scegli questa opzione se, oltre alle piante da interno, bisogna annaffiare un grande giardino, aiuole o una serra. Così posso prevedere il tempo necessario.',
           meds: 'Per animali che necessitano di compresse, gocce, pomate o diete speciali a orari precisi. Concordiamo insieme le dosi esatte in anticipo per la massima sicurezza.',
           extra_walk: 'Una passeggiata in più al mattino o alla sera — ideale per cani pieni di energia o quando stai via tutto il giorno.',
           photo_update: 'Incluso gratuitamente: se selezionato, ti invio un breve messaggio con una foto su WhatsApp dopo ogni visita, così sai sempre che a casa va tutto bene.',
-          sarnen: 'Per interventi a Sarnen e nelle immediate vicinanze. Nei giorni feriali posso arrivare subito dopo il lavoro dalle 17:15, senza spese di trasferta.',
-          ennetmoos: 'Per interventi a Ennetmoos, Stans e dintorni. Per via dei circa 30 minuti di tragitto da Sarnen, nei giorni feriali le fasce iniziano dalle 17:45 (trasferta CHF 8/giorno). Nel fine settimana gli orari partono dalle 08:30.'
+          included: 'Per interventi ad Alpnach, Buochs, Dallenwil, Ennetbürgen, Ennetmoos, Hergiswil, Kerns (paese), Oberdorf, Sarnen, Stans e Stansstad la trasferta è inclusa gratuitamente (CHF 0).',
+          extended: 'Per Beckenried, Emmetten, Giswil (valle), Sachseln, Wolfenschiessen (valle) e fattorie/zone di montagna in OW/NW si applica un supplemento di +CHF 15 per visita (una tantum per soggiorno nei pernottamenti).',
+          other: 'Per Engelberg, Lungern e località fuori dalle zone indicate o isolate concordiamo personalmente spese di trasferta e fattibilità.'
         }
       }
     };
@@ -1560,36 +1687,33 @@
     const SERVICES = [
       {
         id: 'group_a',
-        hourlyRate: 38,
+        hourlyRate: 50,
+        billingType: 'hourly',
+        defaultHours: 1,
+        minHours: 1,
+        maxHours: 8,
+        presets: [1, 1.5, 2, 3, 4],
+        image: 'assets/service-gruppe-a.webp'
+      },
+      {
+        id: 'group_b',
+        hourlyRate: 65,
         billingType: 'hourly',
         defaultHours: 1.5,
         minHours: 1,
         maxHours: 8,
-        presets: [1, 1.5, 2, 3, 4],
-        image: 'assets/service-gruppe-a.webp',
-        badgeStyle: 'bg-pineSoft text-pine'
-      },
-      {
-        id: 'group_b',
-        hourlyRate: 52,
-        billingType: 'hourly',
-        defaultHours: 2,
-        minHours: 1,
-        maxHours: 8,
-        presets: [1.5, 2, 3, 4, 6],
-        image: 'assets/service-gruppe-b.webp',
-        badgeStyle: 'bg-russetSoft text-russet'
+        presets: [1, 1.5, 2, 3, 4, 6],
+        image: 'assets/service-gruppe-b.webp'
       },
       {
         id: 'overnight',
-        flatNightRate: 135,
+        flatNightRate: 150,
         billingType: 'overnight',
         defaultHours: 12,
         minHours: 10,
         maxHours: 14,
         presets: [12],
-        image: 'assets/service-overnight.webp',
-        badgeStyle: 'bg-ochreSoft text-timber'
+        image: 'assets/service-overnight.webp'
       }
     ];
 
@@ -1601,14 +1725,15 @@
     ];
 
     const ZONES = [
-      { id: 'sarnen', offsetMin: 0, fee: 0 },
-      { id: 'ennetmoos', offsetMin: 30, fee: 8 }
+      { id: 'included', fee: 0, isOnRequest: false },
+      { id: 'extended', fee: 15, isOnRequest: false },
+      { id: 'other', fee: 0, isOnRequest: true }
     ];
 
     const DEFAULT_HOST_EMAIL = 'manoualady@gmail.com';
     const DEFAULT_HOST_WHATSAPP = '';
 
-    // Google Form "Betreuungsanfrage" Live Connector Schema
+    // Google Form Live Connector Schema
     const GOOGLE_FORM_ID = '1FAIpQLSe3FUH_Dpl1s_rvXuQ3L5jr0Exo5qgFSN7F0Tmd9UydsKzi1g';
     const GOOGLE_FORM_VIEW_URL = `https://docs.google.com/forms/d/e/${GOOGLE_FORM_ID}/viewform`;
     const GOOGLE_FORM_RESPONSE_URL = `https://docs.google.com/forms/d/e/${GOOGLE_FORM_ID}/formResponse`;
@@ -1626,6 +1751,7 @@
     };
 
     const CHECK_SVG = '<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>';
+    const INFO_ICON_SVG = '<svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 16v-4m0-4h.01"/></svg>';
 
     function safeGetStorage(key, fallback) {
       try {
@@ -1682,9 +1808,9 @@
       maxReachedStep: 1,
       mobileDrawerOpen: false,
       selectedServiceId: 'group_a',
-      hoursPerDay: 1.5,
+      hoursPerDay: 1,
       selectedAddons: ['photo_update'],
-      selectedZoneId: 'ennetmoos',
+      selectedZoneId: 'included',
       visitDays: 1,
       calendarYear: new Date().getFullYear(),
       calendarMonth: new Date().getMonth(),
@@ -1696,7 +1822,7 @@
       hostEmail: resolveInitialHostEmail(),
       hostWhatsapp: safeGetStorage('hg_host_whatsapp', DEFAULT_HOST_WHATSAPP),
       autoOpenMailto: safeGetStorage('hg_auto_mailto', 'true') !== 'false',
-      blockedWeekdays: safeGetJSONStorage('hg_blocked_weekdays', [1]),
+      blockedWeekdays: safeGetJSONStorage('hg_blocked_weekdays', []),
       blockedDates: [],
       pendingRequests: safeGetJSONStorage('hg_requests', []),
       lastBooking: null
@@ -1739,6 +1865,7 @@
       return t('timeFormat', { time: timeStr });
     }
 
+    const CARD_INFO_HOVER_MS = 350;
     const HOVER_INFO_DELAY_MS = 3000;
     const hoverInfoState = {
       openTimer: null,
@@ -1761,8 +1888,21 @@
       return '';
     }
 
+    function getOptionInfoPoints(key) {
+      if (!SERVICES.some(sv => sv.id === key)) return null;
+      const copy = getServiceText(key);
+      return Array.isArray(copy && copy.infoPoints) ? copy.infoPoints : null;
+    }
+
     function getOptionInfoBody(key) {
       return (dict().optionInfo && dict().optionInfo[key]) || (I18N.de.optionInfo && I18N.de.optionInfo[key]) || '';
+    }
+
+    function syncCardInfoExpanded(activeKey) {
+      document.querySelectorAll('.info-trigger-btn[data-card-info]').forEach(btn => {
+        const isOpen = Boolean(activeKey) && btn.getAttribute('data-card-info') === activeKey;
+        btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
     }
 
     function clearHoverTimers() {
@@ -1801,15 +1941,38 @@
 
     function showOptionInfoPopup(key, anchorEl) {
       const popup = document.getElementById('optionInfoPopup');
+      const points = getOptionInfoPoints(key);
       const body = getOptionInfoBody(key);
-      if (!popup || !body || !anchorEl) return;
+      if (!popup || !anchorEl || ((!points || points.length === 0) && !body)) return;
 
       document.getElementById('optionInfoLabel').textContent = t('moreInfoLabel');
       document.getElementById('optionInfoTitle').textContent = getOptionInfoTitle(key);
-      document.getElementById('optionInfoBody').textContent = body;
+
+      const bodyEl = document.getElementById('optionInfoBody');
+      const listEl = document.getElementById('optionInfoList');
+
+      if (points && points.length > 0 && listEl) {
+        bodyEl.textContent = '';
+        bodyEl.classList.add('hidden');
+        listEl.innerHTML = '';
+        points.forEach(pt => {
+          const li = document.createElement('li');
+          li.textContent = pt;
+          listEl.appendChild(li);
+        });
+        listEl.classList.remove('hidden');
+      } else {
+        if (listEl) {
+          listEl.innerHTML = '';
+          listEl.classList.add('hidden');
+        }
+        bodyEl.textContent = body;
+        bodyEl.classList.remove('hidden');
+      }
 
       hoverInfoState.activeKey = key;
       hoverInfoState.anchorEl = anchorEl;
+      syncCardInfoExpanded(key);
 
       popup.classList.remove('hidden');
       positionOptionInfoPopup(popup, anchorEl);
@@ -1819,8 +1982,18 @@
       clearHoverTimers();
       hoverInfoState.activeKey = null;
       hoverInfoState.anchorEl = null;
+      syncCardInfoExpanded(null);
       const popup = document.getElementById('optionInfoPopup');
       if (popup) popup.classList.add('hidden');
+    }
+
+    function toggleCardInfoPopover(key, btnEl) {
+      if (hoverInfoState.activeKey === key) {
+        hideOptionInfoPopup();
+        return;
+      }
+      clearHoverTimers();
+      showOptionInfoPopup(key, btnEl);
     }
 
     function scheduleHideOptionInfoPopup() {
@@ -1847,7 +2020,37 @@
         });
       }
 
-      document.querySelectorAll('#step1 [data-info-key]').forEach(el => {
+      document.querySelectorAll('.info-trigger-btn[data-card-info]').forEach(btn => {
+        const key = btn.getAttribute('data-card-info');
+        btn.addEventListener('pointerenter', (e) => {
+          if (e.pointerType === 'touch') return;
+          if (hoverInfoState.hideTimer) {
+            clearTimeout(hoverInfoState.hideTimer);
+            hoverInfoState.hideTimer = null;
+          }
+          if (hoverInfoState.activeKey === key) return;
+          if (hoverInfoState.openTimer) clearTimeout(hoverInfoState.openTimer);
+          hoverInfoState.openTimer = setTimeout(() => {
+            hoverInfoState.openTimer = null;
+            if (state.step === 1 && btn.isConnected) {
+              showOptionInfoPopup(key, btn);
+            }
+          }, CARD_INFO_HOVER_MS);
+        });
+
+        btn.addEventListener('pointerleave', (e) => {
+          if (e.pointerType === 'touch') return;
+          if (hoverInfoState.openTimer) {
+            clearTimeout(hoverInfoState.openTimer);
+            hoverInfoState.openTimer = null;
+          }
+          if (hoverInfoState.activeKey === key) {
+            scheduleHideOptionInfoPopup();
+          }
+        });
+      });
+
+      document.querySelectorAll('#addonList [data-info-key], #zoneList [data-info-key]').forEach(el => {
         const key = el.getAttribute('data-info-key');
         el.addEventListener('pointerenter', (e) => {
           if (e.pointerType === 'touch') return;
@@ -1988,7 +2191,12 @@
 
       document.addEventListener('click', (e) => {
         const infoPopup = document.getElementById('optionInfoPopup');
-        if (infoPopup && !infoPopup.classList.contains('hidden') && !infoPopup.contains(e.target)) {
+        if (
+          infoPopup &&
+          !infoPopup.classList.contains('hidden') &&
+          !infoPopup.contains(e.target) &&
+          !(e.target && e.target.closest && e.target.closest('.info-trigger-btn'))
+        ) {
           hideOptionInfoPopup();
         }
       });
@@ -2084,7 +2292,7 @@
 
     function getRangeStats(startISO = state.selectedDateStr, endISO = state.endDateStr || state.selectedDateStr) {
       if (!startISO) {
-        return { startISO: '', endISO: '', calendarDays: 1, activeDates: [], skippedDates: [], activeCount: 1, hasMixedWeekdayMorning: false };
+        return { startISO: '', endISO: '', calendarDays: 1, activeDates: [], skippedDates: [], activeCount: 1, showThursdayHint: false };
       }
       const safeEndISO = endISO && endISO >= startISO ? endISO : startISO;
       const startObj = parseISODate(startISO);
@@ -2106,21 +2314,12 @@
       }
 
       const activeCount = Math.max(1, activeDates.length);
-      const hasWeekend = activeDates.some(iso => {
-        const day = parseISODate(iso).getDay();
-        return day === 0 || day === 6;
-      });
-      const hasWeekday = activeDates.some(iso => {
-        const day = parseISODate(iso).getDay();
-        return day >= 1 && day <= 5;
-      });
       const service = getSelectedService();
-      const hasMixedWeekdayMorning =
+      const isStartThursday = startObj.getDay() === 4;
+      const hasThursdayInRange = activeDates.some(iso => parseISODate(iso).getDay() === 4);
+      const showThursdayHint =
         service.billingType !== 'overnight' &&
-        hasWeekend &&
-        hasWeekday &&
-        Boolean(state.selectedTime) &&
-        state.selectedTime < '17:15';
+        (isStartThursday || (hasThursdayInRange && Boolean(state.selectedTime) && state.selectedTime < '13:30'));
 
       return {
         startISO,
@@ -2129,7 +2328,7 @@
         activeDates,
         skippedDates,
         activeCount,
-        hasMixedWeekdayMorning
+        showThursdayHint
       };
     }
 
@@ -2147,16 +2346,58 @@
       return SERVICES.find(s => s.id === state.selectedServiceId) || SERVICES[0];
     }
 
+    function getSelectedZone() {
+      return ZONES.find(z => z.id === state.selectedZoneId) || ZONES[0];
+    }
+
     function formatServiceAmount(amount, service) {
       return service && service.billingType === 'overnight'
         ? t('priceFrom', { amount: formatCHF(amount) })
         : formatCHF(amount);
     }
 
-    function formatServiceTotal(amount, service) {
-      return service && service.billingType === 'overnight'
-        ? t('priceFromOnRequest', { amount: formatCHF(amount) })
-        : formatCHF(amount);
+    function formatBookingPrice(amount, service, zone = getSelectedZone()) {
+      const isOvernight = Boolean(service && service.billingType === 'overnight');
+      const isTravelOnRequest = Boolean(zone && zone.isOnRequest);
+      const formatted = formatCHF(amount);
+      if (isOvernight && isTravelOnRequest) {
+        return t('priceFromExclTravelOnRequest', { amount: formatted });
+      }
+      if (isOvernight) {
+        return t('priceFromOnRequest', { amount: formatted });
+      }
+      if (isTravelOnRequest) {
+        return t('pricePlusTravelOnRequest', { amount: formatted });
+      }
+      return formatted;
+    }
+
+    function formatCompactPriceParts(amount, service, zone = getSelectedZone()) {
+      const isOvernight = Boolean(service && service.billingType === 'overnight');
+      const isTravelOnRequest = Boolean(zone && zone.isOnRequest);
+      const formatted = formatCHF(amount);
+      if (isOvernight || isTravelOnRequest) {
+        return {
+          main: t('priceFrom', { amount: formatted }),
+          suffix: t('onRequestSuffix'),
+          note: isTravelOnRequest ? t('travelExclHint') : ''
+        };
+      }
+      return {
+        main: formatted,
+        suffix: '',
+        note: ''
+      };
+    }
+
+    function formatZoneFeeLabel(zone, service = getSelectedService()) {
+      if (!zone) return 'CHF 0';
+      if (zone.isOnRequest) return t('travelOnRequest');
+      if (zone.fee === 0) return 'CHF 0';
+      if (service && service.billingType === 'overnight') {
+        return `+CHF ${zone.fee} (${t('travelOneTime')})`;
+      }
+      return t('travelPerVisit', { fee: zone.fee });
     }
 
     function getBaseDailyServiceCost(service = getSelectedService(), hours = state.hoursPerDay) {
@@ -2168,22 +2409,37 @@
 
     function getPricingBreakdown() {
       const service = getSelectedService();
-      const zone = ZONES.find(z => z.id === state.selectedZoneId) || ZONES[0];
+      const zone = getSelectedZone();
+      const isOvernight = service.billingType === 'overnight';
       const baseDaily = getBaseDailyServiceCost(service, state.hoursPerDay);
       const selectedAddonObjs = state.selectedAddons
         .map(id => ADDONS.find(a => a.id === id))
         .filter(Boolean);
       const addonsDaily = selectedAddonObjs.reduce((sum, a) => sum + a.price, 0);
-      const perDayTotal = Math.round((baseDaily + addonsDaily + zone.fee) * 100) / 100;
       const rangeStats = getRangeStats();
-      const grandTotal = Math.round(perDayTotal * rangeStats.activeCount * 100) / 100;
+
+      let perDayTotal;
+      let travelTotal;
+      let grandTotal;
+      if (isOvernight) {
+        perDayTotal = Math.round((baseDaily + addonsDaily) * 100) / 100;
+        travelTotal = zone.fee;
+        grandTotal = Math.round((perDayTotal * rangeStats.activeCount + travelTotal) * 100) / 100;
+      } else {
+        perDayTotal = Math.round((baseDaily + addonsDaily + zone.fee) * 100) / 100;
+        travelTotal = Math.round(zone.fee * rangeStats.activeCount * 100) / 100;
+        grandTotal = Math.round(perDayTotal * rangeStats.activeCount * 100) / 100;
+      }
+
       return {
         service,
         zone,
+        isOvernight,
         baseDaily,
         selectedAddonObjs,
         addonsDaily,
         perDayTotal,
+        travelTotal,
         rangeStats,
         grandTotal
       };
@@ -2209,7 +2465,7 @@
           : t('unitPerHour');
 
         return `
-          <button type="button" data-info-key="${s.id}" onclick="selectService('${s.id}')" aria-pressed="${active}" class="group rounded-xl text-left flex flex-col justify-between gap-3 transition bg-sheet ${
+          <div role="button" tabindex="0" onclick="selectService('${s.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectService('${s.id}');}" aria-pressed="${active}" class="group rounded-xl text-left flex flex-col justify-between gap-3 transition bg-sheet cursor-pointer ${
             active
               ? 'border-2 border-pine p-[15px] shadow-[0_4px_14px_rgba(30,55,41,0.08)]'
               : 'border border-stoneRule p-4 hover:border-pine/55'
@@ -2232,13 +2488,18 @@
 
               <div class="font-bold text-base text-timber leading-snug">${copy.name}</div>
               <p class="text-xs sm:text-[13px] text-slateMoss mt-1.5 leading-relaxed">${copy.subtitle}</p>
+              <div>
+                <button type="button" class="info-trigger-btn" data-card-info="${s.id}" aria-expanded="false" onclick="event.stopPropagation(); toggleCardInfoPopover('${s.id}', this)" onkeydown="event.stopPropagation();">
+                  ${INFO_ICON_SVG}<span>${t('moreInfoLabel')}</span>
+                </button>
+              </div>
             </div>
 
             <div class="pt-3 mt-1 border-t border-stoneRule/80 flex items-baseline justify-between gap-2 w-full tabular">
               <span class="text-xs text-slateMoss">${unitDisplay}</span>
               <span class="font-bold text-base text-timber">${priceDisplay}</span>
             </div>
-          </button>
+          </div>
         `;
       }).join('');
 
@@ -2266,6 +2527,11 @@
       zoneList.innerHTML = ZONES.map(z => {
         const active = state.selectedZoneId === z.id;
         const zCopy = getZoneText(z.id);
+        const priceRight = z.isOnRequest
+          ? t('travelOnRequest')
+          : z.fee === 0
+            ? 'CHF 0'
+            : t('travelPerVisit', { fee: z.fee });
         return `
           <button type="button" data-info-key="${z.id}" onclick="selectZone('${z.id}')" aria-pressed="${active}" class="rounded-lg text-left transition bg-sheet ${
             active ? 'border-2 border-pine p-[15px]' : 'border border-stoneRule p-4 hover:bg-tint/40'
@@ -2275,7 +2541,7 @@
                 <span class="slot-radio ${active ? 'active' : ''}"></span>
                 <span class="font-bold text-sm text-timber">${zCopy.name}</span>
               </div>
-              <span class="text-xs sm:text-sm font-bold tabular flex-shrink-0 ${active ? 'text-pine' : 'text-slateMoss'}">${z.fee === 0 ? 'CHF 0' : `+CHF ${z.fee}${t('perDayCompact')}`}</span>
+              <span class="text-xs sm:text-sm font-bold tabular flex-shrink-0 ${active ? 'text-pine' : 'text-slateMoss'}">${priceRight}</span>
             </div>
             <p class="text-xs text-slateMoss mt-1.5 pl-7 leading-relaxed">${zCopy.detail}</p>
           </button>
@@ -2287,7 +2553,6 @@
 
     function renderHoursSelector() {
       const service = getSelectedService();
-      const sCopy = getServiceText(service.id);
       const titleEl = document.getElementById('hoursPanelTitle');
       const subtitleEl = document.getElementById('hoursPanelSubtitle');
       const stepperEl = document.getElementById('hoursStepperControls');
@@ -2305,7 +2570,7 @@
         `;
       } else {
         titleEl.textContent = t('hoursTitle');
-        subtitleEl.textContent = t('hoursSubtitle', { service: sCopy.name, rate: service.hourlyRate });
+        subtitleEl.textContent = t('hoursSubtitle', { rate: service.hourlyRate });
         stepperEl.classList.remove('hidden');
         labelEl.textContent = `${formatHours(state.hoursPerDay)} ${t('perDay')}`;
 
@@ -2356,6 +2621,7 @@
         state.selectedAddons.push(id);
       }
       renderStep1();
+      renderTimeSlots();
       updateBottomBarAndDossier();
     }
 
@@ -2667,9 +2933,8 @@
 
       const mixedHintEl = document.getElementById('mixedScheduleHint');
       if (mixedHintEl) {
-        if (stats.hasMixedWeekdayMorning) {
-          const wkTime = state.selectedZoneId === 'sarnen' ? '17:15' : '17:45';
-          mixedHintEl.textContent = t('mixedWeekdayHint', { weekdayTime: wkTime });
+        if (stats.showThursdayHint) {
+          mixedHintEl.textContent = t('thursdayHint');
           mixedHintEl.classList.remove('hidden');
         } else {
           mixedHintEl.classList.add('hidden');
@@ -2683,17 +2948,11 @@
         return ['18:00', '18:30', '19:00', '19:30', '20:00'];
       }
 
-      const zone = ZONES.find(z => z.id === state.selectedZoneId) || ZONES[0];
       const day = dateObj.getDay();
-      const isWeekend = day === 0 || day === 6;
-
-      if (isWeekend) {
-        return ['08:30', '10:00', '11:30', '14:00', '16:30', '18:00'];
+      if (day === 4) {
+        return ['13:30', '15:30', '17:30', '19:00'];
       }
-      if (zone.offsetMin >= 30) {
-        return ['17:45', '18:15', '18:45', '19:15', '19:45'];
-      }
-      return ['17:15', '17:45', '18:15', '18:45', '19:15', '19:45'];
+      return ['07:30', '09:00', '11:00', '13:30', '15:30', '17:30', '19:00'];
     }
 
     function renderTimeSlots() {
@@ -2703,7 +2962,8 @@
         state.selectedTime = slots[0];
       }
 
-      const service = getSelectedService();
+      const b = getPricingBreakdown();
+      const service = b.service;
       const slotsHeadingEl = document.getElementById('slotsHeadingEl');
       const slotsSubEl = document.getElementById('slotsSubheadingEl');
       if (slotsHeadingEl && slotsSubEl) {
@@ -2719,6 +2979,7 @@
       const durationBadge = service.billingType === 'overnight'
         ? t('overnightShort')
         : `${formatHours(state.hoursPerDay)} ${t('perDay')}`;
+      const priceParts = formatCompactPriceParts(b.grandTotal, b.service, b.zone);
 
       const list = document.getElementById('timeSlotList');
       list.innerHTML = slots.map(time => {
@@ -2733,7 +2994,10 @@
               <span class="slot-radio ${active ? 'active' : ''}"></span>
               <span class="text-sm sm:text-base font-bold text-timber">${formatTimeLabel(time)}</span>
             </div>
-            <span class="text-xs font-medium text-slateMoss">${durationBadge}</span>
+            <div class="text-right leading-snug">
+              <div class="text-xs font-bold ${active ? 'text-pine' : 'text-timber'}">${priceParts.main}${priceParts.suffix ? ` <span class="font-semibold text-slateMoss">${priceParts.suffix}</span>` : ''}</div>
+              <div class="text-[11px] font-medium text-slateMoss mt-0.5">${priceParts.note ? `${durationBadge} · ${priceParts.note}` : durationBadge}</div>
+            </div>
           </button>
         `;
       }).join('');
@@ -2896,13 +3160,18 @@
           ? t('ctaStep2')
           : t('ctaStep3');
 
-      const isOvernight = b.service.billingType === 'overnight';
+      const isOvernight = b.isOvernight;
+      const priceParts = formatCompactPriceParts(b.grandTotal, b.service, b.zone);
+
       const totalEl = document.getElementById('totalPriceDisplay');
       if (totalEl) {
-        if (isOvernight) {
-          totalEl.innerHTML = `${formatServiceAmount(b.grandTotal, b.service)} <span class="text-xs font-semibold text-slateMoss">${t('onRequestSuffix')}</span>`;
+        if (priceParts.suffix) {
+          const noteHtml = priceParts.note
+            ? `<span class="block text-[11px] font-medium text-slateMoss leading-snug">${priceParts.note}</span>`
+            : '';
+          totalEl.innerHTML = `${priceParts.main} <span class="text-xs font-semibold text-slateMoss">${priceParts.suffix}</span>${noteHtml}`;
         } else {
-          totalEl.textContent = formatCHF(b.grandTotal);
+          totalEl.textContent = priceParts.main;
         }
       }
       document.getElementById('primaryCtaBtn').textContent = ctaLabel;
@@ -2911,10 +3180,13 @@
       const desktopCtaText = document.getElementById('desktopPrimaryCtaText');
       const stepBadge = document.getElementById('dossierStepBadge');
       if (desktopTotal) {
-        if (isOvernight) {
-          desktopTotal.innerHTML = `<span class="block text-right">${formatServiceAmount(b.grandTotal, b.service)}</span><span class="block text-xs font-semibold text-[#C9D6CA] text-right">${t('onRequestSuffix')}</span>`;
+        if (priceParts.suffix) {
+          const noteHtml = priceParts.note
+            ? `<span class="block text-[11px] font-medium text-[#C9D6CA] text-right mt-0.5">${priceParts.note}</span>`
+            : '';
+          desktopTotal.innerHTML = `<span class="block text-right">${priceParts.main}</span><span class="block text-xs font-semibold text-[#C9D6CA] text-right">${priceParts.suffix}</span>${noteHtml}`;
         } else {
-          desktopTotal.textContent = formatCHF(b.grandTotal);
+          desktopTotal.textContent = priceParts.main;
         }
       }
       if (desktopCtaText) desktopCtaText.textContent = ctaLabel;
@@ -2937,8 +3209,14 @@
         const datePart = stats.endISO > stats.startISO
           ? `${formatSwissDate(selStart)} – ${formatSwissDate(selEnd)} (${formatActiveDayCount(stats.activeCount)})`
           : formatSwissDate(selStart);
-        dossierScheduleVal.textContent = `${datePart} · ${formatTimeLabel(state.selectedTime || '17:45')}`;
+        dossierScheduleVal.textContent = `${datePart} · ${formatTimeLabel(state.selectedTime || '09:00')}`;
       }
+
+      const travelValue = b.zone.isOnRequest
+        ? t('travelOnRequest')
+        : b.zone.fee === 0
+          ? 'CHF 0'
+          : `+CHF ${b.zone.fee}`;
 
       const lineRows = [];
       lineRows.push({
@@ -2953,16 +3231,28 @@
         });
       });
 
-      lineRows.push({
-        label: `${t('dossierTravel')} (${b.zone.id === 'sarnen' ? 'Sarnen' : 'Ennetmoos/Stans'})`,
-        value: b.zone.fee === 0 ? 'CHF 0' : `+CHF ${b.zone.fee}`
-      });
-
-      if (stats.activeCount > 1 || stats.skippedDates.length > 0) {
+      if (isOvernight) {
+        if (stats.activeCount > 1 || stats.skippedDates.length > 0) {
+          lineRows.push({
+            label: t('dossierSubtotalNight'),
+            value: `${formatServiceAmount(b.perDayTotal, b.service)} × ${stats.activeCount}`
+          });
+        }
         lineRows.push({
-          label: `${t('dossierSubtotalDay')}`,
-          value: `${formatServiceAmount(b.perDayTotal, b.service)} × ${stats.activeCount}`
+          label: `${t('dossierTravel')} (${zCopy.name}${b.zone.fee > 0 ? ' · ' + t('travelOneTime') : ''})`,
+          value: travelValue
         });
+      } else {
+        lineRows.push({
+          label: `${t('dossierTravel')} (${zCopy.name})`,
+          value: travelValue
+        });
+        if (stats.activeCount > 1 || stats.skippedDates.length > 0) {
+          lineRows.push({
+            label: t('dossierSubtotalDay'),
+            value: `${formatCHF(b.perDayTotal)} × ${stats.activeCount}`
+          });
+        }
       }
 
       const dossierLinesEl = document.getElementById('dossierLines');
@@ -2987,10 +3277,11 @@
     }
 
     function populateStep3Recap() {
-      const service = getSelectedService();
+      const b = getPricingBreakdown();
+      const service = b.service;
       const sCopy = getServiceText(service.id);
-      const zCopy = getZoneText(state.selectedZoneId);
-      const stats = getRangeStats();
+      const zCopy = getZoneText(b.zone.id);
+      const stats = b.rangeStats;
       const selStart = parseISODate(stats.startISO);
       const selEnd = parseISODate(stats.endISO);
 
@@ -3003,13 +3294,28 @@
       document.getElementById('recapDateTime').textContent = stats.endISO > stats.startISO
         ? t('recapRange', { start: formatSwissDate(selStart), end: formatSwissDate(selEnd), time: state.selectedTime })
         : t('recapSingle', { start: formatSwissDate(selStart), time: state.selectedTime });
+      const recapPriceEl = document.getElementById('recapPrice');
+      if (recapPriceEl) {
+        recapPriceEl.textContent = `${t('totalLabel')}: ${formatBookingPrice(b.grandTotal, b.service, b.zone)}`;
+      }
     }
 
     // =========================================================================
     // GOOGLE FORM LIVE CONNECTOR (Fires simultaneously with mailto: / WhatsApp)
     // =========================================================================
+    function formatBookingPriceDE(amount, service, zone) {
+      const isOvernight = Boolean(service && service.billingType === 'overnight');
+      const isTravelOnRequest = Boolean(zone && zone.isOnRequest);
+      const formatted = formatCHF(amount);
+      if (isOvernight && isTravelOnRequest) return `ab ${formatted} (zzgl. Anfahrt, auf Anfrage)`;
+      if (isOvernight) return `ab ${formatted} (auf Anfrage)`;
+      if (isTravelOnRequest) return `${formatted} + Anfahrt (auf Anfrage)`;
+      return formatted;
+    }
+
     function mapBookingToGoogleForm(booking) {
-      const zoneOption = booking.zone.id === 'sarnen'
+      const isSarnenAddress = /sarnen/i.test(booking.clientAddress || '');
+      const zoneOption = isSarnenAddress
         ? 'Zone A: Sarnen (OW) — Werktags ab 17:00'
         : 'Zone B: Ennetmoos & Umgebung (NW) — Werktags ab 17:30';
 
@@ -3076,6 +3382,7 @@
       }
 
       const deService = I18N.de.services[booking.service.id] || getServiceText(booking.service.id);
+      const deZone = I18N.de.zones[booking.zone.id] || getZoneText(booking.zone.id);
       const deDuration = booking.service.billingType === 'overnight'
         ? 'Übernachtung vor Ort'
         : `${Number.isInteger(booking.hoursPerDay) ? booking.hoursPerDay : booking.hoursPerDay.toFixed(1)} Std./Tag`;
@@ -3087,14 +3394,21 @@
         ? `${booking.dateStr} bis ${booking.endDateStr} (${booking.visitDays} Einsatztage)`
         : `${booking.dateStr} (1 Einsatztag)`;
 
-      const deTotalText = booking.service.billingType === 'overnight'
-        ? `ab ${formatCHF(booking.total)} (auf Anfrage)`
-        : formatCHF(booking.total);
+      const deZoneFee = booking.zone.isOnRequest
+        ? 'auf Anfrage'
+        : booking.zone.fee === 0
+          ? 'CHF 0'
+          : booking.service.billingType === 'overnight'
+            ? `+CHF ${booking.zone.fee} einmalig pro Aufenthalt`
+            : `+CHF ${booking.zone.fee} / Besuch`;
+
+      const deTotalText = formatBookingPriceDE(booking.total, booking.service, booking.zone);
 
       const structuredNotes = [
         `[${booking.id} · Geschätzt: ${deTotalText}]`,
         `Zeitraum: ${rangeText}`,
         `Adresse: ${booking.clientAddress}`,
+        `Anfahrt: ${deZone.name} (${deZoneFee})`,
         `Leistung: ${deService.name} (${deDuration} × ${booking.visitDays} ${booking.visitDays === 1 ? 'Tag' : 'Tage'})`,
         `Zusatzleistungen: ${deAddons}`,
         `Tiere: ${booking.petDetails}`,
@@ -3317,6 +3631,7 @@
         dateTime: `${rangeDisplay} · ${formatTimeLabel(booking.time)}`,
         total: booking.total,
         isOnRequest: booking.service.billingType === 'overnight',
+        zoneIsOnRequest: Boolean(booking.zone && booking.zone.isOnRequest),
         status: 'pending'
       });
       try {
@@ -3380,7 +3695,7 @@
         </div>
         <div class="flex justify-between gap-3 border-t border-stoneRule pt-2.5 text-base">
           <span class="font-bold text-timber">${t('receiptTotal')}</span>
-          <span class="font-bold text-pine text-right">${formatServiceTotal(booking.total, booking.service)}</span>
+          <span class="font-bold text-pine text-right">${formatBookingPrice(booking.total, booking.service, booking.zone)}</span>
         </div>
       `;
 
@@ -3408,13 +3723,13 @@
         `• ${m.category}: ${sCopy.name}\n` +
         `• ${m.period}: ${periodLine}\n` +
         `• ${m.startTime}: ${formatTimeLabel(booking.time)}\n` +
-        `• ${m.zone}: ${booking.clientAddress} (${zCopy.name})\n` +
+        `• ${m.zone}: ${booking.clientAddress} (${zCopy.name} · ${formatZoneFeeLabel(booking.zone, booking.service)})\n` +
         `• ${m.name}: ${booking.clientName}\n` +
         `• ${m.phone}: ${booking.clientPhone} | ${m.email}: ${booking.clientEmail}\n` +
         `• ${m.pets}: ${booking.petDetails}\n` +
         `• ${m.key}: ${booking.keyHandover}\n` +
         `• ${m.notes}: ${booking.careNotes}\n` +
-        `• ${m.total}: ${formatServiceTotal(booking.total, booking.service)}`
+        `• ${m.total}: ${formatBookingPrice(booking.total, booking.service, booking.zone)}`
       );
     }
 
@@ -3465,10 +3780,10 @@
         `${m.category}: ${sCopy.name}`,
         `${m.rate}: ${rateDetail}`,
         `${m.addons}: ${addonsText}`,
-        `${m.zone}: ${zCopy.name} (${booking.zone.fee > 0 ? '+CHF ' + booking.zone.fee + ' ' + t('perDay') : 'CHF 0'})`,
+        `${m.zone}: ${zCopy.name} (${formatZoneFeeLabel(booking.zone, booking.service)})`,
         `${m.period}: ${dateRangeSubject} (${formatActiveDayCount(booking.visitDays)})`,
         `${m.startTime}: ${formatTimeLabel(booking.time)}`,
-        `${m.total}: ${formatServiceTotal(booking.total, booking.service)}`,
+        `${m.total}: ${formatBookingPrice(booking.total, booking.service, booking.zone)}`,
         '',
         m.secClient,
         `${m.name}: ${booking.clientName}`,
@@ -3531,7 +3846,7 @@
         `${m.pets}: ${booking.petDetails}\n` +
         `${m.key}: ${booking.keyHandover}\n` +
         `${m.notes}: ${booking.careNotes}\n` +
-        `${m.total}: ${formatServiceTotal(booking.total, booking.service)} (${formatActiveDayCount(booking.visitDays)})`
+        `${m.total}: ${formatBookingPrice(booking.total, booking.service, booking.zone)} (${formatActiveDayCount(booking.visitDays)})`
       );
       const location = encodeURIComponent(booking.clientAddress);
       const calSpan = booking.calendarDays || booking.visitDays;
@@ -3563,7 +3878,7 @@
         `${m.pets}: ${b.petDetails}`,
         `${m.key}: ${b.keyHandover}`,
         `${m.notes}: ${b.careNotes}`,
-        `${m.total}: ${formatServiceTotal(b.total, b.service)}`
+        `${m.total}: ${formatBookingPrice(b.total, b.service, b.zone)}`
       ].join('\\n');
 
       const icsContent =
@@ -3683,18 +3998,25 @@
           </div>
         `;
       } else {
-        reqList.innerHTML = state.pendingRequests.map(r => `
+        reqList.innerHTML = state.pendingRequests.map(r => {
+          const reqPrice = formatBookingPrice(
+            r.total,
+            { billingType: r.isOnRequest ? 'overnight' : 'hourly' },
+            { isOnRequest: Boolean(r.zoneIsOnRequest) }
+          );
+          return `
           <div class="p-3 rounded-lg bg-ground border border-stoneRule flex items-center justify-between gap-2">
             <div>
               <div class="font-bold text-timber">${r.client}</div>
-              <div class="text-slateMoss">${r.service} · ${r.dateTime} · <strong>${r.isOnRequest ? t('priceFromOnRequest', { amount: formatCHF(r.total) }) : formatCHF(r.total)}</strong></div>
+              <div class="text-slateMoss">${r.service} · ${r.dateTime} · <strong>${reqPrice}</strong></div>
             </div>
             ${r.status === 'pending'
               ? `<button type="button" onclick="approveRequest('${r.id}')" class="px-3 py-1.5 rounded-md bg-pine text-white font-bold hover:bg-pineHover flex-shrink-0">${t('adminApproveBtn')}</button>`
               : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-pineSoft text-pine font-bold flex-shrink-0">${CHECK_SVG}<span>${t('adminConfirmedStatus')}</span></span>`
             }
           </div>
-        `).join('');
+        `;
+        }).join('');
       }
     }
 
@@ -3705,7 +4027,7 @@
   var name = (r['Vor- und Nachname'] && r['Vor- und Nachname'][0]) || 'Kunde';
   var leistungen = (r['Gewünschte Leistungen'] && r['Gewünschte Leistungen'][0]) || 'Hütedienst';
   var datumStr = (r['Gewünschtes Datum (Start)'] && r['Gewünschtes Datum (Start)'][0]) || '';
-  var zeitStr = (r['Gewünschte Uhrzeit'] && r['Gewünschte Uhrzeit'][0]) || '17:45';
+  var zeitStr = (r['Gewünschte Uhrzeit'] && r['Gewünschte Uhrzeit'][0]) || '09:00';
   var start = new Date(datumStr + 'T' + zeitStr + ':00');
   if (isNaN(start.getTime())) start = new Date();
   var end = new Date(start.getTime() + 90 * 60000);
