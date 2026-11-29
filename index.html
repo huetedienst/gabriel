@@ -357,24 +357,6 @@
 
           <div class="p-4 sm:p-6 bg-sheet">
             <div class="grid grid-cols-1 sm:grid-cols-[152px_1fr] gap-4 items-center mb-4">
-              <div class="bg-sheet rounded-lg p-1 flex items-center justify-center">
-                <img
-                  src="assets/section-addons.webp"
-                  alt=""
-                  loading="lazy"
-                  class="w-40 sm:w-full h-24 object-contain illustration-blend"
-                />
-              </div>
-              <div>
-                <h3 data-i18n="addonsHeading" class="text-base font-bold text-timber">Zusatzleistungen pro Besuch</h3>
-                <p data-i18n="addonsSubheading" class="text-xs sm:text-sm text-slateMoss mt-1 leading-relaxed max-w-[60ch]">Optional hinzubuchbar: Garten giessen, Medikamentengabe, Extrarunde oder tägliches Foto-Update.</p>
-              </div>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="addonList"></div>
-          </div>
-
-          <div class="p-4 sm:p-6 bg-ground/35">
-            <div class="grid grid-cols-1 sm:grid-cols-[152px_1fr] gap-4 items-center mb-4">
               <div class="bg-sheet rounded-lg border border-stoneRule/60 p-1 flex items-center justify-center">
                 <img
                   src="assets/section-zones.webp"
@@ -516,8 +498,8 @@
             </div>
 
             <div>
-              <label for="careNotes" data-i18n="labelNotes" class="block text-xs font-bold text-timber mb-1.5">Hinweise zu Fütterung, Medikamenten, Pflanzen &amp; Notfall-Tierarzt</label>
-              <textarea id="careNotes" rows="3" data-i18n-placeholder="phNotes" placeholder="Futtermenge, Gewohnheiten, Giessplan oder Tierarzt-Kontakt..." class="w-full px-3.5 py-2.5 rounded-lg border border-stoneRule bg-sheet focus:border-pine text-sm text-timber placeholder:text-slateMoss/65"></textarea>
+              <label for="careNotes" data-i18n="labelNotes" class="block text-xs font-bold text-timber mb-1.5">Ihre Angaben &amp; individuellen Wünsche</label>
+              <textarea id="careNotes" rows="5" data-i18n-placeholder="phNotes" placeholder="Beschreiben Sie hier kurz Ihre Tiere oder Aufgaben sowie alles, was Sie zusätzlich benötigen oder was nicht aufgeführt ist (z. B. Mehrfachbesuche pro Tag, besondere Routinen, spezielle Wünsche)." class="w-full px-3.5 py-2.5 rounded-lg border border-stoneRule bg-sheet focus:border-pine text-sm text-timber placeholder:text-slateMoss/65 leading-relaxed"></textarea>
             </div>
 
             <label class="flex items-start gap-3 p-3.5 rounded-lg bg-ground/65 border border-stoneRule cursor-pointer">
@@ -618,7 +600,7 @@
       <aside id="desktopDossier" class="hidden lg:block lg:sticky lg:top-6">
         <div class="rounded-xl bg-pine text-[#F4F6F1] shadow-[0_10px_28px_rgba(22,41,30,0.16)] overflow-hidden border border-pine">
           <div class="px-5 py-4 border-b border-white/15 flex items-center justify-between gap-2">
-            <h2 data-i18n="dossierTitle" class="font-display font-bold text-lg text-[#FAF9F5]">Ihre Anfrage im Überblick</h2>
+            <h2 data-i18n="dossierTitle" class="font-display font-bold text-lg text-[#FAF9F5]">Unverbindliche Anfrage</h2>
             <span class="text-xs font-semibold px-2 py-0.5 rounded bg-white/10 text-[#DCE6DC] tabular" id="dossierStepBadge">1 / 3</span>
           </div>
 
@@ -638,7 +620,7 @@
             <div class="h-px ledger-perforation my-1"></div>
 
             <div class="flex items-baseline justify-between gap-3 pt-1">
-              <span data-i18n="totalLabel" class="text-xs font-semibold text-[#C9D6CA]">Richtpreis (unverbindlich)</span>
+              <span data-i18n="totalLabel" class="text-xs font-semibold text-[#C9D6CA]">Total</span>
               <span id="desktopTotalPriceDisplay" class="text-2xl font-bold text-white tabular">CHF 50</span>
             </div>
 
@@ -650,7 +632,7 @@
             </button>
 
             <p data-i18n="dossierNoObligation" class="text-[11px] text-[#BDCCBE] leading-relaxed text-center">
-              Unverbindliche Anfrage · Zahlung erst nach persönlicher Bestätigung
+              Keine Zahlung nötig · Erst verbindlich nach Ihrer definitiven Rückbestätigung
             </p>
           </div>
         </div>
@@ -727,7 +709,7 @@
     <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
       <button type="button" onclick="toggleMobileBreakdown()" class="text-left group">
         <div class="flex items-center gap-1 text-[11px] font-semibold text-slateMoss">
-          <span data-i18n="totalLabel">Richtpreis (unverbindlich)</span>
+          <span data-i18n="totalLabel">Total</span>
           <span class="underline decoration-stoneRule group-hover:text-timber" data-i18n="detailsToggle">Preisdetails</span>
         </div>
         <div id="totalPriceDisplay" class="text-lg font-bold text-timber tabular">CHF 50</div>
@@ -891,16 +873,16 @@
         ctaStep1: 'Datum und Uhrzeit wählen',
         ctaStep2: 'Weiter zu den Angaben',
         ctaStep3: 'Unverbindlich anfragen',
-        totalLabel: 'Richtpreis (unverbindlich)',
+        totalLabel: 'Total',
         detailsToggle: 'Preisdetails',
 
-        dossierTitle: 'Ihre Anfrage im Überblick',
+        dossierTitle: 'Unverbindliche Anfrage',
         dossierBase: 'Grundleistung / Tag',
         dossierTravel: 'Anfahrt',
-        dossierSubtotalDay: 'Tagessatz × Einsatztage',
+        dossierSubtotalDay: 'Grundleistung × Einsatztage',
         dossierSubtotalNight: 'Übernachtung × Nächte',
         dossierSchedule: 'Wunschzeitraum',
-        dossierNoObligation: 'Unverbindliche Anfrage · Zahlung erst nach persönlicher Bestätigung',
+        dossierNoObligation: 'Keine Zahlung nötig · Erst verbindlich nach Ihrer definitiven Rückbestätigung',
 
         unitPerHour: 'Stundensatz',
         unitPerNight: 'auf Anfrage',
@@ -910,6 +892,7 @@
         priceFromExclTravelOnRequest: 'ab {amount} (zzgl. Anfahrt, auf Anfrage)',
         onRequestSuffix: '(auf Anfrage)',
         travelExclHint: 'zzgl. Anfahrt nach Absprache',
+        travelIncludedValue: 'Inklusive',
         travelPerVisit: '+CHF {fee} / Besuch',
         travelOneTime: 'einmalig pro Aufenthalt',
         travelOnRequest: 'auf Anfrage',
@@ -917,7 +900,6 @@
         hourShort: 'Std.',
         perDay: '/ Tag',
         perDayCompact: '/Tag',
-        included: 'Inkl.',
         daySingular: 'Tag',
         dayPlural: 'Tage',
         activeDaySingular: 'Einsatztag',
@@ -932,8 +914,6 @@
         overnightSubtitle: 'Präsenz über Nacht nach persönlichem Kennenlernen und individueller Absprache',
         overnightPill: 'Ab CHF {rate} pro Nacht (definitiver Preis nach Absprache)',
 
-        addonsHeading: 'Zusatzleistungen pro Besuch',
-        addonsSubheading: 'Optional hinzubuchbar: Garten giessen, Medikamentengabe, Extrarunde oder tägliches Foto-Update.',
         zonesHeading: 'Einsatzort & Anfahrt',
         zonesSubheading: 'Wählen Sie das Gebiet Ihres Einsatzorts in Obwalden oder Nidwalden. Allfällige Fahrtspesen gelten pro Besuch (bei Übernachtungen einmalig pro Aufenthalt).',
 
@@ -979,24 +959,23 @@
           'Schlüsselbox / Zahlencode vor Ort',
           'Schlüssel bereits hinterlegt'
         ],
-        labelNotes: 'Hinweise zu Fütterung, Medikamenten, Pflanzen & Notfall-Tierarzt',
-        phNotes: 'Futtermenge, Gewohnheiten, Giessplan oder Tierarzt-Kontakt...',
+        labelNotes: 'Ihre Angaben & individuellen Wünsche',
+        phNotes: 'Beschreiben Sie hier kurz Ihre Tiere oder Aufgaben sowie alles, was Sie zusätzlich benötigen oder was nicht aufgeführt ist (z. B. Mehrfachbesuche pro Tag, besondere Routinen, spezielle Wünsche).',
         ndsgConsent: 'Ich stimme zu, dass meine Angaben gemäss Schweizer Datenschutzgesetz (nDSG) zur Terminprüfung und Kontaktaufnahme durch <strong class="text-timber">Hütedienst Gabriel</strong> verwendet werden. *',
         nonBindingBoxTitle: 'Komplett unverbindliche Anfrage',
         nonBindingBoxBody: 'Sie müssen noch nichts bezahlen und gehen keinerlei Verpflichtung ein. Ich prüfe meine Verfügbarkeit und melde mich bei Ihnen. Auch meine Zusage verpflichtet Sie noch zu nichts – ein Einsatz kommt erst nach Ihrer definitiven Rückbestätigung zustande.',
         noInfo: 'Keine Angabe',
-        noNotes: 'Keine besonderen Hinweise',
-        noneLabel: 'Keine',
+        noNotes: 'Keine besonderen Angaben',
 
         confirmStatus: 'Status: Unverbindliche Anfrage erfasst • Prüfung durch Manuela Gabriel',
         confirmHeading: 'Herzlichen Dank für Ihre Anfrage!',
         confirmCopy: 'Ihre Angaben wurden übermittelt. Sie können die Anfrage zusätzlich per E-Mail oder WhatsApp senden und den Termin direkt in Ihren Kalender speichern.',
         receiptRef: 'Referenz-Nr.',
         receiptService: 'Leistung & Dauer:',
-        receiptAddons: 'Zusatzleistungen:',
         receiptStart: 'Zeitraum & Start:',
         receiptLocation: 'Einsatzort:',
         receiptContact: 'Kontakt:',
+        receiptNotes: 'Ihre Angaben & individuellen Wünsche:',
         receiptTotal: 'Unverbindlicher Richtpreis:',
         openEmailBtn: 'In E-Mail-App öffnen',
         whatsappBtn: 'Per WhatsApp senden',
@@ -1083,12 +1062,6 @@
             ]
           }
         },
-        addons: {
-          plants_extra: 'Grosser Garten / Gewächshaus giessen',
-          meds: 'Spezielle Medikamentengabe',
-          extra_walk: 'Zusätzliche Abend- oder Morgenrunde',
-          photo_update: 'Tägliches Foto-Update per WhatsApp'
-        },
         zones: {
           included: {
             name: 'Anfahrt inklusive',
@@ -1104,16 +1077,15 @@
           }
         },
         mail: {
-          subject: 'Buchungsanfrage Hütedienst Gabriel: {service} – {range} ({client})',
+          subject: 'Unverbindliche Anfrage Hütedienst Gabriel: {service} – {range} ({client})',
           greeting: 'Grüezi Frau Gabriel,',
-          intro: 'gerne möchte ich folgenden Einsatz über Hütedienst Gabriel anfragen:',
-          secBooking: '--- BUCHUNGSDETAILS ({id}) ---',
+          intro: 'gerne möchte ich folgenden Einsatz unverbindlich über Hütedienst Gabriel anfragen:',
+          secBooking: '--- ANFRAGEDETAILS ({id}) ---',
           category: 'Kategorie',
           rate: 'Einsatzdauer & Tarif',
           overnightRate: 'Ab CHF {rate} / Nacht (auf Anfrage · definitiver Preis nach Kennenlernen und Absprache)',
           hourlyRate: '{hours} pro Tag à CHF {rate}/Std. (= CHF {daily} / Tag)',
-          addons: 'Zusatzleistungen',
-          zone: 'Einsatzort & Anfahrt',
+          zone: 'Anfahrt',
           period: 'Zeitraum',
           rangeJoin: 'bis',
           startTime: 'Gewünschte Startzeit',
@@ -1123,20 +1095,16 @@
           phone: 'Telefon / WhatsApp',
           email: 'E-Mail',
           address: 'Adresse / PLZ',
-          secNotes: '--- TIER- & HAUSHINWEISE ---',
+          secNotes: '--- ANGABEN & INDIVIDUELLE WÜNSCHE ---',
           pets: 'Tierart(en) & Name(n)',
           key: 'Schlüsselübergabe',
-          notes: 'Hinweise',
+          notes: 'Ihre Angaben & individuellen Wünsche',
           icsNote: 'Hinweis: Den Kalendereintrag (.ics) habe ich auf der Buchungsseite heruntergeladen und füge ihn bei Bedarf direkt als Anhang bei.',
           closing: 'Freundliche Grüsse'
         },
         moreInfoLabel: 'Gut zu wissen',
         optionInfo: {
-          plants_extra: 'Wählen Sie dies, wenn neben normalen Zimmerpflanzen auch ein grösserer Garten, Hochbeete oder ein Gewächshaus gegossen werden sollen. So plane ich genügend Zeit für das sorgfältige Wässern ein.',
-          meds: 'Für Tiere, die nach genauem Plan Tabletten, Tropfen, Salben oder Spezialfutter benötigen. Wir besprechen die genaue Dosierung vorab in Ruhe, damit alles zuverlässig klappt.',
-          extra_walk: 'Eine zusätzliche Spazierrunde am Morgen oder Abend — ideal für bewegungsfreudige Hunde oder wenn Sie einen ganzen Tag unterwegs sind und Ihr Hund zweimal raus sollte.',
-          photo_update: 'Kostenlos inklusive: Auf Wunsch schicke ich Ihnen nach jedem Besuch ein kurzes Update und ein Foto per WhatsApp, damit Sie unterwegs beruhigt sehen, dass es allen gut geht.',
-          included: 'Für Einsätze in Alpnach, Buochs, Dallenwil, Ennetbürgen, Ennetmoos, Hergiswil, Kerns (Dorf), Oberdorf, Sarnen, Stans und Stansstad ist die Anfahrt kostenlos inklusive (CHF 0).',
+          included: 'Für Einsätze in Alpnach, Buochs, Dallenwil, Ennetbürgen, Ennetmoos, Hergiswil, Kerns (Dorf), Oberdorf, Sarnen, Stans und Stansstad ist die Anfahrt kostenlos inklusive.',
           extended: 'Für Beckenried, Emmetten, Giswil (Tal), Sachseln, Wolfenschiessen (Tal) sowie höher gelegene Höfe und Berggebiete in OW/NW gelten +CHF 15 Fahrtspesen pro Besuch (bei Übernachtungen einmalig pro Aufenthalt).',
           other: 'Für Engelberg, Lungern sowie Ortschaften ausserhalb der erwähnten Gebiete und abgelegene Berglagen klären wir Fahrtspesen und Machbarkeit gerne persönlich nach Absprache.'
         }
@@ -1173,16 +1141,16 @@
         ctaStep1: 'Choose date & time',
         ctaStep2: 'Continue to details',
         ctaStep3: 'Send non-binding inquiry',
-        totalLabel: 'Guide price (non-binding)',
+        totalLabel: 'Total',
         detailsToggle: 'Breakdown',
 
-        dossierTitle: 'Your inquiry summary',
+        dossierTitle: 'Non-binding inquiry',
         dossierBase: 'Base service / day',
         dossierTravel: 'Travel',
-        dossierSubtotalDay: 'Daily rate × active days',
+        dossierSubtotalDay: 'Base service × active days',
         dossierSubtotalNight: 'Overnight × nights',
         dossierSchedule: 'Selected period',
-        dossierNoObligation: 'Non-binding inquiry · No payment until personal confirmation',
+        dossierNoObligation: 'No payment needed · Binding only after your final confirmation',
 
         unitPerHour: 'hourly rate',
         unitPerNight: 'on request',
@@ -1192,6 +1160,7 @@
         priceFromExclTravelOnRequest: 'from {amount} (excl. travel, on request)',
         onRequestSuffix: '(on request)',
         travelExclHint: 'excl. travel by arrangement',
+        travelIncludedValue: 'Included',
         travelPerVisit: '+CHF {fee} / visit',
         travelOneTime: 'once per stay',
         travelOnRequest: 'on request',
@@ -1199,7 +1168,6 @@
         hourShort: 'hrs',
         perDay: '/ day',
         perDayCompact: '/day',
-        included: 'Incl.',
         daySingular: 'day',
         dayPlural: 'days',
         activeDaySingular: 'visit day',
@@ -1214,8 +1182,6 @@
         overnightSubtitle: 'Overnight presence after a personal meet-and-greet and individual agreement',
         overnightPill: 'From CHF {rate} per night (final price by agreement)',
 
-        addonsHeading: 'Optional add-ons per visit',
-        addonsSubheading: 'Add extra help as needed: garden watering, medication, an extra walk, or daily WhatsApp photo updates.',
         zonesHeading: 'Location & travel',
         zonesSubheading: 'Choose your service area in Obwalden or Nidwalden. Any travel fees apply per visit (once per stay for overnight bookings).',
 
@@ -1261,24 +1227,23 @@
           'Key lockbox / code on site',
           'Key already deposited'
         ],
-        labelNotes: 'Notes on feeding, medication, plants & emergency vet',
-        phNotes: 'Feeding amounts, habits, watering schedule, or vet contact...',
+        labelNotes: 'Your details & individual wishes',
+        phNotes: 'Briefly describe your pets or tasks as well as anything else you need or that is not listed (e.g. multiple visits per day, special routines, individual wishes).',
         ndsgConsent: 'I agree that my details may be used by <strong class="text-timber">Hütedienst Gabriel</strong> in accordance with the Swiss Federal Act on Data Protection (FADP) to review availability and contact me. *',
         nonBindingBoxTitle: 'Completely non-binding inquiry',
         nonBindingBoxBody: 'You do not need to pay anything yet and incur no obligation whatsoever. I will check my availability and get back to you. Even my confirmation does not bind you to anything — a service only takes place after your final confirmation.',
         noInfo: 'Not specified',
         noNotes: 'No special notes',
-        noneLabel: 'None',
 
         confirmStatus: 'Status: Non-binding inquiry recorded • Review by Manuela Gabriel',
         confirmHeading: 'Thank you for your request!',
         confirmCopy: 'Your details have been submitted. You can also send your inquiry directly via email or WhatsApp and add the dates to your calendar.',
         receiptRef: 'Reference',
         receiptService: 'Service & duration:',
-        receiptAddons: 'Add-ons:',
         receiptStart: 'Period & start:',
         receiptLocation: 'Location:',
         receiptContact: 'Contact:',
+        receiptNotes: 'Your details & individual wishes:',
         receiptTotal: 'Non-binding guide price:',
         openEmailBtn: 'Open in email app',
         whatsappBtn: 'Send via WhatsApp',
@@ -1365,12 +1330,6 @@
             ]
           }
         },
-        addons: {
-          plants_extra: 'Watering large garden / greenhouse',
-          meds: 'Special medication administration',
-          extra_walk: 'Additional evening or morning walk',
-          photo_update: 'Daily photo update via WhatsApp'
-        },
         zones: {
           included: {
             name: 'Travel included',
@@ -1386,16 +1345,15 @@
           }
         },
         mail: {
-          subject: 'Booking inquiry Hütedienst Gabriel: {service} – {range} ({client})',
+          subject: 'Non-binding inquiry Hütedienst Gabriel: {service} – {range} ({client})',
           greeting: 'Hello Ms Gabriel,',
-          intro: 'I would like to request the following service via Hütedienst Gabriel:',
-          secBooking: '--- BOOKING DETAILS ({id}) ---',
+          intro: 'I would like to make a non-binding inquiry for the following service via Hütedienst Gabriel:',
+          secBooking: '--- INQUIRY DETAILS ({id}) ---',
           category: 'Category',
           rate: 'Duration & rate',
           overnightRate: 'From CHF {rate} / night (on request · final price after meet-and-greet and agreement)',
           hourlyRate: '{hours} per day at CHF {rate}/hr (= CHF {daily} / day)',
-          addons: 'Add-ons',
-          zone: 'Location & travel',
+          zone: 'Travel',
           period: 'Period',
           rangeJoin: 'to',
           startTime: 'Preferred start time',
@@ -1405,20 +1363,16 @@
           phone: 'Phone / WhatsApp',
           email: 'Email',
           address: 'Address / Postal code',
-          secNotes: '--- PET & HOME NOTES ---',
+          secNotes: '--- DETAILS & INDIVIDUAL WISHES ---',
           pets: 'Pet(s) & name(s)',
           key: 'Key handover',
-          notes: 'Notes',
+          notes: 'Your details & individual wishes',
           icsNote: 'Note: I have downloaded the calendar entry (.ics) from the booking page and can attach it directly if needed.',
           closing: 'Kind regards'
         },
         moreInfoLabel: 'Good to know',
         optionInfo: {
-          plants_extra: 'Pick this if you have a larger outdoor garden, raised beds, or a greenhouse in addition to normal houseplants. It lets me schedule enough extra time to water everything thoroughly.',
-          meds: 'For pets that need pills, drops, ointments, or a special medical diet on a set schedule. We go through the exact instructions together beforehand so every dose is given safely.',
-          extra_walk: 'An extra walk in the morning or evening — great for energetic dogs or full days away when your dog needs a second outing.',
-          photo_update: 'Included at no extra cost: if checked, I send you a quick WhatsApp message and photo after each visit so you can relax knowing everyone is happy at home.',
-          included: 'For visits in Alpnach, Buochs, Dallenwil, Ennetbürgen, Ennetmoos, Hergiswil, Kerns (village), Oberdorf, Sarnen, Stans, and Stansstad, travel is included free of charge (CHF 0).',
+          included: 'For visits in Alpnach, Buochs, Dallenwil, Ennetbürgen, Ennetmoos, Hergiswil, Kerns (village), Oberdorf, Sarnen, Stans, and Stansstad, travel is included free of charge.',
           extended: 'For Beckenried, Emmetten, Giswil (valley), Sachseln, Wolfenschiessen (valley) and elevated farms/mountain areas in OW/NW, a +CHF 15 travel fee applies per visit (once per stay for overnight bookings).',
           other: 'For Engelberg, Lungern, and locations outside the listed areas or remote mountain sites, we clarify travel fees and feasibility individually.'
         }
@@ -1456,16 +1410,16 @@
         ctaStep1: 'Scegli data e orario',
         ctaStep2: 'Continua ai dati',
         ctaStep3: 'Invia richiesta non vincolante',
-        totalLabel: 'Prezzo indicativo (non vincolante)',
+        totalLabel: 'Totale',
         detailsToggle: 'Dettagli',
 
-        dossierTitle: 'Riepilogo della richiesta',
+        dossierTitle: 'Richiesta non vincolante',
         dossierBase: 'Servizio base / giorno',
         dossierTravel: 'Trasferta',
-        dossierSubtotalDay: 'Tariffa giornaliera × giorni attivi',
+        dossierSubtotalDay: 'Servizio base × giorni attivi',
         dossierSubtotalNight: 'Pernottamento × notti',
         dossierSchedule: 'Periodo desiderato',
-        dossierNoObligation: 'Richiesta non vincolante · Nessun pagamento prima della conferma',
+        dossierNoObligation: 'Nessun pagamento richiesto · Vincolante solo dopo la sua conferma definitiva',
 
         unitPerHour: 'tariffa oraria',
         unitPerNight: 'su richiesta',
@@ -1475,6 +1429,7 @@
         priceFromExclTravelOnRequest: 'da {amount} (escl. trasferta, su richiesta)',
         onRequestSuffix: '(su richiesta)',
         travelExclHint: 'escl. trasferta su accordo',
+        travelIncludedValue: 'Inclusa',
         travelPerVisit: '+CHF {fee} / visita',
         travelOneTime: 'una tantum per soggiorno',
         travelOnRequest: 'su richiesta',
@@ -1482,7 +1437,6 @@
         hourShort: 'ore',
         perDay: '/ giorno',
         perDayCompact: '/giorno',
-        included: 'Incl.',
         daySingular: 'giorno',
         dayPlural: 'giorni',
         activeDaySingular: 'giorno attivo',
@@ -1497,8 +1451,6 @@
         overnightSubtitle: 'Presenza notturna dopo incontro conoscitivo personale e accordo individuale',
         overnightPill: 'Da CHF {rate} a notte (prezzo definitivo su accordo)',
 
-        addonsHeading: 'Servizi aggiuntivi per visita',
-        addonsSubheading: 'Opzionali: irrigazione giardino, somministrazione farmaci, passeggiata extra o foto quotidiane su WhatsApp.',
         zonesHeading: 'Luogo & trasferta',
         zonesSubheading: 'Scegli la zona del luogo d’intervento in Obvaldo o Nidvaldo. Eventuali spese di trasferta valgono per visita (una tantum per soggiorno nei pernottamenti).',
 
@@ -1544,24 +1496,23 @@
           'Cassetta portachiavi / codice sul posto',
           'Chiavi già depositate'
         ],
-        labelNotes: 'Note su alimentazione, farmaci, piante & veterinario d’urgenza',
-        phNotes: 'Dosi cibo, abitudini, piano irrigazione o contatto veterinario...',
+        labelNotes: 'Le sue indicazioni e richieste individuali',
+        phNotes: 'Descriva brevemente i suoi animali o compiti nonché tutto ciò di cui ha bisogno in aggiunta o che non è elencato (es. più visite al giorno, routine particolari, richieste speciali).',
         ndsgConsent: 'Accetto che i miei dati siano trattati da <strong class="text-timber">Hütedienst Gabriel</strong> ai sensi della legge svizzera sulla protezione dei dati (LPD) per verificare la disponibilità e contattarmi. *',
         nonBindingBoxTitle: 'Richiesta completamente non vincolante',
         nonBindingBoxBody: 'Non deve ancora pagare nulla e non assume alcun impegno. Verifico la mia disponibilità e la ricontatto. Anche la mia conferma non la vincola a nulla – l’intervento ha luogo solo dopo la sua conferma definitiva.',
         noInfo: 'Non indicato',
-        noNotes: 'Nessuna nota particolare',
-        noneLabel: 'Nessuno',
+        noNotes: 'Nessuna indicazione particolare',
 
         confirmStatus: 'Stato: Richiesta non vincolante registrata • Verifica di Manuela Gabriel',
         confirmHeading: 'Grazie mille per la tua richiesta!',
         confirmCopy: 'I tuoi dati sono stati inviati. Puoi anche inviare la richiesta via e-mail o WhatsApp e salvare le date nel calendario.',
         receiptRef: 'Riferimento',
         receiptService: 'Servizio & durata:',
-        receiptAddons: 'Servizi aggiuntivi:',
         receiptStart: 'Periodo & inizio:',
         receiptLocation: 'Luogo:',
         receiptContact: 'Contatto:',
+        receiptNotes: 'Le sue indicazioni e richieste individuali:',
         receiptTotal: 'Prezzo indicativo non vincolante:',
         openEmailBtn: 'Apri nell’app e-mail',
         whatsappBtn: 'Invia su WhatsApp',
@@ -1648,12 +1599,6 @@
             ]
           }
         },
-        addons: {
-          plants_extra: 'Irrigazione grande giardino / serra',
-          meds: 'Somministrazione speciale di farmaci',
-          extra_walk: 'Passeggiata extra serale o mattutina',
-          photo_update: 'Aggiornamento fotografico quotidiano via WhatsApp'
-        },
         zones: {
           included: {
             name: 'Trasferta inclusa',
@@ -1669,16 +1614,15 @@
           }
         },
         mail: {
-          subject: 'Richiesta di servizio Hütedienst Gabriel: {service} – {range} ({client})',
+          subject: 'Richiesta non vincolante Hütedienst Gabriel: {service} – {range} ({client})',
           greeting: 'Gentile Signora Gabriel,',
-          intro: 'desidero richiedere il seguente servizio tramite Hütedienst Gabriel:',
+          intro: 'desidero inviare una richiesta non vincolante per il seguente servizio tramite Hütedienst Gabriel:',
           secBooking: '--- DETTAGLI RICHIESTA ({id}) ---',
           category: 'Categoria',
           rate: 'Durata & tariffa',
           overnightRate: 'Da CHF {rate} / notte (su richiesta · prezzo definitivo dopo incontro conoscitivo e accordo)',
           hourlyRate: '{hours} al giorno a CHF {rate}/ora (= CHF {daily} / giorno)',
-          addons: 'Servizi aggiuntivi',
-          zone: 'Luogo & trasferta',
+          zone: 'Trasferta',
           period: 'Periodo',
           rangeJoin: 'al',
           startTime: 'Orario d’inizio desiderato',
@@ -1688,20 +1632,16 @@
           phone: 'Telefono / WhatsApp',
           email: 'E-mail',
           address: 'Indirizzo / NPA',
-          secNotes: '--- NOTE ANIMALI & CASA ---',
+          secNotes: '--- INDICAZIONI & RICHIESTE INDIVIDUALI ---',
           pets: 'Animale/i & nome/i',
           key: 'Consegna chiavi',
-          notes: 'Note',
+          notes: 'Le sue indicazioni e richieste individuali',
           icsNote: 'Nota: ho scaricato il file calendario (.ics) dalla pagina di prenotazione e posso allegarlo se necessario.',
           closing: 'Cordiali saluti'
         },
         moreInfoLabel: 'Buono a sapersi',
         optionInfo: {
-          plants_extra: 'Scegli questa opzione se, oltre alle piante da interno, bisogna annaffiare un grande giardino, aiuole o una serra. Così posso prevedere il tempo necessario.',
-          meds: 'Per animali che necessitano di compresse, gocce, pomate o diete speciali a orari precisi. Concordiamo insieme le dosi esatte in anticipo per la massima sicurezza.',
-          extra_walk: 'Una passeggiata in più al mattino o alla sera — ideale per cani pieni di energia o quando stai via tutto il giorno.',
-          photo_update: 'Incluso gratuitamente: se selezionato, ti invio un breve messaggio con una foto su WhatsApp dopo ogni visita, così sai sempre che a casa va tutto bene.',
-          included: 'Per interventi ad Alpnach, Buochs, Dallenwil, Ennetbürgen, Ennetmoos, Hergiswil, Kerns (paese), Oberdorf, Sarnen, Stans e Stansstad la trasferta è inclusa gratuitamente (CHF 0).',
+          included: 'Per interventi ad Alpnach, Buochs, Dallenwil, Ennetbürgen, Ennetmoos, Hergiswil, Kerns (paese), Oberdorf, Sarnen, Stans e Stansstad la trasferta è inclusa gratuitamente.',
           extended: 'Per Beckenried, Emmetten, Giswil (valle), Sachseln, Wolfenschiessen (valle) e fattorie/zone di montagna in OW/NW si applica un supplemento di +CHF 15 per visita (una tantum per soggiorno nei pernottamenti).',
           other: 'Per Engelberg, Lungern e località fuori dalle zone indicate o isolate concordiamo personalmente spese di trasferta e fattibilità.'
         }
@@ -1742,13 +1682,6 @@
       }
     ];
 
-    const ADDONS = [
-      { id: 'plants_extra', price: 10 },
-      { id: 'meds', price: 5 },
-      { id: 'extra_walk', price: 25 },
-      { id: 'photo_update', price: 0 }
-    ];
-
     const ZONES = [
       { id: 'included', fee: 0, isOnRequest: false },
       { id: 'extended', fee: 15, isOnRequest: false },
@@ -1777,6 +1710,23 @@
 
     const CHECK_SVG = '<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>';
     const INFO_ICON_SVG = '<svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 16v-4m0-4h.01"/></svg>';
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeICSValue(str) {
+      return String(str || '')
+        .replace(/\\/g, '\\\\')
+        .replace(/;/g, '\\;')
+        .replace(/,/g, '\\,')
+        .replace(/\r?\n/g, '\\n');
+    }
 
     function safeGetStorage(key, fallback) {
       try {
@@ -1834,7 +1784,6 @@
       mobileDrawerOpen: false,
       selectedServiceId: 'group_a',
       hoursPerDay: 1,
-      selectedAddons: ['photo_update'],
       selectedZoneId: 'included',
       visitDays: 1,
       calendarYear: new Date().getFullYear(),
@@ -1870,10 +1819,6 @@
       return dict().services[serviceId] || I18N.de.services[serviceId];
     }
 
-    function getAddonName(addonId) {
-      return dict().addons[addonId] || I18N.de.addons[addonId];
-    }
-
     function getZoneText(zoneId) {
       return dict().zones[zoneId] || I18N.de.zones[zoneId];
     }
@@ -1903,9 +1848,6 @@
     function getOptionInfoTitle(key) {
       if (SERVICES.some(sv => sv.id === key)) {
         return getServiceText(key).name;
-      }
-      if (ADDONS.some(a => a.id === key)) {
-        return getAddonName(key);
       }
       if (ZONES.some(z => z.id === key)) {
         return getZoneText(key).name;
@@ -2075,7 +2017,7 @@
         });
       });
 
-      document.querySelectorAll('#addonList [data-info-key], #zoneList [data-info-key]').forEach(el => {
+      document.querySelectorAll('#zoneList [data-info-key]').forEach(el => {
         const key = el.getAttribute('data-info-key');
         el.addEventListener('pointerenter', (e) => {
           if (e.pointerType === 'touch') return;
@@ -2415,14 +2357,19 @@
       };
     }
 
-    function formatZoneFeeLabel(zone, service = getSelectedService()) {
-      if (!zone) return 'CHF 0';
-      if (zone.isOnRequest) return t('travelOnRequest');
-      if (zone.fee === 0) return 'CHF 0';
-      if (service && service.billingType === 'overnight') {
-        return `+CHF ${zone.fee} (${t('travelOneTime')})`;
+    function getTravelRowLabel(zone) {
+      if (zone && zone.id === 'extended') {
+        return `${t('dossierTravel')} (${getZoneText(zone.id).name})`;
       }
-      return t('travelPerVisit', { fee: zone.fee });
+      return t('dossierTravel');
+    }
+
+    function getTravelRowValue(zone, travelTotal) {
+      if (!zone) return t('travelIncludedValue');
+      if (zone.isOnRequest) return t('travelOnRequest');
+      if (zone.fee === 0) return t('travelIncludedValue');
+      const amount = travelTotal !== undefined ? travelTotal : zone.fee;
+      return `+CHF ${amount}`;
     }
 
     function getBaseDailyServiceCost(service = getSelectedService(), hours = state.hoursPerDay) {
@@ -2437,33 +2384,17 @@
       const zone = getSelectedZone();
       const isOvernight = service.billingType === 'overnight';
       const baseDaily = getBaseDailyServiceCost(service, state.hoursPerDay);
-      const selectedAddonObjs = state.selectedAddons
-        .map(id => ADDONS.find(a => a.id === id))
-        .filter(Boolean);
-      const addonsDaily = selectedAddonObjs.reduce((sum, a) => sum + a.price, 0);
       const rangeStats = getRangeStats();
-
-      let perDayTotal;
-      let travelTotal;
-      let grandTotal;
-      if (isOvernight) {
-        perDayTotal = Math.round((baseDaily + addonsDaily) * 100) / 100;
-        travelTotal = zone.fee;
-        grandTotal = Math.round((perDayTotal * rangeStats.activeCount + travelTotal) * 100) / 100;
-      } else {
-        perDayTotal = Math.round((baseDaily + addonsDaily + zone.fee) * 100) / 100;
-        travelTotal = Math.round(zone.fee * rangeStats.activeCount * 100) / 100;
-        grandTotal = Math.round(perDayTotal * rangeStats.activeCount * 100) / 100;
-      }
+      const travelTotal = isOvernight
+        ? zone.fee
+        : Math.round(zone.fee * rangeStats.activeCount * 100) / 100;
+      const grandTotal = Math.round((baseDaily * rangeStats.activeCount + travelTotal) * 100) / 100;
 
       return {
         service,
         zone,
         isOvernight,
         baseDaily,
-        selectedAddonObjs,
-        addonsDaily,
-        perDayTotal,
         travelTotal,
         rangeStats,
         grandTotal
@@ -2475,7 +2406,7 @@
     }
 
     // =========================================================================
-    // STEP 1: RENDER SERVICES, HOURS, ADDONS & ZONES
+    // STEP 1: RENDER SERVICES, HOURS & ZONES
     // =========================================================================
     function renderStep1() {
       const serviceList = document.getElementById('serviceList');
@@ -2530,24 +2461,6 @@
 
       renderHoursSelector();
 
-      const addonList = document.getElementById('addonList');
-      addonList.innerHTML = ADDONS.map(a => {
-        const active = state.selectedAddons.includes(a.id);
-        return `
-          <button type="button" data-info-key="${a.id}" onclick="toggleAddon('${a.id}')" aria-pressed="${active}" class="rounded-lg text-left flex items-center justify-between gap-3 transition ${
-            active ? 'bg-pineSoft/55 border-2 border-pine p-[13px]' : 'bg-sheet border border-stoneRule p-3.5 hover:bg-ground/60'
-          }">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <span class="w-4 h-4 rounded flex items-center justify-center flex-shrink-0 transition ${
-                active ? 'bg-pine text-white' : 'border border-slateMoss/60 bg-sheet text-transparent'
-              }">${CHECK_SVG}</span>
-              <span class="text-xs sm:text-sm font-semibold text-timber leading-snug">${getAddonName(a.id)}</span>
-            </div>
-            <span class="text-xs sm:text-sm font-bold tabular flex-shrink-0 ${active ? 'text-pine' : 'text-slateMoss'}">${a.price === 0 ? t('included') : `+CHF ${a.price}`}</span>
-          </button>
-        `;
-      }).join('');
-
       const zoneList = document.getElementById('zoneList');
       zoneList.innerHTML = ZONES.map(z => {
         const active = state.selectedZoneId === z.id;
@@ -2555,7 +2468,7 @@
         const priceRight = z.isOnRequest
           ? t('travelOnRequest')
           : z.fee === 0
-            ? 'CHF 0'
+            ? t('travelIncludedValue')
             : t('travelPerVisit', { fee: z.fee });
         return `
           <button type="button" data-info-key="${z.id}" onclick="selectZone('${z.id}')" aria-pressed="${active}" class="rounded-lg text-left transition bg-sheet ${
@@ -2640,18 +2553,6 @@
       renderStep1();
       renderTimeSlots();
       renderMonthCalendar();
-      updateBottomBarAndDossier();
-    }
-
-    function toggleAddon(id) {
-      hideOptionInfoPopup();
-      if (state.selectedAddons.includes(id)) {
-        state.selectedAddons = state.selectedAddons.filter(item => item !== id);
-      } else {
-        state.selectedAddons.push(id);
-      }
-      renderStep1();
-      renderTimeSlots();
       updateBottomBarAndDossier();
     }
 
@@ -3242,48 +3143,23 @@
         dossierScheduleVal.textContent = `${datePart} · ${formatTimeLabel(state.selectedTime || '09:00')}`;
       }
 
-      const travelValue = b.zone.isOnRequest
-        ? t('travelOnRequest')
-        : b.zone.fee === 0
-          ? 'CHF 0'
-          : `+CHF ${b.zone.fee}`;
-
       const lineRows = [];
       lineRows.push({
         label: `${t('dossierBase')} (${durationLabel})`,
         value: formatServiceAmount(b.baseDaily, b.service)
       });
 
-      b.selectedAddonObjs.forEach(addon => {
+      if (stats.activeCount > 1 || stats.skippedDates.length > 0) {
         lineRows.push({
-          label: getAddonName(addon.id),
-          value: addon.price === 0 ? t('included') : `+CHF ${addon.price}`
+          label: isOvernight ? t('dossierSubtotalNight') : t('dossierSubtotalDay'),
+          value: `${formatServiceAmount(b.baseDaily, b.service)} × ${stats.activeCount}`
         });
-      });
-
-      if (isOvernight) {
-        if (stats.activeCount > 1 || stats.skippedDates.length > 0) {
-          lineRows.push({
-            label: t('dossierSubtotalNight'),
-            value: `${formatServiceAmount(b.perDayTotal, b.service)} × ${stats.activeCount}`
-          });
-        }
-        lineRows.push({
-          label: `${t('dossierTravel')} (${zCopy.name}${b.zone.fee > 0 ? ' · ' + t('travelOneTime') : ''})`,
-          value: travelValue
-        });
-      } else {
-        lineRows.push({
-          label: `${t('dossierTravel')} (${zCopy.name})`,
-          value: travelValue
-        });
-        if (stats.activeCount > 1 || stats.skippedDates.length > 0) {
-          lineRows.push({
-            label: t('dossierSubtotalDay'),
-            value: `${formatCHF(b.perDayTotal)} × ${stats.activeCount}`
-          });
-        }
       }
+
+      lineRows.push({
+        label: getTravelRowLabel(b.zone),
+        value: getTravelRowValue(b.zone, b.travelTotal)
+      });
 
       const dossierLinesEl = document.getElementById('dossierLines');
       if (dossierLinesEl) {
@@ -3349,7 +3225,6 @@
         ? 'Zone A: Sarnen (OW) — Werktags ab 17:00'
         : 'Zone B: Ennetmoos & Umgebung (NW) — Werktags ab 17:30';
 
-      const addonIds = booking.addons.map(a => a.id);
       const searchText = `${booking.petDetails} ${booking.careNotes}`;
       const serviceChecks = new Set();
 
@@ -3368,18 +3243,12 @@
         if (/(katz|kater|büsi|miez|cat|kitten|chat|gatt)/i.test(searchText)) {
           serviceChecks.add('Katzen füttern');
         }
-        if (
-          /(hund|welpe|gassi|dog|puppy|chien|can[ei])/i.test(searchText) ||
-          addonIds.includes('extra_walk')
-        ) {
+        if (/(hund|welpe|gassi|dog|puppy|chien|can[ei])/i.test(searchText)) {
           serviceChecks.add('Hunde füttern');
         }
       }
 
-      if (
-        addonIds.includes('plants_extra') ||
-        /(pflanz|giess|garten|blumen|gewächshaus|plant|water|garden|arros|jardin|piant|giardin)/i.test(searchText)
-      ) {
+      if (/(pflanz|giess|garten|blumen|gewächshaus|plant|water|garden|arros|jardin|piant|giardin)/i.test(searchText)) {
         serviceChecks.add('Pflanzen giessen');
       }
 
@@ -3412,25 +3281,25 @@
       }
 
       const deService = I18N.de.services[booking.service.id] || getServiceText(booking.service.id);
-      const deZone = I18N.de.zones[booking.zone.id] || getZoneText(booking.zone.id);
       const deDuration = booking.service.billingType === 'overnight'
         ? 'Übernachtung vor Ort'
         : `${Number.isInteger(booking.hoursPerDay) ? booking.hoursPerDay : booking.hoursPerDay.toFixed(1)} Std./Tag`;
-      const deAddons = booking.addons.length > 0
-        ? booking.addons.map(a => I18N.de.addons[a.id] || getAddonName(a.id)).join(', ')
-        : 'Keine';
 
       const rangeText = booking.endDateStr > booking.dateStr
         ? `${booking.dateStr} bis ${booking.endDateStr} (${booking.visitDays} Einsatztage)`
         : `${booking.dateStr} (1 Einsatztag)`;
 
-      const deZoneFee = booking.zone.isOnRequest
+      const deTravelLabel = booking.zone.id === 'extended'
+        ? 'Anfahrt (Erweitertes Gebiet)'
+        : 'Anfahrt';
+      const travelAmt = booking.travelTotal !== undefined
+        ? booking.travelTotal
+        : (booking.service.billingType === 'overnight' ? booking.zone.fee : booking.zone.fee * booking.visitDays);
+      const deTravelVal = booking.zone.isOnRequest
         ? 'auf Anfrage'
         : booking.zone.fee === 0
-          ? 'CHF 0'
-          : booking.service.billingType === 'overnight'
-            ? `+CHF ${booking.zone.fee} einmalig pro Aufenthalt`
-            : `+CHF ${booking.zone.fee} / Besuch`;
+          ? 'Inklusive'
+          : `+CHF ${travelAmt}`;
 
       const deTotalText = formatBookingPriceDE(booking.total, booking.service, booking.zone);
 
@@ -3438,12 +3307,11 @@
         `[${booking.id} · Unverbindlicher Richtpreis: ${deTotalText}]`,
         `Zeitraum: ${rangeText}`,
         `Adresse: ${booking.clientAddress}`,
-        `Anfahrt: ${deZone.name} (${deZoneFee})`,
+        `${deTravelLabel}: ${deTravelVal}`,
         `Leistung: ${deService.name} (${deDuration} × ${booking.visitDays} ${booking.visitDays === 1 ? 'Tag' : 'Tage'})`,
-        `Zusatzleistungen: ${deAddons}`,
         `Tiere: ${booking.petDetails}`,
         `Schlüsselübergabe: ${booking.keyHandover}`,
-        `Hinweise: ${booking.careNotes}`
+        `Ihre Angaben & individuellen Wünsche: ${booking.careNotes}`
       ].join('\n');
 
       return {
@@ -3622,8 +3490,8 @@
         id: `HG-${Math.floor(1000 + Math.random() * 9000)}`,
         service: breakdown.service,
         hoursPerDay: state.hoursPerDay,
-        addons: breakdown.selectedAddonObjs,
         zone: breakdown.zone,
+        travelTotal: breakdown.travelTotal,
         visitDays: stats.activeCount,
         calendarDays: stats.calendarDays,
         skippedDates: stats.skippedDates,
@@ -3685,7 +3553,6 @@
 
     function renderConfirmation(booking) {
       const sCopy = getServiceText(booking.service.id);
-      const zCopy = getZoneText(booking.zone.id);
       const durationSummary = booking.service.billingType === 'overnight'
         ? t('overnightShort')
         : `${formatHours(booking.hoursPerDay)}${t('perDayCompact')}`;
@@ -3694,34 +3561,38 @@
       const periodFormatted = booking.endDateStr > booking.dateStr
         ? `${formatSwissDate(startDateObj)} – ${formatSwissDate(endDateObj)}, ${formatTimeLabel(booking.time)}`
         : `${formatSwissDate(startDateObj)}, ${formatTimeLabel(booking.time)}`;
-      const addonsSummary = booking.addons.length > 0
-        ? booking.addons.map(a => getAddonName(a.id)).join(', ')
-        : t('noneLabel');
+      const travelLabel = getTravelRowLabel(booking.zone);
+      const travelVal = getTravelRowValue(booking.zone, booking.travelTotal);
+      const notesHtml = escapeHTML(booking.careNotes).replace(/\r?\n/g, '<br>');
 
       document.getElementById('confirmationCard').innerHTML = `
         <div class="flex items-center justify-between border-b border-stoneRule pb-2">
           <span class="text-xs font-semibold text-slateMoss">${t('receiptRef')}</span>
-          <span class="font-bold text-timber">${booking.id}</span>
+          <span class="font-bold text-timber">${escapeHTML(booking.id)}</span>
         </div>
         <div class="flex justify-between gap-3">
           <span class="text-slateMoss">${t('receiptService')}</span>
-          <span class="font-semibold text-timber text-right">${sCopy.name} (${durationSummary} × ${formatActiveDayCount(booking.visitDays)})</span>
-        </div>
-        <div class="flex justify-between gap-3">
-          <span class="text-slateMoss">${t('receiptAddons')}</span>
-          <span class="font-medium text-timber text-right">${addonsSummary}</span>
+          <span class="font-semibold text-timber text-right">${escapeHTML(sCopy.name)} (${durationSummary} × ${formatActiveDayCount(booking.visitDays)})</span>
         </div>
         <div class="flex justify-between gap-3">
           <span class="text-slateMoss">${t('receiptStart')}</span>
-          <span class="font-semibold text-timber text-right">${periodFormatted}</span>
+          <span class="font-semibold text-timber text-right">${escapeHTML(periodFormatted)}</span>
         </div>
         <div class="flex justify-between gap-3">
           <span class="text-slateMoss">${t('receiptLocation')}</span>
-          <span class="font-medium text-timber text-right">${booking.clientAddress} (${zCopy.name})</span>
+          <span class="font-medium text-timber text-right">${escapeHTML(booking.clientAddress)}</span>
+        </div>
+        <div class="flex justify-between gap-3">
+          <span class="text-slateMoss">${escapeHTML(travelLabel)}:</span>
+          <span class="font-medium text-timber text-right">${escapeHTML(travelVal)}</span>
         </div>
         <div class="flex justify-between gap-3">
           <span class="text-slateMoss">${t('receiptContact')}</span>
-          <span class="font-medium text-timber text-right">${booking.clientName} (${booking.clientPhone})</span>
+          <span class="font-medium text-timber text-right">${escapeHTML(booking.clientName)} (${escapeHTML(booking.clientPhone)})</span>
+        </div>
+        <div class="border-t border-stoneRule/70 pt-2.5 space-y-1">
+          <div class="text-slateMoss text-xs font-semibold">${t('receiptNotes')}</div>
+          <div class="font-medium text-timber leading-relaxed">${notesHtml}</div>
         </div>
         <div class="flex justify-between gap-3 border-t border-stoneRule pt-2.5 text-base">
           <span class="font-bold text-timber">${t('receiptTotal')}</span>
@@ -3740,20 +3611,22 @@
 
     function buildSummaryPlainText(booking) {
       const sCopy = getServiceText(booking.service.id);
-      const zCopy = getZoneText(booking.zone.id);
       const m = dict().mail;
       const startFormatted = formatSwissDate(parseISODate(booking.dateStr));
       const endFormatted = formatSwissDate(parseISODate(booking.endDateStr || booking.dateStr));
       const periodLine = booking.endDateStr > booking.dateStr
         ? `${startFormatted} ${m.rangeJoin} ${endFormatted} (${formatActiveDayCount(booking.visitDays)})`
         : `${startFormatted} (1 ${t('daySingular')})`;
+      const travelLabel = getTravelRowLabel(booking.zone);
+      const travelVal = getTravelRowValue(booking.zone, booking.travelTotal);
 
       return (
         `HÜTEDIENST GABRIEL (${booking.id})\n` +
         `• ${m.category}: ${sCopy.name}\n` +
         `• ${m.period}: ${periodLine}\n` +
         `• ${m.startTime}: ${formatTimeLabel(booking.time)}\n` +
-        `• ${m.zone}: ${booking.clientAddress} (${zCopy.name} · ${formatZoneFeeLabel(booking.zone, booking.service)})\n` +
+        `• ${m.address}: ${booking.clientAddress}\n` +
+        `• ${travelLabel}: ${travelVal}\n` +
         `• ${m.name}: ${booking.clientName}\n` +
         `• ${m.phone}: ${booking.clientPhone} | ${m.email}: ${booking.clientEmail}\n` +
         `• ${m.pets}: ${booking.petDetails}\n` +
@@ -3775,7 +3648,6 @@
     function buildMailtoURL(booking) {
       const m = dict().mail;
       const sCopy = getServiceText(booking.service.id);
-      const zCopy = getZoneText(booking.zone.id);
       const startDateObj = parseISODate(booking.dateStr);
       const endDateObj = parseISODate(booking.endDateStr || booking.dateStr);
 
@@ -3792,9 +3664,8 @@
             .replace('{rate}', booking.service.hourlyRate)
             .replace('{daily}', getBaseDailyServiceCost(booking.service, booking.hoursPerDay));
 
-      const addonsText = booking.addons.length > 0
-        ? booking.addons.map(a => `${getAddonName(a.id)} (${a.price === 0 ? t('included') : '+CHF ' + a.price})`).join(', ')
-        : t('noneLabel');
+      const travelLabel = getTravelRowLabel(booking.zone);
+      const travelVal = getTravelRowValue(booking.zone, booking.travelTotal);
 
       const subject = m.subject
         .replace('{service}', sCopy.name)
@@ -3809,8 +3680,7 @@
         m.secBooking.replace('{id}', booking.id),
         `${m.category}: ${sCopy.name}`,
         `${m.rate}: ${rateDetail}`,
-        `${m.addons}: ${addonsText}`,
-        `${m.zone}: ${zCopy.name} (${formatZoneFeeLabel(booking.zone, booking.service)})`,
+        `${travelLabel}: ${travelVal}`,
         `${m.period}: ${dateRangeSubject} (${formatActiveDayCount(booking.visitDays)})`,
         `${m.startTime}: ${formatTimeLabel(booking.time)}`,
         `${m.total}: ${formatBookingPrice(booking.total, booking.service, booking.zone)}`,
@@ -3887,9 +3757,7 @@
       return url;
     }
 
-    function downloadICS() {
-      const b = state.lastBooking;
-      if (!b) return;
+    function buildICSContent(b) {
       const { start, end } = getEventStartEnd(b);
       const sCopy = getServiceText(b.service.id);
       const m = dict().mail;
@@ -3900,18 +3768,21 @@
         const [ey, em, ed] = iso.split('-').map(Number);
         return `EXDATE:${formatICSDate(new Date(ey, em - 1, ed, hh, mm, 0))}\r\n`;
       }).join('');
+      const travelLabel = getTravelRowLabel(b.zone);
+      const travelVal = getTravelRowValue(b.zone, b.travelTotal);
 
-      const desc = [
+      const desc = escapeICSValue([
         `${t('receiptRef')}: ${b.id}`,
         `${m.category}: ${sCopy.name}`,
+        `${travelLabel}: ${travelVal}`,
         `${m.name}: ${b.clientName} (${b.clientPhone}, ${b.clientEmail})`,
         `${m.pets}: ${b.petDetails}`,
         `${m.key}: ${b.keyHandover}`,
         `${m.notes}: ${b.careNotes}`,
         `${m.total}: ${formatBookingPrice(b.total, b.service, b.zone)}`
-      ].join('\\n');
+      ].join('\n'));
 
-      const icsContent =
+      return (
         'BEGIN:VCALENDAR\r\n' +
         'VERSION:2.0\r\n' +
         'PRODID:-//Huetedienst Gabriel//CH//DE\r\n' +
@@ -3923,12 +3794,18 @@
         `DTEND:${formatICSDate(end)}\r\n` +
         rruleLine +
         exdateLines +
-        `SUMMARY:Hütedienst Gabriel — ${sCopy.name}\r\n` +
-        `LOCATION:${b.clientAddress}\r\n` +
+        `SUMMARY:${escapeICSValue(`Hütedienst Gabriel — ${sCopy.name}`)}\r\n` +
+        `LOCATION:${escapeICSValue(b.clientAddress)}\r\n` +
         `DESCRIPTION:${desc}\r\n` +
         'END:VEVENT\r\n' +
-        'END:VCALENDAR';
+        'END:VCALENDAR'
+      );
+    }
 
+    function downloadICS() {
+      const b = state.lastBooking;
+      if (!b) return;
+      const icsContent = buildICSContent(b);
       const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
       const link = document.createElement('a');
       link.href = URL.createObjectURL(blob);
