@@ -238,6 +238,14 @@
       background-color: var(--pine);
       opacity: 0.75;
     }
+
+    .hours-step-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .hours-step-btn:disabled:hover {
+      background-color: var(--sheet);
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between pb-28 lg:pb-12 overflow-x-hidden">
@@ -338,16 +346,13 @@
                 <p class="text-xs sm:text-sm text-slateMoss mt-0.5" id="hoursPanelSubtitle">Wählen Sie die Stunden pro Tag</p>
               </div>
               <div class="flex items-center gap-2" id="hoursStepperControls">
-                <button type="button" onclick="changeHours(-0.5)" class="w-9 h-9 rounded-lg border border-stoneRule bg-sheet hover:bg-tint font-bold text-timber flex items-center justify-center transition" aria-label="−">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M5 12h14"/></svg>
-                </button>
+                <button id="hoursDecBtn" type="button" onclick="changeHours(-0.5)" data-i18n="stepMinus30" class="hours-step-btn px-3 py-2 rounded-lg border border-stoneRule bg-sheet hover:bg-tint disabled:opacity-35 disabled:cursor-not-allowed text-xs sm:text-sm font-bold text-timber transition tabular">− 30 Min.</button>
                 <span id="hoursLabel" class="text-sm font-bold text-timber tabular min-w-[100px] text-center">1 Std. / Tag</span>
-                <button type="button" onclick="changeHours(0.5)" class="w-9 h-9 rounded-lg border border-stoneRule bg-sheet hover:bg-tint font-bold text-timber flex items-center justify-center transition" aria-label="+">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
-                </button>
+                <button id="hoursIncBtn" type="button" onclick="changeHours(0.5)" data-i18n="stepPlus30" class="hours-step-btn px-3 py-2 rounded-lg border border-stoneRule bg-sheet hover:bg-tint disabled:opacity-35 disabled:cursor-not-allowed text-xs sm:text-sm font-bold text-timber transition tabular">+ 30 Min.</button>
               </div>
             </div>
-            <div id="hourPresetPills" class="mt-3.5 flex flex-wrap gap-2"></div>
+            <p id="hoursLongerHint" data-i18n="hoursLongerHint" class="text-xs text-slateMoss mt-2.5 leading-relaxed">Längere Einsätze (über 4 Std.) nach persönlicher Absprache.</p>
+            <div id="hourPresetPills" class="mt-3.5 flex flex-wrap gap-2 hidden"></div>
           </div>
 
           <div class="p-4 sm:p-6 bg-sheet">
@@ -521,6 +526,13 @@
                 Ich stimme zu, dass meine Angaben gemäss Schweizer Datenschutzgesetz (nDSG) zur Terminprüfung und Kontaktaufnahme durch <strong class="text-timber">Hütedienst Gabriel</strong> verwendet werden. *
               </span>
             </label>
+
+            <div class="p-3.5 rounded-lg bg-ground/65 border border-stoneRule text-xs sm:text-sm space-y-1">
+              <div data-i18n="nonBindingBoxTitle" class="font-bold text-timber">Komplett unverbindliche Anfrage</div>
+              <p data-i18n="nonBindingBoxBody" class="text-slateMoss leading-relaxed">
+                Sie müssen noch nichts bezahlen und gehen keinerlei Verpflichtung ein. Ich prüfe meine Verfügbarkeit und melde mich bei Ihnen. Auch meine Zusage verpflichtet Sie noch zu nichts – ein Einsatz kommt erst nach Ihrer definitiven Rückbestätigung zustande.
+              </p>
+            </div>
           </form>
         </section>
 
@@ -534,7 +546,7 @@
             </div>
             <div>
               <span data-i18n="confirmStatus" class="inline-block px-2.5 py-0.5 rounded-md bg-ochreSoft text-timber text-xs font-semibold mb-1.5">
-                Anfrage bereit · Prüfung durch Manuela Gabriel
+                Status: Unverbindliche Anfrage erfasst • Prüfung durch Manuela Gabriel
               </span>
               <h2 data-i18n="confirmHeading" class="text-xl sm:text-2xl font-display font-bold text-timber">Herzlichen Dank für Ihre Anfrage!</h2>
               <p data-i18n="confirmCopy" class="text-sm text-slateMoss mt-1 max-w-[62ch]">
@@ -596,7 +608,7 @@
 
           <div class="pt-2 border-t border-stoneRule/70">
             <button type="button" onclick="resetBooking()" data-i18n="newBookingBtn" class="text-xs font-semibold text-pine hover:underline">
-              Weitere Buchung erfassen
+              Weitere Anfrage erfassen
             </button>
           </div>
         </section>
@@ -626,7 +638,7 @@
             <div class="h-px ledger-perforation my-1"></div>
 
             <div class="flex items-baseline justify-between gap-3 pt-1">
-              <span data-i18n="totalLabel" class="text-xs font-semibold text-[#C9D6CA]">Gesamtsumme</span>
+              <span data-i18n="totalLabel" class="text-xs font-semibold text-[#C9D6CA]">Richtpreis (unverbindlich)</span>
               <span id="desktopTotalPriceDisplay" class="text-2xl font-bold text-white tabular">CHF 50</span>
             </div>
 
@@ -715,7 +727,7 @@
     <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
       <button type="button" onclick="toggleMobileBreakdown()" class="text-left group">
         <div class="flex items-center gap-1 text-[11px] font-semibold text-slateMoss">
-          <span data-i18n="totalLabel">Gesamtsumme</span>
+          <span data-i18n="totalLabel">Richtpreis (unverbindlich)</span>
           <span class="underline decoration-stoneRule group-hover:text-timber" data-i18n="detailsToggle">Preisdetails</span>
         </div>
         <div id="totalPriceDisplay" class="text-lg font-bold text-timber tabular">CHF 50</div>
@@ -873,13 +885,13 @@
         step2Subtitle: 'Schritt 2 von 3 · Start- & Enddatum im Kalender markieren',
         step3Title: 'Angaben zu Tier, Haus & Kontakt',
         step3Subtitle: 'Schritt 3 von 3 · Persönliche Hinweise für den Einsatz',
-        step4Title: 'Buchungsanfrage bereit',
+        step4Title: 'Anfrage erfasst (unverbindlich)',
         step4Subtitle: 'Automatisch ans Formular gesendet · E-Mail, WhatsApp & Kalender bereit',
 
         ctaStep1: 'Datum und Uhrzeit wählen',
         ctaStep2: 'Weiter zu den Angaben',
-        ctaStep3: 'Buchungsanfrage senden',
-        totalLabel: 'Gesamtsumme',
+        ctaStep3: 'Unverbindlich anfragen',
+        totalLabel: 'Richtpreis (unverbindlich)',
         detailsToggle: 'Preisdetails',
 
         dossierTitle: 'Ihre Anfrage im Überblick',
@@ -913,6 +925,9 @@
 
         hoursTitle: 'Gewünschte Einsatzdauer pro Tag',
         hoursSubtitle: 'Mindesteinsatz 1 Stunde (reine Einsatzzeit vor Ort) – CHF {rate} / Stunde',
+        stepMinus30: '− 30 Min.',
+        stepPlus30: '+ 30 Min.',
+        hoursLongerHint: 'Längere Einsätze (über 4 Std.) nach persönlicher Absprache.',
         overnightTitle: 'Übernachtung vor Ort (auf Anfrage)',
         overnightSubtitle: 'Präsenz über Nacht nach persönlichem Kennenlernen und individueller Absprache',
         overnightPill: 'Ab CHF {rate} pro Nacht (definitiver Preis nach Absprache)',
@@ -967,11 +982,13 @@
         labelNotes: 'Hinweise zu Fütterung, Medikamenten, Pflanzen & Notfall-Tierarzt',
         phNotes: 'Futtermenge, Gewohnheiten, Giessplan oder Tierarzt-Kontakt...',
         ndsgConsent: 'Ich stimme zu, dass meine Angaben gemäss Schweizer Datenschutzgesetz (nDSG) zur Terminprüfung und Kontaktaufnahme durch <strong class="text-timber">Hütedienst Gabriel</strong> verwendet werden. *',
+        nonBindingBoxTitle: 'Komplett unverbindliche Anfrage',
+        nonBindingBoxBody: 'Sie müssen noch nichts bezahlen und gehen keinerlei Verpflichtung ein. Ich prüfe meine Verfügbarkeit und melde mich bei Ihnen. Auch meine Zusage verpflichtet Sie noch zu nichts – ein Einsatz kommt erst nach Ihrer definitiven Rückbestätigung zustande.',
         noInfo: 'Keine Angabe',
         noNotes: 'Keine besonderen Hinweise',
         noneLabel: 'Keine',
 
-        confirmStatus: 'Anfrage bereit · Prüfung durch Manuela Gabriel',
+        confirmStatus: 'Status: Unverbindliche Anfrage erfasst • Prüfung durch Manuela Gabriel',
         confirmHeading: 'Herzlichen Dank für Ihre Anfrage!',
         confirmCopy: 'Ihre Angaben wurden übermittelt. Sie können die Anfrage zusätzlich per E-Mail oder WhatsApp senden und den Termin direkt in Ihren Kalender speichern.',
         receiptRef: 'Referenz-Nr.',
@@ -980,7 +997,7 @@
         receiptStart: 'Zeitraum & Start:',
         receiptLocation: 'Einsatzort:',
         receiptContact: 'Kontakt:',
-        receiptTotal: 'Geschätzte Gesamtsumme:',
+        receiptTotal: 'Unverbindlicher Richtpreis:',
         openEmailBtn: 'In E-Mail-App öffnen',
         whatsappBtn: 'Per WhatsApp senden',
         icsBtn: '.ics Kalendereintrag',
@@ -994,7 +1011,7 @@
         gformPending: 'Wird beim Öffnen von E-Mail oder WhatsApp automatisch ans Google-Formular gesendet',
         gformError: 'Direkt-Übermittlung blockiert · Bitte vorausgefülltes Formular nutzen',
         gformRetryBtn: 'Erneut senden',
-        newBookingBtn: 'Weitere Buchung erfassen',
+        newBookingBtn: 'Weitere Anfrage erfassen',
 
         trustTitle: 'Persönlich & verlässlich: So läuft Ihr Einsatz mit Manuela Gabriel ab',
         trustIntro: 'Ob Haustiere, Hauspflanzen oder Stallarbeit — Sie übergeben Ihr Zuhause in ruhige, erfahrene Hände aus der Region Nid- und Obwalden.',
@@ -1026,7 +1043,7 @@
         adminScriptDesc: 'Mit diesem kostenlosen Google Apps Script werden neue Einträge aus Ihrem Google Formular automatisch als <code class="bg-tint px-1 rounded">[ANFRAGE]</code>-Termin in Ihren privaten Google Kalender eingetragen.',
 
         toastMailto: 'E-Mail-Programm wird geöffnet & Anfrage an Google-Formular gesendet…',
-        toastSubmitted: 'Buchungsanfrage erfolgreich erfasst!',
+        toastSubmitted: 'Unverbindliche Anfrage erfasst!',
         toastIcs: 'Kalenderdatei (.ics) heruntergeladen!',
         toastCopied: 'In die Zwischenablage kopiert!',
         toastCopyFailed: 'Kopieren fehlgeschlagen.',
@@ -1100,7 +1117,7 @@
           period: 'Zeitraum',
           rangeJoin: 'bis',
           startTime: 'Gewünschte Startzeit',
-          total: 'Geschätzte Gesamtsumme',
+          total: 'Unverbindlicher Richtpreis',
           secClient: '--- KUNDENDATEN ---',
           name: 'Name',
           phone: 'Telefon / WhatsApp',
@@ -1150,13 +1167,13 @@
         step2Subtitle: 'Step 2 of 3 · Select start and end dates on the calendar',
         step3Title: 'Pet, home & contact details',
         step3Subtitle: 'Step 3 of 3 · Care instructions & contact',
-        step4Title: 'Booking request ready',
+        step4Title: 'Inquiry recorded (non-binding)',
         step4Subtitle: 'Synced to Google Form · Email, WhatsApp & calendar ready',
 
         ctaStep1: 'Choose date & time',
         ctaStep2: 'Continue to details',
-        ctaStep3: 'Send booking request',
-        totalLabel: 'Estimated total',
+        ctaStep3: 'Send non-binding inquiry',
+        totalLabel: 'Guide price (non-binding)',
         detailsToggle: 'Breakdown',
 
         dossierTitle: 'Your inquiry summary',
@@ -1190,6 +1207,9 @@
 
         hoursTitle: 'Desired duration per day',
         hoursSubtitle: 'Minimum 1 hour (actual on-site time) – CHF {rate} / hour',
+        stepMinus30: '− 30 min',
+        stepPlus30: '+ 30 min',
+        hoursLongerHint: 'Longer visits (over 4 hrs) by personal arrangement.',
         overnightTitle: 'Overnight on-site stay (on request)',
         overnightSubtitle: 'Overnight presence after a personal meet-and-greet and individual agreement',
         overnightPill: 'From CHF {rate} per night (final price by agreement)',
@@ -1244,11 +1264,13 @@
         labelNotes: 'Notes on feeding, medication, plants & emergency vet',
         phNotes: 'Feeding amounts, habits, watering schedule, or vet contact...',
         ndsgConsent: 'I agree that my details may be used by <strong class="text-timber">Hütedienst Gabriel</strong> in accordance with the Swiss Federal Act on Data Protection (FADP) to review availability and contact me. *',
+        nonBindingBoxTitle: 'Completely non-binding inquiry',
+        nonBindingBoxBody: 'You do not need to pay anything yet and incur no obligation whatsoever. I will check my availability and get back to you. Even my confirmation does not bind you to anything — a service only takes place after your final confirmation.',
         noInfo: 'Not specified',
         noNotes: 'No special notes',
         noneLabel: 'None',
 
-        confirmStatus: 'Request ready · Review by Manuela Gabriel',
+        confirmStatus: 'Status: Non-binding inquiry recorded • Review by Manuela Gabriel',
         confirmHeading: 'Thank you for your request!',
         confirmCopy: 'Your details have been submitted. You can also send your inquiry directly via email or WhatsApp and add the dates to your calendar.',
         receiptRef: 'Reference',
@@ -1257,7 +1279,7 @@
         receiptStart: 'Period & start:',
         receiptLocation: 'Location:',
         receiptContact: 'Contact:',
-        receiptTotal: 'Estimated total:',
+        receiptTotal: 'Non-binding guide price:',
         openEmailBtn: 'Open in email app',
         whatsappBtn: 'Send via WhatsApp',
         icsBtn: '.ics calendar file',
@@ -1271,7 +1293,7 @@
         gformPending: 'Will submit to Google Form automatically when you open email or WhatsApp',
         gformError: 'Direct sync blocked · Use prefilled Google Form button below',
         gformRetryBtn: 'Retry sync',
-        newBookingBtn: 'Create another booking',
+        newBookingBtn: 'Submit another inquiry',
 
         trustTitle: 'Personal & dependable: How service with Manuela Gabriel works',
         trustIntro: 'Whether pets, houseplants, or stable chores — your home and animals stay in calm, experienced hands from Nidwalden & Obwalden.',
@@ -1303,7 +1325,7 @@
         adminScriptDesc: 'This free Google Apps Script automatically adds new Google Form submissions as <code class="bg-tint px-1 rounded">[ANFRAGE]</code> events in your private Google Calendar.',
 
         toastMailto: 'Opening email app & submitting to Google Form…',
-        toastSubmitted: 'Booking request recorded!',
+        toastSubmitted: 'Non-binding inquiry recorded!',
         toastIcs: 'Calendar file (.ics) downloaded!',
         toastCopied: 'Copied to clipboard!',
         toastCopyFailed: 'Could not copy to clipboard.',
@@ -1377,7 +1399,7 @@
           period: 'Period',
           rangeJoin: 'to',
           startTime: 'Preferred start time',
-          total: 'Estimated total',
+          total: 'Non-binding guide price',
           secClient: '--- CLIENT DETAILS ---',
           name: 'Name',
           phone: 'Phone / WhatsApp',
@@ -1428,13 +1450,13 @@
         step2Subtitle: 'Passo 2 di 3 · Seleziona data d’inizio e fine nel calendario',
         step3Title: 'Dati animali, casa & contatto',
         step3Subtitle: 'Passo 3 di 3 · Indicazioni e recapiti',
-        step4Title: 'Richiesta pronta',
+        step4Title: 'Richiesta registrata (non vincolante)',
         step4Subtitle: 'Inviato a Google Form · E-mail, WhatsApp & calendario pronti',
 
         ctaStep1: 'Scegli data e orario',
         ctaStep2: 'Continua ai dati',
-        ctaStep3: 'Invia richiesta',
-        totalLabel: 'Totale stimato',
+        ctaStep3: 'Invia richiesta non vincolante',
+        totalLabel: 'Prezzo indicativo (non vincolante)',
         detailsToggle: 'Dettagli',
 
         dossierTitle: 'Riepilogo della richiesta',
@@ -1468,6 +1490,9 @@
 
         hoursTitle: 'Durata desiderata al giorno',
         hoursSubtitle: 'Minimo 1 ora (tempo effettivo sul posto) – CHF {rate} / ora',
+        stepMinus30: '− 30 min',
+        stepPlus30: '+ 30 min',
+        hoursLongerHint: 'Interventi più lunghi (oltre 4 ore) su accordo personale.',
         overnightTitle: 'Pernottamento sul posto (su richiesta)',
         overnightSubtitle: 'Presenza notturna dopo incontro conoscitivo personale e accordo individuale',
         overnightPill: 'Da CHF {rate} a notte (prezzo definitivo su accordo)',
@@ -1522,11 +1547,13 @@
         labelNotes: 'Note su alimentazione, farmaci, piante & veterinario d’urgenza',
         phNotes: 'Dosi cibo, abitudini, piano irrigazione o contatto veterinario...',
         ndsgConsent: 'Accetto che i miei dati siano trattati da <strong class="text-timber">Hütedienst Gabriel</strong> ai sensi della legge svizzera sulla protezione dei dati (LPD) per verificare la disponibilità e contattarmi. *',
+        nonBindingBoxTitle: 'Richiesta completamente non vincolante',
+        nonBindingBoxBody: 'Non deve ancora pagare nulla e non assume alcun impegno. Verifico la mia disponibilità e la ricontatto. Anche la mia conferma non la vincola a nulla – l’intervento ha luogo solo dopo la sua conferma definitiva.',
         noInfo: 'Non indicato',
         noNotes: 'Nessuna nota particolare',
         noneLabel: 'Nessuno',
 
-        confirmStatus: 'Richiesta pronta · Verifica da parte di Manuela Gabriel',
+        confirmStatus: 'Stato: Richiesta non vincolante registrata • Verifica di Manuela Gabriel',
         confirmHeading: 'Grazie mille per la tua richiesta!',
         confirmCopy: 'I tuoi dati sono stati inviati. Puoi anche inviare la richiesta via e-mail o WhatsApp e salvare le date nel calendario.',
         receiptRef: 'Riferimento',
@@ -1535,7 +1562,7 @@
         receiptStart: 'Periodo & inizio:',
         receiptLocation: 'Luogo:',
         receiptContact: 'Contatto:',
-        receiptTotal: 'Totale stimato:',
+        receiptTotal: 'Prezzo indicativo non vincolante:',
         openEmailBtn: 'Apri nell’app e-mail',
         whatsappBtn: 'Invia su WhatsApp',
         icsBtn: 'File calendario .ics',
@@ -1549,7 +1576,7 @@
         gformPending: 'Verrà inviato automaticamente a Google Form all’apertura di e-mail o WhatsApp',
         gformError: 'Invio diretto bloccato · Usa il modulo precompilato qui sotto',
         gformRetryBtn: 'Riprova',
-        newBookingBtn: 'Inserisci un’altra richiesta',
+        newBookingBtn: 'Invia un’altra richiesta',
 
         trustTitle: 'Personale & affidabile: come funziona il servizio con Manuela Gabriel',
         trustIntro: 'Animali, piante o stalla — affidi la tua casa a mani tranquille ed esperte della regione di Nidvaldo e Obvaldo.',
@@ -1581,7 +1608,7 @@
         adminScriptDesc: 'Questo script Google Apps Script gratuito inserisce automaticamente le nuove richieste del modulo come evento <code class="bg-tint px-1 rounded">[ANFRAGE]</code> nel tuo Google Calendar privato.',
 
         toastMailto: 'Apertura app e-mail e invio a Google Form…',
-        toastSubmitted: 'Richiesta di prenotazione registrata!',
+        toastSubmitted: 'Richiesta non vincolante registrata!',
         toastIcs: 'File calendario (.ics) scaricato!',
         toastCopied: 'Copiato negli appunti!',
         toastCopyFailed: 'Copia non riuscita.',
@@ -1655,7 +1682,7 @@
           period: 'Periodo',
           rangeJoin: 'al',
           startTime: 'Orario d’inizio desiderato',
-          total: 'Totale stimato',
+          total: 'Prezzo indicativo non vincolante',
           secClient: '--- DATI CLIENTE ---',
           name: 'Nome',
           phone: 'Telefono / WhatsApp',
@@ -1691,18 +1718,16 @@
         billingType: 'hourly',
         defaultHours: 1,
         minHours: 1,
-        maxHours: 8,
-        presets: [1, 1.5, 2, 3, 4],
+        maxHours: 4,
         image: 'assets/service-gruppe-a.webp'
       },
       {
         id: 'group_b',
         hourlyRate: 65,
         billingType: 'hourly',
-        defaultHours: 1.5,
+        defaultHours: 1,
         minHours: 1,
-        maxHours: 8,
-        presets: [1, 1.5, 2, 3, 4, 6],
+        maxHours: 4,
         image: 'assets/service-gruppe-b.webp'
       },
       {
@@ -2557,12 +2582,17 @@
       const subtitleEl = document.getElementById('hoursPanelSubtitle');
       const stepperEl = document.getElementById('hoursStepperControls');
       const presetsEl = document.getElementById('hourPresetPills');
+      const longerHintEl = document.getElementById('hoursLongerHint');
       const labelEl = document.getElementById('hoursLabel');
+      const decBtn = document.getElementById('hoursDecBtn');
+      const incBtn = document.getElementById('hoursIncBtn');
 
       if (service.billingType === 'overnight') {
         titleEl.textContent = t('overnightTitle');
         subtitleEl.textContent = t('overnightSubtitle');
         stepperEl.classList.add('hidden');
+        if (longerHintEl) longerHintEl.classList.add('hidden');
+        presetsEl.classList.remove('hidden');
         presetsEl.innerHTML = `
           <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-ochreSoft border border-ochre/30 text-timber text-xs sm:text-sm font-semibold tabular">
             ${t('overnightPill', { rate: service.flatNightRate })}
@@ -2572,27 +2602,27 @@
         titleEl.textContent = t('hoursTitle');
         subtitleEl.textContent = t('hoursSubtitle', { rate: service.hourlyRate });
         stepperEl.classList.remove('hidden');
+        if (longerHintEl) {
+          longerHintEl.textContent = t('hoursLongerHint');
+          longerHintEl.classList.remove('hidden');
+        }
+        presetsEl.innerHTML = '';
+        presetsEl.classList.add('hidden');
         labelEl.textContent = `${formatHours(state.hoursPerDay)} ${t('perDay')}`;
 
-        presetsEl.innerHTML = service.presets.map(hrs => {
-          const isCurrent = Math.abs(state.hoursPerDay - hrs) < 0.01;
-          const cost = Math.round(hrs * service.hourlyRate * 100) / 100;
-          return `
-            <button type="button" onclick="setHours(${hrs})" class="px-3 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold tabular transition ${
-              isCurrent
-                ? 'bg-pine text-white border-pine shadow-sm'
-                : 'bg-sheet hover:bg-tint text-timber border-stoneRule'
-            }">
-              ${formatHours(hrs)} <span class="${isCurrent ? 'text-white/80' : 'text-slateMoss'}">· ${formatCHF(cost)}</span>
-            </button>
-          `;
-        }).join('');
+        if (decBtn) {
+          decBtn.disabled = state.hoursPerDay <= service.minHours + 0.001;
+        }
+        if (incBtn) {
+          incBtn.disabled = state.hoursPerDay >= service.maxHours - 0.001;
+        }
       }
     }
 
     function setHours(hrs) {
       const service = getSelectedService();
-      state.hoursPerDay = Math.max(service.minHours, Math.min(service.maxHours, hrs));
+      const clamped = Math.max(service.minHours, Math.min(service.maxHours, hrs));
+      state.hoursPerDay = Math.round(clamped * 2) / 2;
       renderHoursSelector();
       renderTimeSlots();
       updateBottomBarAndDossier();
@@ -3405,7 +3435,7 @@
       const deTotalText = formatBookingPriceDE(booking.total, booking.service, booking.zone);
 
       const structuredNotes = [
-        `[${booking.id} · Geschätzt: ${deTotalText}]`,
+        `[${booking.id} · Unverbindlicher Richtpreis: ${deTotalText}]`,
         `Zeitraum: ${rangeText}`,
         `Adresse: ${booking.clientAddress}`,
         `Anfahrt: ${deZone.name} (${deZoneFee})`,
