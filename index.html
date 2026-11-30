@@ -719,7 +719,40 @@
       font-weight: 600;
       color: var(--timber);
     }
+    .cal-month-label {
+      white-space: nowrap;
+    }
+    .cal-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-width: 40px;
+      min-height: 40px;
+      padding: 0 8px;
+    }
+    .cal-nav-mobile-arrow {
+      font-size: 1.375rem;
+      line-height: 1;
+      font-weight: 500;
+    }
+    .cal-nav-desktop-only {
+      display: none;
+    }
     @media (min-width: 640px) {
+      .cal-nav-btn {
+        min-width: auto;
+        min-height: 36px;
+        padding: 6px 10px;
+      }
+      .cal-nav-mobile-arrow {
+        display: none;
+      }
+      .cal-nav-desktop-only {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
       .step3-submit-btn {
         flex: 0 0 auto;
       }
@@ -878,15 +911,21 @@
             <!-- Left: Full-Month Swiss Calendar with Connected Range Ribbon -->
             <div class="p-5 sm:p-6 bg-sheet" onmouseleave="clearRangeHover()">
               <div class="flex items-center justify-between gap-2 mb-4">
-                <span id="monthLabel" class="font-display font-bold text-lg text-timber">November 2026</span>
-                <div class="flex items-center gap-1.5">
-                  <button id="prevMonthBtn" type="button" onclick="shiftMonth(-1)" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-stoneRule hover:bg-tint disabled:opacity-35 disabled:cursor-not-allowed text-sm font-semibold text-timber transition">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-                    <span data-i18n="prevMonth">Vorheriger</span>
+                <span id="monthLabel" class="font-display font-bold text-lg text-timber cal-month-label">November 2026</span>
+                <div class="flex items-center gap-1.5 flex-shrink-0">
+                  <button id="prevMonthBtn" type="button" onclick="shiftMonth(-1)" aria-label="Vorheriger Monat" class="cal-nav-btn rounded-lg border border-stoneRule hover:bg-tint disabled:opacity-35 disabled:cursor-not-allowed text-sm font-semibold text-timber transition">
+                    <span class="cal-nav-mobile-arrow" aria-hidden="true">‹</span>
+                    <span class="cal-nav-desktop-only">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                      <span data-i18n="prevMonth">Vorheriger</span>
+                    </span>
                   </button>
-                  <button id="nextMonthBtn" type="button" onclick="shiftMonth(1)" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-stoneRule hover:bg-tint text-sm font-semibold text-timber transition">
-                    <span data-i18n="nextMonth">Nächster</span>
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                  <button id="nextMonthBtn" type="button" onclick="shiftMonth(1)" aria-label="Nächster Monat" class="cal-nav-btn rounded-lg border border-stoneRule hover:bg-tint text-sm font-semibold text-timber transition">
+                    <span class="cal-nav-mobile-arrow" aria-hidden="true">›</span>
+                    <span class="cal-nav-desktop-only">
+                      <span data-i18n="nextMonth">Nächster</span>
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </span>
                   </button>
                 </div>
               </div>
@@ -956,8 +995,8 @@
             <!-- Row 2: Email & PLZ/Ort -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label for="clientEmail" data-i18n="labelEmail" class="block text-sm font-bold text-timber mb-1.5">E-Mail-Adresse *</label>
-                <input type="email" id="clientEmail" name="email" required autocomplete="email" data-i18n-placeholder="phEmail" placeholder="name@beispiel.ch" class="w-full px-3.5 py-2.5 rounded-lg border border-stoneRule bg-sheet focus:border-pine text-sm text-timber placeholder:text-slateMoss/65" />
+                <label for="clientEmail" data-i18n="labelEmail" class="block text-sm font-bold text-timber mb-1.5">E-Mail-Adresse (optional)</label>
+                <input type="email" id="clientEmail" name="email" autocomplete="email" data-i18n-placeholder="phEmail" placeholder="name@beispiel.ch" class="w-full px-3.5 py-2.5 rounded-lg border border-stoneRule bg-sheet focus:border-pine text-sm text-timber placeholder:text-slateMoss/65" />
               </div>
               <div>
                 <label for="clientLocation" data-i18n="labelLocation" class="block text-sm font-bold text-timber mb-1.5">PLZ &amp; Ort *</label>
@@ -1055,12 +1094,12 @@
 
             <button id="desktopPrimaryCtaBtn" type="button" onclick="nextStep()" class="w-full py-3 px-4 rounded-lg bg-[#FAF9F5] hover:bg-[#E8EDE2] active:scale-[0.99] text-pine font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
               <span id="desktopPrimaryCtaText">Weiter zum Zeitraum</span>
-              <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
+              <svg id="desktopPrimaryCtaArrow" class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
               </svg>
             </button>
 
-            <p data-i18n="nonBindingHint" class="text-sm text-[#BDCCBE] leading-relaxed text-center">
+            <p id="dossierNonBindingHint" data-i18n="nonBindingHint" class="text-sm text-[#BDCCBE] leading-relaxed text-center">
               Ihre Anfrage ist unverbindlich. Alle Details klären wir zuerst persönlich.
             </p>
           </div>
@@ -1222,7 +1261,7 @@
         <div>
           <div class="font-bold text-timber">Hütedienst Gabriel</div>
           <div>Manuela Gabriel</div>
-          <div class="mt-1">E-Mail: <a id="impressumEmailLink" href="mailto:manoualady@gmail.com" class="text-pine font-semibold hover:underline">manoualady@gmail.com</a></div>
+          <div class="mt-1"><span data-i18n="impressumEmailLabel">E-Mail</span>: <a id="impressumEmailLink" href="mailto:manoualady@gmail.com" class="text-pine font-semibold hover:underline">manoualady@gmail.com</a></div>
         </div>
         <div class="pt-4 mt-4 border-t border-stoneRule">
           <div data-i18n="impressumPrivacyTitle" class="font-bold text-timber mb-1.5">Datenschutz (Schweizer nDSG)</div>
@@ -1303,7 +1342,6 @@
         step3Title: 'Angaben zu Tier, Haus & Kontakt',
         step3Subtitle: 'Schritt 3 von 3',
         step4Title: 'Anfrage gesendet',
-        step4Subtitle: '',
 
         ctaStep1: 'Weiter zum Zeitraum',
         ctaStep2: 'Weiter zu den Angaben',
@@ -1328,7 +1366,7 @@
         travelIncludedValue: 'Inklusive',
         travelPerVisit: '+CHF {fee} / Besuch',
         travelOnRequest: 'auf Anfrage',
-        perHourShort: '/Std.',
+        perHourShort: ' / Std.',
         daySingular: 'Tag',
         dayPlural: 'Tage',
         activeDaySingular: 'Einsatztag',
@@ -1349,6 +1387,8 @@
         singleDayBtn: 'Nur 1 Tag',
         prevMonth: 'Vorheriger',
         nextMonth: 'Nächster',
+        prevMonthAria: 'Vorheriger Monat',
+        nextMonthAria: 'Nächster Monat',
         frequencyHeading: 'Wie oft?',
         frequencyTimesHint: 'Gewünschte Tages- oder Fixzeiten bitte im nächsten Schritt bei «Aufgaben & Ablauf» angeben.',
         frequencies: {
@@ -1369,7 +1409,7 @@
         phName: 'z. B. Anna & Reto Odermatt',
         labelPhone: 'Telefon / WhatsApp *',
         phPhone: 'z. B. 079 123 45 67',
-        labelEmail: 'E-Mail-Adresse *',
+        labelEmail: 'E-Mail-Adresse (optional)',
         phEmail: 'name@beispiel.ch',
         labelLocation: 'PLZ & Ort *',
         phLocation: 'PLZ und Wohnort',
@@ -1406,6 +1446,7 @@
         trustStep3Body: 'Ich erledige alle Aufgaben wie vereinbart und melde mich auf Wunsch nach jedem Besuch per WhatsApp – gerne auch mit Foto oder Video.',
 
         impressumTitle: 'Kontakt, Impressum & Datenschutz',
+        impressumEmailLabel: 'E-Mail',
         impressumPrivacyTitle: 'Datenschutz (Schweizer nDSG)',
         impressumPrivacyBody: 'Verantwortlich im Sinne des Schweizer Datenschutzgesetzes (nDSG) ist Manuela Gabriel (Kontakt siehe oben). Ihre Angaben aus einer Anfrage werden ausschliesslich zur Bearbeitung der Anfrage und zur Durchführung des vereinbarten Einsatzes verwendet. Über das Buchungsformular eingegebene Daten werden technisch über den Dienst Web3Forms per E-Mail zur Bearbeitung der Anfrage weitergeleitet. Diese Website wird über GitHub Pages (GitHub Inc., USA) gehostet, wobei technisch bedingt Server-Logdaten (wie die IP-Adresse) anfallen.',
 
@@ -1511,7 +1552,6 @@
         step3Title: 'Pet, home & contact details',
         step3Subtitle: 'Step 3 of 3',
         step4Title: 'Inquiry sent',
-        step4Subtitle: '',
 
         ctaStep1: 'Choose dates',
         ctaStep2: 'Continue to details',
@@ -1536,7 +1576,7 @@
         travelIncludedValue: 'Included',
         travelPerVisit: '+CHF {fee} / visit',
         travelOnRequest: 'on request',
-        perHourShort: '/hr',
+        perHourShort: ' / hr',
         daySingular: 'day',
         dayPlural: 'days',
         activeDaySingular: 'visit day',
@@ -1557,6 +1597,8 @@
         singleDayBtn: 'Single day',
         prevMonth: 'Previous',
         nextMonth: 'Next',
+        prevMonthAria: 'Previous month',
+        nextMonthAria: 'Next month',
         frequencyHeading: 'How often?',
         frequencyTimesHint: 'Please enter preferred times of day or fixed times in the next step under “Tasks & routine”.',
         frequencies: {
@@ -1577,7 +1619,7 @@
         phName: 'e.g. Anna & Reto Odermatt',
         labelPhone: 'Phone / WhatsApp *',
         phPhone: 'e.g. 079 123 45 67',
-        labelEmail: 'Email address *',
+        labelEmail: 'Email address (optional)',
         phEmail: 'name@example.ch',
         labelLocation: 'Postal code & town *',
         phLocation: 'Postal code and town',
@@ -1614,6 +1656,7 @@
         trustStep3Body: 'I carry out all tasks as agreed and, if you wish, check in via WhatsApp after every visit – gladly with a photo or video.',
 
         impressumTitle: 'Contact, Imprint & Privacy',
+        impressumEmailLabel: 'Email',
         impressumPrivacyTitle: 'Privacy Notice (Swiss FADP / nDSG)',
         impressumPrivacyBody: 'Manuela Gabriel (contact details above) is responsible under the Swiss Federal Act on Data Protection (FADP / nDSG). The details submitted in an inquiry are used exclusively to process the inquiry and carry out the agreed service. Data entered in the booking form is technically forwarded by email via the Web3Forms service to process your inquiry. This website is hosted on GitHub Pages (GitHub Inc., USA), where server log data (such as the IP address) is technically collected.',
 
@@ -2075,6 +2118,10 @@
       if (aboutCloseX) aboutCloseX.setAttribute('aria-label', d.aboutCloseBtn);
       const impressumCloseX = document.getElementById('impressumModalCloseX');
       if (impressumCloseX) impressumCloseX.setAttribute('aria-label', d.aboutCloseBtn);
+      const prevMonthBtn = document.getElementById('prevMonthBtn');
+      if (prevMonthBtn) prevMonthBtn.setAttribute('aria-label', d.prevMonthAria);
+      const nextMonthBtn = document.getElementById('nextMonthBtn');
+      if (nextMonthBtn) nextMonthBtn.setAttribute('aria-label', d.nextMonthAria);
       if (hoverInfoState.activeKey && hoverInfoState.anchorEl) {
         showOptionInfoPopup(hoverInfoState.activeKey, hoverInfoState.anchorEl);
       }
@@ -2348,7 +2395,6 @@
               <img
                 src="${s.image}"
                 alt="${escapeHTML(copy.imageAlt || copy.name)}"
-                loading="lazy"
                 decoding="async"
                 class="service-photo-img"
               />
@@ -2557,23 +2603,23 @@
       if (startBoxVal) {
         if (!hasSelection) {
           startBoxVal.textContent = t('startDatePending');
-          startBoxVal.className = 'text-xs sm:text-sm font-semibold text-slateMoss mt-0.5';
+          startBoxVal.className = 'text-sm font-semibold text-slateMoss mt-0.5';
         } else {
           startBoxVal.textContent = formatSwissDate(selStartObj);
-          startBoxVal.className = 'text-xs sm:text-sm font-bold text-timber mt-0.5';
+          startBoxVal.className = 'text-sm font-bold text-timber mt-0.5';
         }
       }
       if (endBoxVal) {
         if (!hasSelection) {
           endBoxVal.textContent = t('endDatePending');
-          endBoxVal.className = 'text-xs sm:text-sm font-semibold text-slateMoss mt-0.5';
+          endBoxVal.className = 'text-sm font-semibold text-slateMoss mt-0.5';
         } else if (state.rangeStep === 'pick_end' && state.endDateStr === state.selectedDateStr && !isHoverPreview) {
           endBoxVal.textContent = t('endDatePending');
-          endBoxVal.className = 'text-xs sm:text-sm font-semibold text-pine mt-0.5';
+          endBoxVal.className = 'text-sm font-semibold text-pine mt-0.5';
         } else {
           const shownEndObj = isHoverPreview ? parseISODate(effectiveEndISO) : selEndObj;
           endBoxVal.textContent = formatSwissDate(shownEndObj);
-          endBoxVal.className = 'text-xs sm:text-sm font-bold text-timber mt-0.5';
+          endBoxVal.className = 'text-sm font-bold text-timber mt-0.5';
         }
       }
       if (startBoxBtn) {
@@ -2954,9 +3000,13 @@
       // Desktop sticky green overview box
       const desktopCtaBtn = document.getElementById('desktopPrimaryCtaBtn');
       const desktopCtaText = document.getElementById('desktopPrimaryCtaText');
+      const desktopCtaArrow = document.getElementById('desktopPrimaryCtaArrow');
+      const dossierHint = document.getElementById('dossierNonBindingHint');
       const stepBadge = document.getElementById('dossierStepBadge');
       if (desktopCtaBtn) desktopCtaBtn.disabled = state.isSubmitting;
       if (desktopCtaText) desktopCtaText.textContent = ctaLabel;
+      if (desktopCtaArrow) desktopCtaArrow.classList.toggle('hidden', state.step === 3 || state.isSubmitting);
+      if (dossierHint) dossierHint.classList.toggle('hidden', state.step === 3);
       if (stepBadge) stepBadge.textContent = `${Math.min(state.step, 3)} / 3`;
 
       const dossierService = document.getElementById('dossierServiceTitle');
