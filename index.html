@@ -560,13 +560,13 @@
               </div>
             </div>
 
-            <!-- Right: Available Time Slots -->
+            <!-- Right: Preferred Time Window (Single-Select Radio) -->
             <div class="p-4 sm:p-6 bg-ground/25 flex flex-col">
               <div class="mb-3">
-                <h3 id="slotsHeadingEl" data-i18n="slotsHeading" class="text-sm sm:text-base font-bold text-timber">Startzeit am ersten Tag</h3>
-                <p id="slotsSubheadingEl" data-i18n="slotsSubheading" class="text-xs text-slateMoss mt-0.5">Mo–Mi &amp; Fr–So ganztägig, donnerstags ab 13:30 Uhr wählbar</p>
+                <h3 id="slotsHeadingEl" data-i18n="slotsHeading" class="text-sm sm:text-base font-bold text-timber">Gewünschtes Zeitfenster</h3>
+                <p id="slotsSubheadingEl" data-i18n="slotsSubheading" class="text-xs text-slateMoss mt-0.5">Die genaue Uhrzeit vereinbaren wir persönlich.</p>
               </div>
-              <div id="timeSlotList" class="space-y-2 flex-1"></div>
+              <div id="timeSlotList" role="radiogroup" aria-labelledby="slotsHeadingEl" class="space-y-2 flex-1"></div>
             </div>
           </div>
         </section>
@@ -733,6 +733,7 @@
             <div class="p-3 rounded-lg bg-white/[0.07] border border-white/10 space-y-1">
               <div data-i18n="dossierSchedule" class="text-[11px] font-semibold text-[#C9D6CA]">Wunschzeitraum</div>
               <div id="dossierScheduleValue" class="text-xs font-semibold text-white tabular leading-relaxed"></div>
+              <div id="dossierTimeWindowValue" class="text-[11px] text-[#DCE6DC] tabular leading-relaxed"></div>
             </div>
 
             <div id="dossierLines" class="space-y-2 pt-1 text-xs tabular"></div>
@@ -1043,20 +1044,44 @@
         singleDayBtn: 'Nur 1 Tag',
         prevMonth: 'Vorheriger',
         nextMonth: 'Nächster',
-        slotsHeading: 'Startzeit am ersten Tag',
-        slotsSubheading: 'Mo–Mi & Fr–So ganztägig, donnerstags ab 13:30 Uhr wählbar',
-        slotsOvernightHeading: 'Ankunftszeit am Abend',
-        slotsOvernightSubheading: 'Übernachtung vor Ort bis ca. 07:00 Uhr am Folgetag',
+        slotsHeading: 'Gewünschtes Zeitfenster',
+        slotsSubheading: 'Die genaue Uhrzeit vereinbaren wir persönlich.',
+        timeWindowLabel: 'Zeitfenster',
+        timeWindows: {
+          flexible: {
+            label: 'Zeitlich flexibel',
+            hint: 'Tageszeit spielt keine Rolle',
+            summary: 'Zeitlich flexibel'
+          },
+          morning: {
+            label: 'Vormittag',
+            hint: 'ca. 07:30–11:30 Uhr',
+            summary: 'Vormittag (ca. 07:30–11:30 Uhr)'
+          },
+          midday: {
+            label: 'Über Mittag',
+            hint: 'ca. 11:30–14:00 Uhr',
+            summary: 'Über Mittag (ca. 11:30–14:00 Uhr)'
+          },
+          afternoon: {
+            label: 'Nachmittag',
+            hint: 'ca. 14:00–17:30 Uhr',
+            summary: 'Nachmittag (ca. 14:00–17:30 Uhr)'
+          },
+          evening: {
+            label: 'Abend',
+            hint: 'ca. 17:30–20:30 Uhr',
+            summary: 'Abend (ca. 17:30–20:30 Uhr)'
+          }
+        },
         blockedDayTitle: 'Gesperrter Tag (kein Einsatz)',
         selectedSingle: 'Gewählt: {start} (1 Einsatztag)',
         selectedRange: 'Zeitraum: {start} bis {end} ({active} {activeLabel})',
         skippedNotice: '{count} Sperrtag im Zeitraum nicht verrechnet',
         skippedNoticePlural: '{count} Sperrtage im Zeitraum nicht verrechnet',
-        thursdayHint: 'Donnerstags sind Einsätze ab dem frühen Nachmittag möglich.',
-        timeFormat: '{time} Uhr',
         overnightShort: 'Übernachtung vor Ort',
-        recapSingle: 'Termin: {start} um {time} Uhr',
-        recapRange: 'Zeitraum: {start} bis {end} · Start {time} Uhr',
+        recapSingle: 'Termin: {start} · Zeitfenster: {time}',
+        recapRange: 'Zeitraum: {start} bis {end} · Zeitfenster: {time}',
         changeBtn: 'Ändern',
 
         labelName: 'Vor- und Nachname *',
@@ -1088,7 +1113,8 @@
         confirmCopy: 'Ihre Angaben wurden übermittelt. Sie können die Anfrage zusätzlich per E-Mail oder WhatsApp senden und den Termin direkt in Ihren Kalender speichern.',
         receiptRef: 'Referenz-Nr.',
         receiptService: 'Leistung & Dauer:',
-        receiptStart: 'Zeitraum & Start:',
+        receiptPeriod: 'Zeitraum:',
+        receiptTimeWindow: 'Zeitfenster:',
         receiptLocation: 'Einsatzort:',
         receiptContact: 'Kontakt:',
         receiptNotes: 'Ihre Angaben & individuellen Wünsche:',
@@ -1206,7 +1232,7 @@
           zone: 'Anfahrt',
           period: 'Zeitraum',
           rangeJoin: 'bis',
-          startTime: 'Gewünschte Startzeit',
+          startTime: 'Zeitfenster',
           total: 'Unverbindlicher Richtpreis',
           secClient: '--- KUNDENDATEN ---',
           name: 'Name',
@@ -1314,20 +1340,44 @@
         singleDayBtn: 'Single day',
         prevMonth: 'Previous',
         nextMonth: 'Next',
-        slotsHeading: 'Start time on day 1',
-        slotsSubheading: 'Full-day slots Mon–Wed & Fri–Sun, from 13:30 on Thursdays',
-        slotsOvernightHeading: 'Evening arrival time',
-        slotsOvernightSubheading: 'Overnight stay until approx. 07:00 the next morning',
+        slotsHeading: 'Preferred time window',
+        slotsSubheading: 'We will agree on the exact time personally.',
+        timeWindowLabel: 'Time window',
+        timeWindows: {
+          flexible: {
+            label: 'Flexible timing',
+            hint: 'Time of day does not matter',
+            summary: 'Flexible timing'
+          },
+          morning: {
+            label: 'Morning',
+            hint: 'approx. 07:30–11:30',
+            summary: 'Morning (approx. 07:30–11:30)'
+          },
+          midday: {
+            label: 'Midday',
+            hint: 'approx. 11:30–14:00',
+            summary: 'Midday (approx. 11:30–14:00)'
+          },
+          afternoon: {
+            label: 'Afternoon',
+            hint: 'approx. 14:00–17:30',
+            summary: 'Afternoon (approx. 14:00–17:30)'
+          },
+          evening: {
+            label: 'Evening',
+            hint: 'approx. 17:30–20:30',
+            summary: 'Evening (approx. 17:30–20:30)'
+          }
+        },
         blockedDayTitle: 'Blocked day (no visit)',
         selectedSingle: 'Selected: {start} (1 visit day)',
         selectedRange: 'Range: {start} to {end} ({active} {activeLabel})',
         skippedNotice: '{count} blocked day excluded from total',
         skippedNoticePlural: '{count} blocked days excluded from total',
-        thursdayHint: 'On Thursdays, visits are available from early afternoon.',
-        timeFormat: '{time}',
         overnightShort: 'Overnight on-site',
-        recapSingle: 'Date: {start} at {time}',
-        recapRange: 'Range: {start} to {end} · Start {time}',
+        recapSingle: 'Date: {start} · Time window: {time}',
+        recapRange: 'Range: {start} to {end} · Time window: {time}',
         changeBtn: 'Edit',
 
         labelName: 'Full name *',
@@ -1359,7 +1409,8 @@
         confirmCopy: 'Your details have been submitted. You can also send your inquiry directly via email or WhatsApp and add the dates to your calendar.',
         receiptRef: 'Reference',
         receiptService: 'Service & duration:',
-        receiptStart: 'Period & start:',
+        receiptPeriod: 'Period:',
+        receiptTimeWindow: 'Time window:',
         receiptLocation: 'Location:',
         receiptContact: 'Contact:',
         receiptNotes: 'Your details & individual wishes:',
@@ -1477,7 +1528,7 @@
           zone: 'Travel',
           period: 'Period',
           rangeJoin: 'to',
-          startTime: 'Preferred start time',
+          startTime: 'Time window',
           total: 'Non-binding guide price',
           secClient: '--- CLIENT DETAILS ---',
           name: 'Name',
@@ -1586,20 +1637,44 @@
         singleDayBtn: 'Solo 1 giorno',
         prevMonth: 'Precedente',
         nextMonth: 'Successivo',
-        slotsHeading: 'Orario d’inizio (giorno 1)',
-        slotsSubheading: 'Tutto il giorno lun–mer & ven–dom, giovedì dalle 13:30',
-        slotsOvernightHeading: 'Orario d’arrivo serale',
-        slotsOvernightSubheading: 'Pernottamento sul posto fino alle ore 07:00 circa del mattino seguente',
+        slotsHeading: 'Fascia oraria desiderata',
+        slotsSubheading: 'Concordiamo personalmente l’orario esatto.',
+        timeWindowLabel: 'Fascia oraria',
+        timeWindows: {
+          flexible: {
+            label: 'Orario flessibile',
+            hint: 'La fascia oraria non ha importanza',
+            summary: 'Orario flessibile'
+          },
+          morning: {
+            label: 'Mattina',
+            hint: 'ca. 07:30–11:30',
+            summary: 'Mattina (ca. 07:30–11:30)'
+          },
+          midday: {
+            label: 'Mezzogiorno',
+            hint: 'ca. 11:30–14:00',
+            summary: 'Mezzogiorno (ca. 11:30–14:00)'
+          },
+          afternoon: {
+            label: 'Pomeriggio',
+            hint: 'ca. 14:00–17:30',
+            summary: 'Pomeriggio (ca. 14:00–17:30)'
+          },
+          evening: {
+            label: 'Sera',
+            hint: 'ca. 17:30–20:30',
+            summary: 'Sera (ca. 17:30–20:30)'
+          }
+        },
         blockedDayTitle: 'Giorno bloccato (nessuna visita)',
         selectedSingle: 'Selezionato: {start} (1 giorno attivo)',
         selectedRange: 'Periodo: {start} al {end} ({active} {activeLabel})',
         skippedNotice: '{count} giorno bloccato escluso dal totale',
         skippedNoticePlural: '{count} giorni bloccati esclusi dal totale',
-        thursdayHint: 'Il giovedì gli interventi sono disponibili dal primo pomeriggio.',
-        timeFormat: 'ore {time}',
         overnightShort: 'Pernottamento sul posto',
-        recapSingle: 'Data: {start} alle {time}',
-        recapRange: 'Periodo: {start} al {end} · Inizio {time}',
+        recapSingle: 'Data: {start} · Fascia oraria: {time}',
+        recapRange: 'Periodo: {start} al {end} · Fascia oraria: {time}',
         changeBtn: 'Modifica',
 
         labelName: 'Nome e cognome *',
@@ -1631,7 +1706,8 @@
         confirmCopy: 'I tuoi dati sono stati inviati. Puoi anche inviare la richiesta via e-mail o WhatsApp e salvare le date nel calendario.',
         receiptRef: 'Riferimento',
         receiptService: 'Servizio & durata:',
-        receiptStart: 'Periodo & inizio:',
+        receiptPeriod: 'Periodo:',
+        receiptTimeWindow: 'Fascia oraria:',
         receiptLocation: 'Luogo:',
         receiptContact: 'Contatto:',
         receiptNotes: 'Le sue indicazioni e richieste individuali:',
@@ -1749,7 +1825,7 @@
           zone: 'Trasferta',
           period: 'Periodo',
           rangeJoin: 'al',
-          startTime: 'Orario d’inizio desiderato',
+          startTime: 'Fascia oraria',
           total: 'Prezzo indicativo non vincolante',
           secClient: '--- DATI CLIENTE ---',
           name: 'Nome',
@@ -1810,6 +1886,14 @@
       { id: 'included', fee: 0, isOnRequest: false },
       { id: 'extended', fee: 15, isOnRequest: false },
       { id: 'other', fee: 0, isOnRequest: true }
+    ];
+
+    const TIME_WINDOWS = [
+      { id: 'flexible', googleFormFallback: '09:00' },
+      { id: 'morning', googleFormFallback: '09:00' },
+      { id: 'midday', googleFormFallback: '12:00' },
+      { id: 'afternoon', googleFormFallback: '15:00' },
+      { id: 'evening', googleFormFallback: '18:30' }
     ];
 
     const DEFAULT_HOST_EMAIL = 'manoualady@gmail.com';
@@ -1916,7 +2000,7 @@
       endDateStr: '',
       hoverDateStr: '',
       rangeStep: 'pick_start',
-      selectedTime: '',
+      selectedTime: 'flexible',
       hostEmail: resolveInitialHostEmail(),
       hostWhatsapp: safeGetStorage('hg_host_whatsapp', DEFAULT_HOST_WHATSAPP),
       autoOpenMailto: safeGetStorage('hg_auto_mailto', 'true') !== 'false',
@@ -1947,6 +2031,11 @@
       return dict().zones[zoneId] || I18N.de.zones[zoneId];
     }
 
+    function getTimeWindowText(windowId, langDict = dict()) {
+      const id = windowId && TIME_WINDOWS.some(w => w.id === windowId) ? windowId : TIME_WINDOWS[0].id;
+      return (langDict.timeWindows && langDict.timeWindows[id]) || I18N.de.timeWindows[id];
+    }
+
     function formatDayCount(n) {
       return `${n} ${n === 1 ? t('daySingular') : t('dayPlural')}`;
     }
@@ -1955,8 +2044,14 @@
       return `${n} ${n === 1 ? t('activeDaySingular') : t('activeDayPlural')}`;
     }
 
-    function formatTimeLabel(timeStr) {
-      return t('timeFormat', { time: timeStr });
+    function formatTimeLabel(windowId) {
+      const wCopy = getTimeWindowText(windowId);
+      return wCopy ? wCopy.summary : String(windowId || '');
+    }
+
+    function formatTimeLabelDE(windowId) {
+      const wCopy = getTimeWindowText(windowId, I18N.de);
+      return wCopy ? wCopy.summary : String(windowId || '');
     }
 
     const CARD_INFO_HOVER_MS = 350;
@@ -2273,8 +2368,7 @@
       state.calendarMonth = firstAvail.getMonth();
       syncVisitDaysFromRange();
 
-      const initialSlots = getAvailableSlotsForDate(firstAvail);
-      state.selectedTime = initialSlots[0];
+      state.selectedTime = TIME_WINDOWS[0].id;
 
       document.getElementById('adminHostEmail').value = state.hostEmail;
       document.getElementById('adminHostWhatsapp').value = state.hostWhatsapp;
@@ -2383,7 +2477,7 @@
 
     function getRangeStats(startISO = state.selectedDateStr, endISO = state.endDateStr || state.selectedDateStr) {
       if (!startISO) {
-        return { startISO: '', endISO: '', calendarDays: 1, activeDates: [], skippedDates: [], activeCount: 1, showThursdayHint: false };
+        return { startISO: '', endISO: '', calendarDays: 1, activeDates: [], skippedDates: [], activeCount: 1 };
       }
       const safeEndISO = endISO && endISO >= startISO ? endISO : startISO;
       const startObj = parseISODate(startISO);
@@ -2405,12 +2499,6 @@
       }
 
       const activeCount = Math.max(1, activeDates.length);
-      const service = getSelectedService();
-      const isStartThursday = startObj.getDay() === 4;
-      const hasThursdayInRange = activeDates.some(iso => parseISODate(iso).getDay() === 4);
-      const showThursdayHint =
-        service.billingType !== 'overnight' &&
-        (isStartThursday || (hasThursdayInRange && Boolean(state.selectedTime) && state.selectedTime < '13:30'));
 
       return {
         startISO,
@@ -2418,8 +2506,7 @@
         calendarDays: Math.max(1, calendarDays),
         activeDates,
         skippedDates,
-        activeCount,
-        showThursdayHint
+        activeCount
       };
     }
 
@@ -2988,80 +3075,51 @@
 
       const mixedHintEl = document.getElementById('mixedScheduleHint');
       if (mixedHintEl) {
-        if (stats.showThursdayHint) {
-          mixedHintEl.textContent = t('thursdayHint');
-          mixedHintEl.classList.remove('hidden');
-        } else {
-          mixedHintEl.classList.add('hidden');
-        }
+        mixedHintEl.textContent = '';
+        mixedHintEl.classList.add('hidden');
       }
     }
 
-    function getAvailableSlotsForDate(dateObj) {
-      const service = getSelectedService();
-      if (service.billingType === 'overnight') {
-        return ['18:00', '18:30', '19:00', '19:30', '20:00'];
-      }
-
-      const day = dateObj.getDay();
-      if (day === 4) {
-        return ['13:30', '15:30', '17:30', '19:00'];
-      }
-      return ['07:30', '09:00', '11:00', '13:30', '15:30', '17:30', '19:00'];
+    function getAvailableSlotsForDate() {
+      return TIME_WINDOWS.map(w => w.id);
     }
 
     function renderTimeSlots() {
-      const selDateObj = parseISODate(state.selectedDateStr);
-      const slots = getAvailableSlotsForDate(selDateObj);
+      const slots = getAvailableSlotsForDate();
       if (!state.selectedTime || !slots.includes(state.selectedTime)) {
         state.selectedTime = slots[0];
       }
 
-      const b = getPricingBreakdown();
-      const service = b.service;
       const slotsHeadingEl = document.getElementById('slotsHeadingEl');
       const slotsSubEl = document.getElementById('slotsSubheadingEl');
       if (slotsHeadingEl && slotsSubEl) {
-        if (service.billingType === 'overnight') {
-          slotsHeadingEl.textContent = t('slotsOvernightHeading');
-          slotsSubEl.textContent = t('slotsOvernightSubheading');
-        } else {
-          slotsHeadingEl.textContent = t('slotsHeading');
-          slotsSubEl.textContent = t('slotsSubheading');
-        }
+        slotsHeadingEl.textContent = t('slotsHeading');
+        slotsSubEl.textContent = t('slotsSubheading');
       }
 
-      const durationBadge = service.billingType === 'overnight'
-        ? t('overnightShort')
-        : `${formatHours(state.hoursPerDay)} ${t('perDay')}`;
-      const priceParts = formatCompactPriceParts(b.grandTotal, b.service, b.zone);
-
       const list = document.getElementById('timeSlotList');
-      list.innerHTML = slots.map(time => {
-        const active = time === state.selectedTime;
+      list.innerHTML = slots.map(windowId => {
+        const active = windowId === state.selectedTime;
+        const wCopy = getTimeWindowText(windowId);
         return `
-          <button type="button" onclick="selectTime('${time}')" aria-pressed="${active}" class="w-full rounded-lg flex items-center justify-between gap-2 transition tabular bg-sheet ${
+          <button type="button" role="radio" aria-checked="${active}" onclick="selectTime('${windowId}')" class="w-full rounded-lg flex items-center gap-3 text-left transition tabular bg-sheet ${
             active
               ? 'border-2 border-pine px-[13px] py-[11px] shadow-sm'
               : 'border border-stoneRule px-3.5 py-3 hover:bg-tint/55'
           }">
-            <div class="flex items-center gap-3">
-              <span class="slot-radio ${active ? 'active' : ''}"></span>
-              <span class="text-sm sm:text-base font-bold text-timber">${formatTimeLabel(time)}</span>
-            </div>
-            <div class="text-right leading-snug">
-              <div class="text-xs font-bold ${active ? 'text-pine' : 'text-timber'}">${priceParts.main}${priceParts.suffix ? ` <span class="font-semibold text-slateMoss">${priceParts.suffix}</span>` : ''}</div>
-              <div class="text-[11px] font-medium text-slateMoss mt-0.5">${priceParts.note ? `${durationBadge} · ${priceParts.note}` : durationBadge}</div>
+            <span class="slot-radio ${active ? 'active' : ''}"></span>
+            <div class="min-w-0">
+              <div class="text-sm sm:text-base font-bold ${active ? 'text-pine' : 'text-timber'} leading-snug">${wCopy.label}</div>
+              <div class="text-xs text-slateMoss mt-0.5 leading-snug">${wCopy.hint}</div>
             </div>
           </button>
         `;
       }).join('');
     }
 
-    function selectTime(time) {
-      state.selectedTime = time;
+    function selectTime(windowId) {
+      state.selectedTime = windowId;
       renderTimeSlots();
-      renderMonthCalendar();
       updateBottomBarAndDossier();
     }
 
@@ -3254,6 +3312,7 @@
       const dossierService = document.getElementById('dossierServiceTitle');
       const dossierZone = document.getElementById('dossierZoneLine');
       const dossierScheduleVal = document.getElementById('dossierScheduleValue');
+      const dossierTimeWindowVal = document.getElementById('dossierTimeWindowValue');
 
       if (dossierService) dossierService.textContent = sCopy.name;
       if (dossierZone) dossierZone.textContent = zCopy.name;
@@ -3264,7 +3323,10 @@
         const datePart = stats.endISO > stats.startISO
           ? `${formatSwissDate(selStart)} – ${formatSwissDate(selEnd)} (${formatActiveDayCount(stats.activeCount)})`
           : formatSwissDate(selStart);
-        dossierScheduleVal.textContent = `${datePart} · ${formatTimeLabel(state.selectedTime || '09:00')}`;
+        dossierScheduleVal.textContent = datePart;
+      }
+      if (dossierTimeWindowVal) {
+        dossierTimeWindowVal.innerHTML = `<span class="text-[#C9D6CA]">${escapeHTML(t('timeWindowLabel'))}:</span> <span class="font-semibold text-white">${escapeHTML(formatTimeLabel(state.selectedTime))}</span>`;
       }
 
       const lineRows = [];
@@ -3322,8 +3384,8 @@
 
       document.getElementById('recapService').textContent = `${sCopy.name} (${durationText}${daysText}) · ${zCopy.name}`;
       document.getElementById('recapDateTime').textContent = stats.endISO > stats.startISO
-        ? t('recapRange', { start: formatSwissDate(selStart), end: formatSwissDate(selEnd), time: state.selectedTime })
-        : t('recapSingle', { start: formatSwissDate(selStart), time: state.selectedTime });
+        ? t('recapRange', { start: formatSwissDate(selStart), end: formatSwissDate(selEnd), time: formatTimeLabel(state.selectedTime) })
+        : t('recapSingle', { start: formatSwissDate(selStart), time: formatTimeLabel(state.selectedTime) });
       const recapPriceEl = document.getElementById('recapPrice');
       if (recapPriceEl) {
         recapPriceEl.textContent = `${t('totalLabel')}: ${formatBookingPrice(b.grandTotal, b.service, b.zone)}`;
@@ -3390,7 +3452,10 @@
         : 'Einzelbesuch / Kurzbetreuung';
 
       const [startYear, startMonth, startDay] = booking.dateStr.split('-');
-      const [startHour, startMinute] = booking.time.split(':');
+      const winDef = TIME_WINDOWS.find(w => w.id === (booking.timeWindow || booking.time)) || TIME_WINDOWS[0];
+      const fallbackClock = winDef.googleFormFallback || '09:00';
+      const [startHour, startMinute] = fallbackClock.split(':');
+      const deTimeWindow = formatTimeLabelDE(booking.timeWindow || booking.time);
 
       let endParts = null;
       if (hasMultiOrOvernight) {
@@ -3430,6 +3495,7 @@
       const structuredNotes = [
         `[${booking.id} · Unverbindlicher Richtpreis: ${deTotalText}]`,
         `Zeitraum: ${rangeText}`,
+        `Zeitfenster: ${deTimeWindow}`,
         `Adresse: ${booking.clientAddress}`,
         `${deTravelLabel}: ${deTravelVal}`,
         `Leistung: ${deService.name} (${deDuration} × ${booking.visitDays} ${booking.visitDays === 1 ? 'Tag' : 'Tage'})`,
@@ -3447,6 +3513,7 @@
         startDay,
         startHour,
         startMinute,
+        fallbackClock,
         endParts,
         structuredNotes
       };
@@ -3499,7 +3566,7 @@
       });
       params.set(GOOGLE_FORM_FIELDS.careType, mapped.careTypeOption);
       params.set(GOOGLE_FORM_FIELDS.startDate, booking.dateStr);
-      params.set(GOOGLE_FORM_FIELDS.startTime, booking.time);
+      params.set(GOOGLE_FORM_FIELDS.startTime, mapped.fallbackClock);
       if (mapped.endParts) {
         params.set(GOOGLE_FORM_FIELDS.endDate, mapped.endParts.iso);
       }
@@ -3622,6 +3689,8 @@
         dateStr: stats.startISO,
         endDateStr: stats.endISO,
         time: state.selectedTime,
+        timeWindow: state.selectedTime,
+        timeWindowLabel: formatTimeLabel(state.selectedTime),
         total: breakdown.grandTotal,
         gformStatus: 'pending',
         clientName: document.getElementById('clientName').value.trim(),
@@ -3650,7 +3719,7 @@
         id: booking.id,
         client: `${booking.clientName}, ${booking.clientAddress}`,
         service: `${sCopy.name} (${durationSummary} × ${formatDayCount(booking.visitDays)})`,
-        dateTime: `${rangeDisplay} · ${formatTimeLabel(booking.time)}`,
+        dateTime: `${rangeDisplay} · ${t('timeWindowLabel')}: ${formatTimeLabel(booking.timeWindow)}`,
         total: booking.total,
         isOnRequest: booking.service.billingType === 'overnight',
         zoneIsOnRequest: Boolean(booking.zone && booking.zone.isOnRequest),
@@ -3683,8 +3752,9 @@
       const startDateObj = parseISODate(booking.dateStr);
       const endDateObj = parseISODate(booking.endDateStr || booking.dateStr);
       const periodFormatted = booking.endDateStr > booking.dateStr
-        ? `${formatSwissDate(startDateObj)} – ${formatSwissDate(endDateObj)}, ${formatTimeLabel(booking.time)}`
-        : `${formatSwissDate(startDateObj)}, ${formatTimeLabel(booking.time)}`;
+        ? `${formatSwissDate(startDateObj)} – ${formatSwissDate(endDateObj)}`
+        : formatSwissDate(startDateObj);
+      const timeWindowFormatted = formatTimeLabel(booking.timeWindow || booking.time);
       const travelLabel = getTravelRowLabel(booking.zone);
       const travelVal = getTravelRowValue(booking.zone, booking.travelTotal);
       const notesHtml = escapeHTML(booking.careNotes).replace(/\r?\n/g, '<br>');
@@ -3699,8 +3769,12 @@
           <span class="font-semibold text-timber text-right">${escapeHTML(sCopy.name)} (${durationSummary} × ${formatActiveDayCount(booking.visitDays)})</span>
         </div>
         <div class="flex justify-between gap-3">
-          <span class="text-slateMoss">${t('receiptStart')}</span>
+          <span class="text-slateMoss">${t('receiptPeriod')}</span>
           <span class="font-semibold text-timber text-right">${escapeHTML(periodFormatted)}</span>
+        </div>
+        <div class="flex justify-between gap-3">
+          <span class="text-slateMoss">${t('receiptTimeWindow')}</span>
+          <span class="font-semibold text-timber text-right">${escapeHTML(timeWindowFormatted)}</span>
         </div>
         <div class="flex justify-between gap-3">
           <span class="text-slateMoss">${t('receiptLocation')}</span>
@@ -3841,31 +3915,33 @@
       return mailtoUrl;
     }
 
-    function getEventStartEnd(booking) {
-      const [y, m, d] = booking.dateStr.split('-').map(Number);
-      const [hh, mm] = booking.time.split(':').map(Number);
-      const start = new Date(y, m - 1, d, hh, mm, 0);
-      if (booking.service.billingType === 'overnight') {
-        const end = new Date(y, m - 1, d + 1, 7, 0, 0);
-        return { start, end };
-      }
-      const durationMinutes = Math.round(booking.hoursPerDay * 60);
-      const end = new Date(start.getTime() + durationMinutes * 60000);
-      return { start, end };
-    }
-
     function formatICSDate(dt) {
       const pad = n => String(n).padStart(2, '0');
       return `${dt.getFullYear()}${pad(dt.getMonth() + 1)}${pad(dt.getDate())}T${pad(dt.getHours())}${pad(dt.getMinutes())}00`;
     }
 
+    function formatICSDateOnly(dt) {
+      const pad = n => String(n).padStart(2, '0');
+      return `${dt.getFullYear()}${pad(dt.getMonth() + 1)}${pad(dt.getDate())}`;
+    }
+
+    function getAllDayEventBounds(booking) {
+      const start = parseISODate(booking.dateStr);
+      const endInclusive = parseISODate(booking.endDateStr || booking.dateStr);
+      const endExclusive = new Date(endInclusive.getFullYear(), endInclusive.getMonth(), endInclusive.getDate() + 1);
+      const nextDay = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 1);
+      return { start, endExclusive, nextDay };
+    }
+
     function buildGoogleCalendarURL(booking) {
-      const { start, end } = getEventStartEnd(booking);
+      const { start, endExclusive } = getAllDayEventBounds(booking);
       const sCopy = getServiceText(booking.service.id);
       const m = dict().mail;
+      const timeWindowDisplay = formatTimeLabel(booking.timeWindow || booking.time);
       const title = encodeURIComponent(`Hütedienst Gabriel: ${sCopy.name}`);
       const details = encodeURIComponent(
         `${t('receiptRef')}: ${booking.id}\n` +
+        `${m.startTime}: ${timeWindowDisplay}\n` +
         `${m.name}: ${booking.clientName} (${booking.clientPhone})\n` +
         `${m.pets}: ${booking.petDetails}\n` +
         `${m.key}: ${booking.keyHandover}\n` +
@@ -3873,31 +3949,40 @@
         `${m.total}: ${formatBookingPrice(booking.total, booking.service, booking.zone)} (${formatActiveDayCount(booking.visitDays)})`
       );
       const location = encodeURIComponent(booking.clientAddress);
-      const calSpan = booking.calendarDays || booking.visitDays;
-      let url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${formatICSDate(start)}/${formatICSDate(end)}&details=${details}&location=${location}`;
-      if (calSpan > 1) {
-        url += `&recur=${encodeURIComponent(`RRULE:FREQ=DAILY;COUNT=${calSpan}`)}`;
-      }
-      return url;
+      return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${formatICSDateOnly(start)}/${formatICSDateOnly(endExclusive)}&details=${details}&location=${location}`;
     }
 
     function buildICSContent(b) {
-      const { start, end } = getEventStartEnd(b);
+      const { start, endExclusive, nextDay } = getAllDayEventBounds(b);
       const sCopy = getServiceText(b.service.id);
       const m = dict().mail;
+      const timeWindowDisplay = formatTimeLabel(b.timeWindow || b.time);
+      const skipped = Array.isArray(b.skippedDates) ? b.skippedDates : [];
       const calSpan = b.calendarDays || b.visitDays;
-      const rruleLine = calSpan > 1 ? `RRULE:FREQ=DAILY;COUNT=${calSpan}\r\n` : '';
-      const [hh, mm] = b.time.split(':').map(Number);
-      const exdateLines = (b.skippedDates || []).map(iso => {
-        const [ey, em, ed] = iso.split('-').map(Number);
-        return `EXDATE:${formatICSDate(new Date(ey, em - 1, ed, hh, mm, 0))}\r\n`;
-      }).join('');
+
+      let dateLines = '';
+      if (skipped.length > 0 && calSpan > 1) {
+        const exdateLines = skipped.map(iso => {
+          return `EXDATE;VALUE=DATE:${formatICSDateOnly(parseISODate(iso))}\r\n`;
+        }).join('');
+        dateLines =
+          `DTSTART;VALUE=DATE:${formatICSDateOnly(start)}\r\n` +
+          `DTEND;VALUE=DATE:${formatICSDateOnly(nextDay)}\r\n` +
+          `RRULE:FREQ=DAILY;COUNT=${calSpan}\r\n` +
+          exdateLines;
+      } else {
+        dateLines =
+          `DTSTART;VALUE=DATE:${formatICSDateOnly(start)}\r\n` +
+          `DTEND;VALUE=DATE:${formatICSDateOnly(endExclusive)}\r\n`;
+      }
+
       const travelLabel = getTravelRowLabel(b.zone);
       const travelVal = getTravelRowValue(b.zone, b.travelTotal);
 
       const desc = escapeICSValue([
         `${t('receiptRef')}: ${b.id}`,
         `${m.category}: ${sCopy.name}`,
+        `${m.startTime}: ${timeWindowDisplay}`,
         `${travelLabel}: ${travelVal}`,
         `${m.name}: ${b.clientName} (${b.clientPhone}, ${b.clientEmail})`,
         `${m.pets}: ${b.petDetails}`,
@@ -3914,11 +3999,8 @@
         'BEGIN:VEVENT\r\n' +
         `UID:${b.id}@huetedienst-gabriel.ch\r\n` +
         `DTSTAMP:${formatICSDate(new Date())}\r\n` +
-        `DTSTART:${formatICSDate(start)}\r\n` +
-        `DTEND:${formatICSDate(end)}\r\n` +
-        rruleLine +
-        exdateLines +
-        `SUMMARY:${escapeICSValue(`Hütedienst Gabriel — ${sCopy.name}`)}\r\n` +
+        dateLines +
+        `SUMMARY:${escapeICSValue(`Hütedienst Gabriel – ${sCopy.name}`)}\r\n` +
         `LOCATION:${escapeICSValue(b.clientAddress)}\r\n` +
         `DESCRIPTION:${desc}\r\n` +
         'END:VEVENT\r\n' +
