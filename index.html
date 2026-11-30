@@ -330,27 +330,18 @@
       display: block;
     }
     .zones-emblem-wrap {
-      width: 96px;
-      height: 96px;
+      width: 72px;
+      height: 72px;
       flex-shrink: 0;
-      aspect-ratio: 1 / 1;
       border-radius: 9999px;
       overflow: hidden;
     }
     .zones-emblem-img {
       width: 100%;
       height: 100%;
-      aspect-ratio: 1 / 1;
-      border-radius: 9999px;
-      object-fit: cover;
+      object-fit: contain;
       object-position: center;
       display: block;
-    }
-    @media (min-width: 640px) {
-      .zones-emblem-wrap {
-        width: 112px;
-        height: 112px;
-      }
     }
     .service-card-check {
       position: absolute;
@@ -486,7 +477,7 @@
               </div>
               <div>
                 <h3 data-i18n="zonesHeading" class="text-base font-bold text-timber">Einsatzort &amp; Anfahrt</h3>
-                <p data-i18n="zonesSubheading" class="text-xs sm:text-sm text-slateMoss mt-1 leading-relaxed max-w-[60ch]">Wählen Sie das Gebiet Ihres Einsatzorts in Obwalden oder Nidwalden. Allfällige Fahrtspesen gelten pro Besuch (bei Übernachtungen einmalig pro Aufenthalt).</p>
+                <p data-i18n="zonesSubheading" class="text-xs sm:text-sm text-slateMoss mt-1 leading-relaxed max-w-[60ch]">Wählen Sie Ihr Gebiet – allfällige Fahrtspesen gelten pro Besuch.</p>
               </div>
             </div>
             <div class="grid grid-cols-1 gap-2.5" id="zoneList"></div>
@@ -1032,7 +1023,7 @@
         overnightPill: 'Ab CHF {rate} pro Nacht (definitiver Preis nach Absprache)',
 
         zonesHeading: 'Einsatzort & Anfahrt',
-        zonesSubheading: 'Wählen Sie das Gebiet Ihres Einsatzorts in Obwalden oder Nidwalden. Allfällige Fahrtspesen gelten pro Besuch (bei Übernachtungen einmalig pro Aufenthalt).',
+        zonesSubheading: 'Wählen Sie Ihr Gebiet – allfällige Fahrtspesen gelten pro Besuch.',
 
         rangeHeaderTitle: 'Zeitraum im Kalender wählen (Start- & Enddatum)',
         holidaySubtext: 'Ideal für Haus-, Tier- oder Stalldienst während den Ferien',
@@ -1328,7 +1319,7 @@
         overnightPill: 'From CHF {rate} per night (final price by agreement)',
 
         zonesHeading: 'Location & travel',
-        zonesSubheading: 'Choose your service area in Obwalden or Nidwalden. Any travel fees apply per visit (once per stay for overnight bookings).',
+        zonesSubheading: 'Choose your area – any travel fees apply per visit.',
 
         rangeHeaderTitle: 'Select date range on calendar (start & end date)',
         holidaySubtext: 'Ideal for home, pet, or stable service during your holidays',
@@ -1625,7 +1616,7 @@
         overnightPill: 'Da CHF {rate} a notte (prezzo definitivo su accordo)',
 
         zonesHeading: 'Luogo & trasferta',
-        zonesSubheading: 'Scegli la zona del luogo d’intervento in Obvaldo o Nidvaldo. Eventuali spese di trasferta valgono per visita (una tantum per soggiorno nei pernottamenti).',
+        zonesSubheading: 'Scegli la tua zona – eventuali spese di trasferta valgono per visita.',
 
         rangeHeaderTitle: 'Seleziona il periodo nel calendario (inizio & fine)',
         holidaySubtext: 'Ideale per servizio casa, animali o stalla durante le vacanze',
