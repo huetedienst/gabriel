@@ -3,33 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hütedienst Gabriel — Haus, Tier &amp; Stall | Online Buchung</title>
-  <meta name="description" content="Geplante Abwesenheit oder überraschender Ausfall? Ich kümmere mich liebevoll um Ihr Zuhause, Ihren Garten sowie Ihre Haus- und Hoftiere in Obwalden und Nidwalden." />
+  <title>Hütedienst Gabriel – Haus, Tier &amp; Stall | Online Buchung</title>
+  <meta name="description" content="Geplante Abwesenheit oder überraschender Ausfall? Ich kümmere mich liebevoll um Ihr Zuhause, Ihren Garten sowie Ihre Haus- und Hoftiere in Obwalden &amp; Nidwalden." />
   <link rel="canonical" href="https://huetedienst.github.io/gabriel/" />
   <link rel="icon" type="image/png" href="assets/logo.png" />
   <link rel="apple-touch-icon" href="assets/logo.png" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Hütedienst Gabriel — Haus, Tier &amp; Stall | Online Buchung" />
-  <meta property="og:description" content="Geplante Abwesenheit oder überraschender Ausfall? Ich kümmere mich liebevoll um Ihr Zuhause, Ihren Garten sowie Ihre Haus- und Hoftiere in Obwalden und Nidwalden." />
+  <meta property="og:title" content="Hütedienst Gabriel – Haus, Tier &amp; Stall | Online Buchung" />
+  <meta property="og:description" content="Geplante Abwesenheit oder überraschender Ausfall? Ich kümmere mich liebevoll um Ihr Zuhause, Ihren Garten sowie Ihre Haus- und Hoftiere in Obwalden &amp; Nidwalden." />
   <meta property="og:url" content="https://huetedienst.github.io/gabriel/" />
   <meta property="og:image" content="https://huetedienst.github.io/gabriel/assets/og-image.jpg" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    "name": "Hütedienst Gabriel — Haus, Tier & Stall",
-    "description": "Persönliche Ferien- und Alltagshilfe für Haus, Tiere und Stall in Ennetmoos, Stans, Sarnen und Umgebung (NW/OW).",
+    "name": "Hütedienst Gabriel – Haus, Tier & Stall",
+    "description": "Persönliche Ferien- und Alltagshilfe für Haus, Garten sowie Haus- und Hoftiere in Obwalden & Nidwalden.",
     "url": "https://huetedienst.github.io/gabriel/",
     "image": "https://huetedienst.github.io/gabriel/assets/og-image.jpg",
     "email": "manoualady@gmail.com",
-    "priceRange": "CHF 50–150",
     "currenciesAccepted": "CHF",
     "areaServed": [
-      { "@type": "AdministrativeArea", "name": "Nidwalden" },
       { "@type": "AdministrativeArea", "name": "Obwalden" },
-      { "@type": "Place", "name": "Ennetmoos" },
-      { "@type": "Place", "name": "Stans" },
-      { "@type": "Place", "name": "Sarnen" }
+      { "@type": "AdministrativeArea", "name": "Nidwalden" }
     ]
   }
   </script>
@@ -610,6 +606,133 @@
       text-overflow: ellipsis;
       white-space: nowrap;
     }
+    .step-nav-bar {
+      padding: 16px;
+      background-color: rgba(242, 243, 237, 0.45);
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .step-nav-bar.is-end-only {
+      justify-content: flex-end;
+    }
+    @media (min-width: 640px) {
+      .step-nav-bar {
+        padding: 18px 24px;
+      }
+    }
+    .btn-nav-back {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 1px solid var(--rule);
+      background-color: var(--sheet);
+      color: var(--timber);
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-nav-back:hover {
+      background-color: var(--tint);
+      border-color: rgba(30, 55, 41, 0.38);
+    }
+    .btn-nav-next {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 11px 22px;
+      border-radius: 8px;
+      background-color: var(--pine);
+      color: #FFFFFF;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+      transition: background-color 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
+    }
+    .btn-nav-next:hover:not(:disabled) {
+      background-color: var(--pine-hover);
+    }
+    .btn-nav-next:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+    .btn-nav-next:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+    .submit-error-box {
+      padding: 14px 16px;
+      border-radius: 8px;
+      border: 1px solid rgba(180, 76, 46, 0.4);
+      background-color: #F6E7E1;
+      color: #7D2E19;
+      font-size: 0.875rem;
+      line-height: 1.55;
+    }
+    .submit-error-link {
+      font-weight: 700;
+      text-decoration: underline;
+      color: #5E2111;
+    }
+    .submit-error-link:hover {
+      color: var(--timber);
+    }
+    .mobile-summary-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      padding: 11px 16px;
+    }
+    .mobile-summary-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--rule);
+      background-color: var(--ground);
+      color: var(--pine);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .step3-submit-btn {
+      flex: 1 1 auto;
+    }
+    .confirm-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .confirm-row-val {
+      font-weight: 600;
+      color: var(--timber);
+    }
+    @media (min-width: 640px) {
+      .step3-submit-btn {
+        flex: 0 0 auto;
+      }
+      .confirm-row {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 16px;
+      }
+      .confirm-row-val {
+        text-align: right;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between pb-28 lg:pb-12 overflow-x-hidden">
@@ -666,35 +789,28 @@
       <div class="bg-sheet rounded-xl border border-stoneRule shadow-[0_2px_10px_rgba(35,30,24,0.04)] overflow-hidden">
 
         <div class="border-b border-stoneRule bg-sheet">
-          <div id="stepRail" class="grid grid-cols-3 border-b border-stoneRule/80 bg-ground/55 text-xs">
+          <div id="stepRail" class="grid grid-cols-3 border-b border-stoneRule/80 bg-ground/55 text-sm">
             <button type="button" id="railBtn1" onclick="jumpToCompletedStep(1)" class="px-2.5 sm:px-5 py-2.5 flex items-center gap-1.5 sm:gap-2 text-left font-semibold transition border-r border-stoneRule/80">
-              <span id="railNum1" class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold tabular flex-shrink-0">1</span>
+              <span id="railNum1" class="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold tabular flex-shrink-0">1</span>
               <span data-i18n="stepNav1Short" class="sm:hidden">Leistung</span>
               <span data-i18n="stepNav1" class="hidden sm:inline">Leistung &amp; Ort</span>
             </button>
             <button type="button" id="railBtn2" onclick="jumpToCompletedStep(2)" class="px-2.5 sm:px-5 py-2.5 flex items-center gap-1.5 sm:gap-2 text-left font-semibold transition border-r border-stoneRule/80">
-              <span id="railNum2" class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold tabular flex-shrink-0">2</span>
+              <span id="railNum2" class="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold tabular flex-shrink-0">2</span>
               <span data-i18n="stepNav2Short" class="sm:hidden">Zeitraum</span>
               <span data-i18n="stepNav2" class="hidden sm:inline">Zeitraum &amp; Häufigkeit</span>
             </button>
             <button type="button" id="railBtn3" onclick="jumpToCompletedStep(3)" class="px-2.5 sm:px-5 py-2.5 flex items-center gap-1.5 sm:gap-2 text-left font-semibold transition">
-              <span id="railNum3" class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold tabular flex-shrink-0">3</span>
+              <span id="railNum3" class="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold tabular flex-shrink-0">3</span>
               <span data-i18n="stepNav3Short" class="sm:hidden">Kontakt</span>
               <span data-i18n="stepNav3" class="hidden sm:inline">Kontakt &amp; Infos</span>
             </button>
           </div>
 
           <div class="px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <button id="backBtn" type="button" onclick="prevStep()" class="hidden p-2 -ml-1.5 rounded-lg border border-stoneRule hover:bg-tint text-timber transition flex-shrink-0" aria-label="Zurück">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-                </svg>
-              </button>
-              <div class="min-w-0">
-                <h2 id="stepTitle" class="font-display font-bold text-xl sm:text-2xl text-timber leading-snug">Leistung &amp; Einsatzort wählen</h2>
-                <p id="stepSubtitle" class="text-xs sm:text-sm text-slateMoss mt-0.5">Schritt 1 von 3 · Unverbindliche Terminanfrage</p>
-              </div>
+            <div class="min-w-0">
+              <h2 id="stepTitle" class="font-display font-bold text-xl sm:text-2xl text-timber leading-snug">Leistung &amp; Einsatzort wählen</h2>
+              <p id="stepSubtitle" class="text-sm text-slateMoss mt-0.5">Schritt 1 von 3</p>
             </div>
           </div>
         </div>
@@ -717,45 +833,43 @@
               </div>
               <div>
                 <h3 data-i18n="zonesHeading" class="text-base font-bold text-timber">Einsatzort &amp; Anfahrt</h3>
-                <p data-i18n="zonesSubheading" class="text-xs sm:text-sm text-slateMoss mt-1 leading-relaxed max-w-[60ch]">Wählen Sie Ihr Gebiet – allfällige Fahrtspesen gelten pro Besuch.</p>
+                <p data-i18n="zonesSubheading" class="text-sm text-slateMoss mt-1 leading-relaxed max-w-[60ch]">Wählen Sie Ihr Gebiet – allfällige Fahrtspesen gelten pro Besuch.</p>
               </div>
             </div>
             <div class="grid grid-cols-1 gap-2.5" id="zoneList"></div>
+          </div>
+
+          <div class="step-nav-bar is-end-only">
+            <button id="step1NextBtn" type="button" onclick="nextStep()" class="btn-nav-next">
+              <span data-i18n="ctaStep1">Weiter zum Zeitraum</span>
+              <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
           </div>
         </section>
 
         <!-- STEP 2: VISIBLE START/END DATE RANGE PICKER, SWISS CALENDAR & FREQUENCY ("WIE OFT?") -->
         <section id="step2" class="step-panel hidden divide-y divide-stoneRule">
-          <!-- Explicit Start & End Date Range Readout + Quick Days Stepper -->
+          <!-- Explicit Start & End Date Range Readout -->
           <div class="p-5 sm:px-6 bg-ground/45 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2.5">
               <div>
-                <h3 data-i18n="rangeHeaderTitle" class="text-sm sm:text-base font-bold text-timber">Zeitraum im Kalender wählen (Von – Bis)</h3>
-                <p id="rangeInstructionText" class="text-xs text-slateMoss mt-1">1 Klick = Einzeltag · 2. Klick = Zeitraum</p>
+                <h3 data-i18n="rangeHeaderTitle" class="text-base font-bold text-timber">Zeitraum im Kalender wählen (Von – Bis)</h3>
+                <p id="rangeInstructionText" class="text-sm text-slateMoss mt-1">1 Klick = Einzeltag · 2. Klick = Zeitraum</p>
               </div>
-              <div class="flex items-center gap-1.5">
-                <button id="singleDayResetBtn" type="button" onclick="resetToSingleDay()" data-i18n="singleDayBtn" class="hidden px-2.5 py-1.5 rounded-lg border border-stoneRule bg-sheet hover:bg-tint text-xs font-semibold text-timber transition">Nur 1 Tag</button>
-                <div class="inline-flex items-center gap-1.5 bg-sheet border border-stoneRule rounded-lg p-1">
-                  <button type="button" onclick="changeVisitDays(-1)" class="w-7 h-7 rounded-md hover:bg-tint font-bold text-timber flex items-center justify-center transition" aria-label="−">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M5 12h14"/></svg>
-                  </button>
-                  <span id="visitDaysLabel" class="text-xs sm:text-sm font-bold text-timber tabular min-w-[76px] text-center">–</span>
-                  <button type="button" onclick="changeVisitDays(1)" class="w-7 h-7 rounded-md hover:bg-tint font-bold text-timber flex items-center justify-center transition" aria-label="+">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
-                  </button>
-                </div>
-              </div>
+              <button id="singleDayResetBtn" type="button" onclick="resetToSingleDay()" data-i18n="singleDayBtn" class="hidden px-3 py-1.5 rounded-lg border border-stoneRule bg-sheet hover:bg-tint text-sm font-semibold text-timber transition">Nur 1 Tag</button>
             </div>
 
             <!-- Visible Start Date -> End Date Boxes -->
             <div class="grid grid-cols-2 gap-2.5 sm:gap-3 tabular">
-              <button type="button" id="startBoxBtn" onclick="startFreshRangePick()" class="p-2.5 sm:p-3 rounded-lg border bg-sheet text-left transition">
-                <div data-i18n="startDateLabel" class="text-[11px] font-semibold text-slateMoss">Startdatum (Von)</div>
-                <div id="startBoxValue" class="text-xs sm:text-sm font-semibold text-slateMoss mt-0.5">Startdatum im Kalender wählen…</div>
+              <button type="button" id="startBoxBtn" onclick="startFreshRangePick()" class="p-3 rounded-lg border bg-sheet text-left transition">
+                <div data-i18n="startDateLabel" class="text-sm font-semibold text-slateMoss">Startdatum (Von)</div>
+                <div id="startBoxValue" class="text-sm font-semibold text-slateMoss mt-0.5">Startdatum im Kalender wählen…</div>
               </button>
-              <button type="button" id="endBoxBtn" onclick="armEndDatePick()" class="p-2.5 sm:p-3 rounded-lg border bg-sheet text-left transition">
-                <div data-i18n="endDateLabel" class="text-[11px] font-semibold text-slateMoss">Enddatum (Bis)</div>
-                <div id="endBoxValue" class="text-xs sm:text-sm font-semibold text-slateMoss mt-0.5">Enddatum im Kalender wählen…</div>
+              <button type="button" id="endBoxBtn" onclick="armEndDatePick()" class="p-3 rounded-lg border bg-sheet text-left transition">
+                <div data-i18n="endDateLabel" class="text-sm font-semibold text-slateMoss">Enddatum (Bis)</div>
+                <div id="endBoxValue" class="text-sm font-semibold text-slateMoss mt-0.5">Enddatum im Kalender wählen…</div>
               </button>
             </div>
           </div>
@@ -767,11 +881,11 @@
               <div class="flex items-center justify-between gap-2 mb-4">
                 <span id="monthLabel" class="font-display font-bold text-lg text-timber">November 2026</span>
                 <div class="flex items-center gap-1.5">
-                  <button id="prevMonthBtn" type="button" onclick="shiftMonth(-1)" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-stoneRule hover:bg-tint disabled:opacity-35 disabled:cursor-not-allowed text-xs font-semibold text-timber transition">
+                  <button id="prevMonthBtn" type="button" onclick="shiftMonth(-1)" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-stoneRule hover:bg-tint disabled:opacity-35 disabled:cursor-not-allowed text-sm font-semibold text-timber transition">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
                     <span data-i18n="prevMonth">Vorheriger</span>
                   </button>
-                  <button id="nextMonthBtn" type="button" onclick="shiftMonth(1)" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-stoneRule hover:bg-tint text-xs font-semibold text-timber transition">
+                  <button id="nextMonthBtn" type="button" onclick="shiftMonth(1)" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-stoneRule hover:bg-tint text-sm font-semibold text-timber transition">
                     <span data-i18n="nextMonth">Nächster</span>
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                   </button>
@@ -781,7 +895,7 @@
               <div id="calendarWeekdayHeaders" class="grid grid-cols-7 text-center mb-1.5"></div>
               <div id="monthCalendar" class="grid grid-cols-7 gap-y-1.5 gap-x-0 text-center tabular select-none"></div>
 
-              <div id="dateNotice" class="mt-4 pt-3 border-t border-stoneRule/80 text-xs space-y-1.5">
+              <div id="dateNotice" class="mt-4 pt-3 border-t border-stoneRule/80 text-sm space-y-1.5">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <span id="selectedDateFull" class="font-semibold text-timber tabular"></span>
                   <span id="skippedDaysNotice" class="text-pine font-semibold hidden"></span>
@@ -793,59 +907,72 @@
             <!-- Right: Visit Frequency ("Wie oft?") – hidden for Overnight Card 3 -->
             <div id="frequencyPanel" class="step2-freq-panel bg-ground/25 flex flex-col">
               <div class="mb-3.5">
-                <h3 id="frequencyHeadingEl" data-i18n="frequencyHeading" class="text-sm sm:text-base font-bold text-timber">Wie oft?</h3>
+                <h3 id="frequencyHeadingEl" data-i18n="frequencyHeading" class="text-base font-bold text-timber">Wie oft?</h3>
               </div>
               <div id="frequencyList" role="radiogroup" aria-labelledby="frequencyHeadingEl" class="space-y-2"></div>
-              <p id="frequencyTimesHintEl" data-i18n="frequencyTimesHint" class="mt-3.5 text-xs text-slateMoss leading-relaxed">
+              <p id="frequencyTimesHintEl" data-i18n="frequencyTimesHint" class="mt-3.5 text-sm text-slateMoss leading-relaxed">
                 Gewünschte Tages- oder Fixzeiten bitte im nächsten Schritt bei «Aufgaben &amp; Ablauf» angeben.
               </p>
             </div>
+          </div>
+
+          <div class="step-nav-bar">
+            <button id="step2BackBtn" type="button" onclick="prevStep()" data-i18n="backBtn" class="btn-nav-back">← Zurück</button>
+            <button id="step2NextBtn" type="button" onclick="nextStep()" class="btn-nav-next">
+              <span data-i18n="ctaStep2">Weiter zu den Angaben</span>
+              <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
           </div>
         </section>
 
         <!-- STEP 3: CLIENT, PET & HOUSE INTAKE FORM -->
         <section id="step3" class="step-panel hidden p-4 sm:p-6 space-y-5">
-          <div class="p-3.5 rounded-lg bg-ground/70 border border-stoneRule flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+          <div class="p-4 rounded-lg bg-ground/70 border border-stoneRule flex flex-wrap items-center justify-between gap-3 text-sm">
             <div>
               <div id="recapService" class="font-bold text-timber"></div>
               <div id="recapDateTime" class="text-slateMoss mt-0.5 tabular"></div>
               <div id="recapPrice" class="text-pine font-bold mt-1 tabular"></div>
             </div>
-            <button type="button" onclick="goToStep(2)" data-i18n="changeBtn" class="px-2.5 py-1 rounded-md border border-stoneRule bg-sheet hover:bg-tint text-pine font-semibold text-xs transition">Ändern</button>
+            <button type="button" onclick="goToStep(2)" data-i18n="changeBtn" class="px-3 py-1.5 rounded-md border border-stoneRule bg-sheet hover:bg-tint text-pine font-semibold text-sm transition">Ändern</button>
           </div>
 
           <form id="bookingForm" class="space-y-4" onsubmit="event.preventDefault(); submitBooking();">
+            <!-- Real Honeypot Field for Web3Forms Spam Protection -->
+            <input type="checkbox" id="botcheck" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off" />
+
             <!-- Row 1: Name & Phone/WhatsApp -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label for="clientName" data-i18n="labelName" class="block text-xs font-bold text-timber mb-1.5">Vor- und Nachname *</label>
-                <input type="text" id="clientName" name="name" required autocomplete="name" data-i18n-placeholder="phName" placeholder="z.B. Anna &amp; Reto Odermatt" class="w-full px-3.5 py-2.5 rounded-lg border border-stoneRule bg-sheet focus:border-pine text-sm text-timber placeholder:text-slateMoss/65" />
+                <label for="clientName" data-i18n="labelName" class="block text-sm font-bold text-timber mb-1.5">Vor- und Nachname *</label>
+                <input type="text" id="clientName" name="name" required autocomplete="name" data-i18n-placeholder="phName" placeholder="z. B. Anna &amp; Reto Odermatt" class="w-full px-3.5 py-2.5 rounded-lg border border-stoneRule bg-sheet focus:border-pine text-sm text-timber placeholder:text-slateMoss/65" />
               </div>
               <div>
-                <label for="clientPhone" data-i18n="labelPhone" class="block text-xs font-bold text-timber mb-1.5">Telefon / WhatsApp *</label>
-                <input type="tel" id="clientPhone" name="telefon" required autocomplete="tel" data-i18n-placeholder="phPhone" placeholder="z.B. 079 123 45 67" class="w-full px-3.5 py-2.5 rounded-lg border border-stoneRule bg-sheet focus:border-pine text-sm text-timber tabular placeholder:text-slateMoss/65" />
+                <label for="clientPhone" data-i18n="labelPhone" class="block text-sm font-bold text-timber mb-1.5">Telefon / WhatsApp *</label>
+                <input type="tel" id="clientPhone" name="telefon" required autocomplete="tel" data-i18n-placeholder="phPhone" placeholder="z. B. 079 123 45 67" class="w-full px-3.5 py-2.5 rounded-lg border border-stoneRule bg-sheet focus:border-pine text-sm text-timber tabular placeholder:text-slateMoss/65" />
               </div>
             </div>
 
             <!-- Row 2: Email & PLZ/Ort -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label for="clientEmail" data-i18n="labelEmail" class="block text-xs font-bold text-timber mb-1.5">E-Mail-Adresse *</label>
+                <label for="clientEmail" data-i18n="labelEmail" class="block text-sm font-bold text-timber mb-1.5">E-Mail-Adresse *</label>
                 <input type="email" id="clientEmail" name="email" required autocomplete="email" data-i18n-placeholder="phEmail" placeholder="name@beispiel.ch" class="w-full px-3.5 py-2.5 rounded-lg border border-stoneRule bg-sheet focus:border-pine text-sm text-timber placeholder:text-slateMoss/65" />
               </div>
               <div>
-                <label for="clientLocation" data-i18n="labelLocation" class="block text-xs font-bold text-timber mb-1.5">PLZ &amp; Ort *</label>
+                <label for="clientLocation" data-i18n="labelLocation" class="block text-sm font-bold text-timber mb-1.5">PLZ &amp; Ort *</label>
                 <input type="text" id="clientLocation" name="plz_ort" required autocomplete="off" data-i18n-placeholder="phLocation" placeholder="PLZ und Wohnort" class="w-full px-3.5 py-2.5 rounded-lg border border-stoneRule bg-sheet focus:border-pine text-sm text-timber placeholder:text-slateMoss/65" />
               </div>
             </div>
 
             <!-- Row 3: Pet species & count + "Keine Tiere" toggle -->
-            <div class="space-y-2">
+            <div class="space-y-2.5">
               <div>
-                <label for="petDetails" data-i18n="labelPets" class="block text-xs font-bold text-timber mb-1.5">Tierart(en) &amp; Anzahl *</label>
+                <label for="petDetails" data-i18n="labelPets" class="block text-sm font-bold text-timber mb-1.5">Tierart(en) &amp; Anzahl *</label>
                 <input type="text" id="petDetails" name="tiere" required autocomplete="off" data-i18n-placeholder="phPets" placeholder="z. B. 2 Katzen, 1 Hund, 2 Pferde" class="w-full px-3.5 py-2.5 rounded-lg border border-stoneRule bg-sheet focus:border-pine text-sm text-timber placeholder:text-slateMoss/65 transition" />
               </div>
-              <label class="inline-flex items-center gap-2.5 text-xs sm:text-sm text-slateMoss cursor-pointer select-none">
+              <label class="inline-flex items-center gap-2.5 text-sm text-slateMoss cursor-pointer select-none">
                 <input type="checkbox" id="noPetsCheckbox" onchange="toggleNoPetsMode()" class="accent-[#1E3729] w-4 h-4 rounded flex-shrink-0" />
                 <span data-i18n="noPetsLabel">Keine Tiere (nur Haus / Garten)</span>
               </label>
@@ -853,29 +980,34 @@
 
             <!-- Row 4: Tasks & Routine -->
             <div>
-              <label for="careNotes" data-i18n="labelNotes" class="block text-xs font-bold text-timber mb-1.5">Aufgaben &amp; Ablauf *</label>
+              <label for="careNotes" data-i18n="labelNotes" class="block text-sm font-bold text-timber mb-1.5">Aufgaben &amp; Ablauf *</label>
               <textarea id="careNotes" name="aufgaben_ablauf" rows="5" required data-i18n-placeholder="phNotes" placeholder="Bitte beschreiben Sie den Einsatz kurz stichwortartig (z. B. Füttern, Ausmisten, Pflanzen giessen, Medikamente, gewünschte Tages- oder Fixzeiten)." class="w-full px-3.5 py-2.5 rounded-lg border border-stoneRule bg-sheet focus:border-pine text-sm text-timber placeholder:text-slateMoss/65 leading-relaxed"></textarea>
             </div>
 
             <label class="flex items-start gap-3 p-3.5 rounded-lg bg-ground/65 border border-stoneRule cursor-pointer">
               <input type="checkbox" id="ndsgConsent" required class="mt-0.5 accent-[#1E3729] w-4 h-4 rounded flex-shrink-0" />
-              <span data-i18n-html="ndsgConsent" class="text-xs sm:text-sm text-slateMoss leading-relaxed">
+              <span data-i18n-html="ndsgConsent" class="text-sm text-slateMoss leading-relaxed">
                 Ich stimme zu, dass meine Angaben gemäss Schweizer Datenschutzgesetz (nDSG) zur Terminprüfung und Kontaktaufnahme durch <strong class="text-timber">Hütedienst Gabriel</strong> verwendet werden. *
               </span>
             </label>
 
-            <div class="pt-1 space-y-2">
-              <button type="submit" data-i18n="ctaStep3" class="w-full py-3.5 px-5 rounded-lg bg-pine hover:bg-pineHover active:scale-[0.99] text-white font-bold text-sm shadow-sm transition">
-                Unverbindlich anfragen
-              </button>
-              <p data-i18n="nonBindingHint" class="text-xs text-slateMoss text-center leading-relaxed">
+            <div id="submitErrorBox" role="alert" class="submit-error-box hidden"></div>
+
+            <div class="pt-2 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <button id="step3BackBtn" type="button" onclick="prevStep()" data-i18n="backBtn" class="btn-nav-back">← Zurück</button>
+                <button id="submitBookingBtn" type="submit" data-i18n="ctaStep3" class="btn-nav-next step3-submit-btn">
+                  Unverbindlich anfragen
+                </button>
+              </div>
+              <p data-i18n="nonBindingHint" class="text-sm text-slateMoss text-center leading-relaxed">
                 Ihre Anfrage ist unverbindlich. Alle Details klären wir zuerst persönlich.
               </p>
             </div>
           </form>
         </section>
 
-        <!-- STEP 4: CONFIRMATION, GOOGLE FORM CONNECTOR, WHATSAPP, EMAIL & CALENDAR -->
+        <!-- STEP 4: CALM, PERSONAL CONFIRMATION -->
         <section id="step4" class="step-panel hidden p-5 sm:p-8 space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-center gap-4 pb-5 border-b border-stoneRule">
             <div class="w-12 h-12 rounded-full bg-pineSoft text-pine flex items-center justify-center border border-pine/25 flex-shrink-0">
@@ -884,70 +1016,17 @@
               </svg>
             </div>
             <div>
-              <span data-i18n="confirmStatus" class="inline-block px-2.5 py-0.5 rounded-md bg-ochreSoft text-timber text-xs font-semibold mb-1.5">
-                Status: Unverbindliche Anfrage erfasst • Prüfung durch Manuela Gabriel
-              </span>
-              <h2 data-i18n="confirmHeading" class="text-xl sm:text-2xl font-display font-bold text-timber">Herzlichen Dank für Ihre Anfrage!</h2>
-              <p data-i18n="confirmCopy" class="text-sm text-slateMoss mt-1 max-w-[62ch]">
-                Ihre Angaben wurden übermittelt. Sie können die Anfrage zusätzlich per E-Mail oder WhatsApp senden und den Termin direkt in Ihren Kalender speichern.
-              </p>
+              <h2 id="confirmHeadingEl" data-i18n="confirmHeading" class="text-xl sm:text-2xl font-display font-bold text-timber leading-snug">
+                Herzlichen Dank, Ihre Anfrage ist eingegangen. Ich melde mich baldmöglichst bei Ihnen.
+              </h2>
             </div>
           </div>
 
-          <div id="gformSyncBanner" class="p-3.5 rounded-lg border border-pine/25 bg-pineSoft/55 text-xs sm:text-sm flex flex-wrap items-center justify-between gap-2.5"></div>
+          <div id="confirmationCard" class="p-4 sm:p-5 rounded-lg bg-ground/65 border border-stoneRule space-y-3 text-sm tabular"></div>
 
-          <div id="confirmationCard" class="p-4 sm:p-5 rounded-lg bg-ground/65 border border-stoneRule space-y-2.5 text-sm tabular"></div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <a id="mailtoLink" href="#" onclick="handleMailtoOpen()" class="flex items-center justify-center gap-2 px-4 py-3.5 rounded-lg bg-pine hover:bg-pineHover text-white font-bold text-sm shadow-sm transition">
-              <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-              </svg>
-              <span data-i18n="openEmailBtn">In E-Mail-App öffnen</span>
-            </a>
-
-            <a id="whatsappLink" href="#" target="_blank" rel="noopener noreferrer" onclick="handleMailtoOpen()" class="flex items-center justify-center gap-2 px-4 py-3.5 rounded-lg bg-sheet hover:bg-pineSoft/55 text-pine border-2 border-pine font-bold text-sm transition">
-              <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5m-9 6l1.6-4.8A8.5 8.5 0 1112 20.5a8.4 8.4 0 01-4.2-1.1L4 20z" />
-              </svg>
-              <span data-i18n="whatsappBtn">Per WhatsApp senden</span>
-            </a>
-
-            <button type="button" onclick="downloadICS()" class="flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-sheet hover:bg-tint text-timber border border-stoneRule font-bold text-sm transition">
-              <svg class="w-4 h-4 text-pine flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
-              <span data-i18n="icsBtn">.ics Kalendereintrag</span>
-            </button>
-
-            <a id="googleCalLink" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-sheet hover:bg-tint text-timber border border-stoneRule font-bold text-sm transition">
-              <svg class="w-4 h-4 text-pine flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-              </svg>
-              <span data-i18n="googleCalBtn">Google Kalender</span>
-            </a>
-          </div>
-
-          <p id="mailtoRecipientHint" class="text-xs text-slateMoss"></p>
-
-          <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
-            <button type="button" onclick="copyBookingSummary()" class="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-tint hover:bg-stoneRule/60 text-timber font-semibold text-xs sm:text-sm transition">
-              <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2" />
-              </svg>
-              <span id="copyBtnText">Angaben für Google Formular / E-Mail kopieren</span>
-            </button>
-            <a id="googleFormFallbackLink" href="https://docs.google.com/forms/d/e/1FAIpQLSe3FUH_Dpl1s_rvXuQ3L5jr0Exo5qgFSN7F0Tmd9UydsKzi1g/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg border border-stoneRule hover:bg-tint text-slateMoss hover:text-timber font-semibold text-xs sm:text-sm transition">
-              <span data-i18n="googleFormBtn">Vorausgefülltes Formular öffnen</span>
-              <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5M10 14L19 5M19 14v5H5V5h5" />
-              </svg>
-            </a>
-          </div>
-
-          <div class="pt-2 border-t border-stoneRule/70">
-            <button type="button" onclick="resetBooking()" data-i18n="newBookingBtn" class="text-xs font-semibold text-pine hover:underline">
-              Weitere Anfrage erfassen
+          <div class="pt-2">
+            <button id="newBookingBtn" type="button" onclick="resetBooking()" data-i18n="newBookingBtn" class="btn-nav-back">
+              Neue Anfrage
             </button>
           </div>
         </section>
@@ -958,20 +1037,20 @@
         <div class="rounded-xl bg-pine text-[#F4F6F1] shadow-[0_10px_28px_rgba(22,41,30,0.16)] overflow-hidden border border-pine">
           <div class="px-5 py-4 border-b border-white/15 flex items-center justify-between gap-2">
             <h2 data-i18n="dossierTitle" class="font-display font-bold text-lg text-[#FAF9F5]">Unverbindliche Anfrage</h2>
-            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-white/10 text-[#DCE6DC] tabular" id="dossierStepBadge">1 / 3</span>
+            <span class="text-sm font-semibold px-2.5 py-0.5 rounded bg-white/10 text-[#DCE6DC] tabular" id="dossierStepBadge">1 / 3</span>
           </div>
 
           <div class="p-5 space-y-4 text-sm">
             <div class="space-y-1">
-              <div data-i18n="dossierSelectedService" class="text-[11px] font-semibold text-[#C9D6CA]">Leistung</div>
+              <div data-i18n="dossierSelectedService" class="text-sm font-semibold text-[#C9D6CA]">Leistung</div>
               <div id="dossierServiceTitle" class="font-bold text-base text-white leading-snug"></div>
             </div>
 
-            <div id="dossierLines" class="space-y-2.5 pt-2 border-t border-white/15 text-xs tabular"></div>
+            <div id="dossierLines" class="space-y-3 pt-2.5 border-t border-white/15 text-sm tabular"></div>
 
             <div class="h-px ledger-perforation my-1"></div>
 
-            <p data-i18n="dossierPriceByArrangement" class="text-xs font-semibold text-[#FAF9F5] leading-snug">
+            <p data-i18n="dossierPriceByArrangement" class="text-sm font-semibold text-[#FAF9F5] leading-snug">
               Gesamtpreis nach persönlicher Absprache
             </p>
 
@@ -982,7 +1061,7 @@
               </svg>
             </button>
 
-            <p data-i18n="nonBindingHint" class="text-[11px] text-[#BDCCBE] leading-relaxed text-center">
+            <p data-i18n="nonBindingHint" class="text-sm text-[#BDCCBE] leading-relaxed text-center">
               Ihre Anfrage ist unverbindlich. Alle Details klären wir zuerst persönlich.
             </p>
           </div>
@@ -998,31 +1077,31 @@
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 pt-4 border-t border-stoneRule/80">
         <div class="space-y-1.5">
-          <div class="inline-flex items-center gap-2 text-xs font-bold text-pine tabular">
-            <span class="w-5 h-5 rounded-full bg-pineSoft text-pine flex items-center justify-center">1</span>
+          <div class="inline-flex items-center gap-2 text-sm font-bold text-pine tabular">
+            <span class="w-5 h-5 rounded-full bg-pineSoft text-pine flex items-center justify-center text-xs">1</span>
             <span data-i18n="trustStep1Title">Unverbindliche Anfrage</span>
           </div>
-          <p data-i18n="trustStep1Body" class="text-xs sm:text-[13px] text-slateMoss leading-relaxed">
+          <p data-i18n="trustStep1Body" class="text-sm text-slateMoss leading-relaxed">
             Nach Ihrer Anfrage über das Formular melde ich mich so rasch wie möglich bei Ihnen.
           </p>
         </div>
 
         <div class="space-y-1.5">
-          <div class="inline-flex items-center gap-2 text-xs font-bold text-pine tabular">
-            <span class="w-5 h-5 rounded-full bg-pineSoft text-pine flex items-center justify-center">2</span>
+          <div class="inline-flex items-center gap-2 text-sm font-bold text-pine tabular">
+            <span class="w-5 h-5 rounded-full bg-pineSoft text-pine flex items-center justify-center text-xs">2</span>
             <span data-i18n="trustStep2Title">Persönliches Treffen</span>
           </div>
-          <p data-i18n="trustStep2Body" class="text-xs sm:text-[13px] text-slateMoss leading-relaxed">
+          <p data-i18n="trustStep2Body" class="text-sm text-slateMoss leading-relaxed">
             Vor dem Einsatz treffen wir uns vor Ort, um uns kennenzulernen und beidseitige Fragen zu klären. Erst danach wird der Einsatz verbindlich.
           </p>
         </div>
 
         <div class="space-y-1.5">
-          <div class="inline-flex items-center gap-2 text-xs font-bold text-pine tabular">
-            <span class="w-5 h-5 rounded-full bg-pineSoft text-pine flex items-center justify-center">3</span>
+          <div class="inline-flex items-center gap-2 text-sm font-bold text-pine tabular">
+            <span class="w-5 h-5 rounded-full bg-pineSoft text-pine flex items-center justify-center text-xs">3</span>
             <span data-i18n="trustStep3Title">Einsatz &amp; Rückmeldung</span>
           </div>
-          <p data-i18n="trustStep3Body" class="text-xs sm:text-[13px] text-slateMoss leading-relaxed">
+          <p data-i18n="trustStep3Body" class="text-sm text-slateMoss leading-relaxed">
             Ich erledige alle Aufgaben wie vereinbart und melde mich auf Wunsch nach jedem Besuch per WhatsApp – gerne auch mit Foto oder Video.
           </p>
         </div>
@@ -1031,12 +1110,12 @@
   </main>
 
   <!-- QUIET FOOTER WITH IMPRESSUM / PRIVACY & ?admin=1 GATED HOST ADMIN -->
-  <footer class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 mt-10 pt-5 border-t border-stoneRule/80 flex flex-wrap items-center justify-between gap-3 text-xs text-slateMoss">
+  <footer class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 mt-10 pt-5 border-t border-stoneRule/80 flex flex-wrap items-center justify-between gap-3 text-sm text-slateMoss">
     <span data-i18n="footerNote">Hütedienst Gabriel</span>
 
     <div class="flex items-center gap-3">
-      <button type="button" onclick="toggleImpressumModal(true)" data-i18n="impressumBtn" class="hover:text-timber underline decoration-stoneRule transition">
-        Kontakt &amp; Impressum
+      <button id="impressumTriggerBtn" type="button" onclick="toggleImpressumModal(true)" data-i18n="impressumBtn" class="hover:text-timber underline decoration-stoneRule transition">
+        Kontakt, Impressum &amp; Datenschutz
       </button>
 
       <button id="adminTriggerBtn" type="button" onclick="toggleHostModal(true)" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-stoneRule bg-sheet hover:bg-tint text-timber font-semibold transition text-xs">
@@ -1049,19 +1128,18 @@
     </div>
   </footer>
 
-  <!-- MOBILE STICKY BOTTOM ACTION BAR + EXPANDABLE OVERVIEW -->
+  <!-- MOBILE STICKY OVERVIEW BAR (SINGLE EXPANDABLE SUMMARY – NO DUPLICATE NEXT BUTTON) -->
   <div id="bottomBar" class="lg:hidden fixed bottom-0 inset-x-0 bg-sheet/95 backdrop-blur-md border-t border-stoneRule shadow-[0_-4px_16px_rgba(35,30,24,0.08)] z-30">
-    <div id="mobileBreakdownDrawer" class="hidden border-b border-stoneRule bg-ground/90 px-4 py-3 text-xs tabular space-y-1.5"></div>
-    <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <button type="button" onclick="toggleMobileBreakdown()" class="text-left group min-w-0">
-        <div class="flex items-center gap-1.5 text-[11px] font-semibold text-slateMoss">
-          <span id="mobileServiceNameDisplay" class="truncate">Haus · Garten · Haustiere</span>
-          <span class="underline decoration-stoneRule group-hover:text-timber flex-shrink-0" data-i18n="detailsToggle">Übersicht</span>
+    <div id="mobileBreakdownDrawer" class="hidden border-b border-stoneRule bg-ground/90 px-4 py-3.5 text-sm tabular space-y-2"></div>
+    <div class="max-w-2xl mx-auto">
+      <button type="button" onclick="toggleMobileBreakdown()" class="mobile-summary-trigger group">
+        <div class="min-w-0">
+          <div id="mobileServiceNameDisplay" class="text-sm font-semibold text-slateMoss truncate">Haus · Garten · Haustiere</div>
+          <div id="mobileSummaryDisplay" class="text-sm font-bold text-timber tabular">CHF 50 / Std.</div>
         </div>
-        <div id="mobileSummaryDisplay" class="text-sm sm:text-base font-bold text-timber tabular">CHF 50 / Std.</div>
-      </button>
-      <button id="primaryCtaBtn" type="button" onclick="nextStep()" class="px-5 sm:px-7 py-3 rounded-lg bg-pine hover:bg-pineHover active:scale-[0.99] text-white font-bold text-sm shadow-sm transition flex-shrink-0">
-        Weiter zum Zeitraum
+        <span class="mobile-summary-pill">
+          <span data-i18n="detailsToggle">Übersicht</span>
+        </span>
       </button>
     </div>
   </div>
@@ -1128,41 +1206,47 @@
   </div>
 
   <!-- SWISS IMPRESSUM & PRIVACY MODAL -->
-  <div id="impressumModal" class="fixed inset-0 z-50 hidden bg-timber/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-sheet w-full max-w-lg rounded-t-xl sm:rounded-xl border border-stoneRule shadow-xl overflow-hidden">
-      <div class="px-5 py-4 border-b border-stoneRule flex items-center justify-between bg-ground">
-        <h3 data-i18n="impressumTitle" class="font-bold text-base text-timber">Kontakt, Impressum &amp; Datenschutz</h3>
-        <button type="button" onclick="toggleImpressumModal(false)" class="p-2 rounded-lg hover:bg-tint text-timber" aria-label="Close">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
+  <div id="impressumModal" role="dialog" aria-modal="true" aria-labelledby="impressumModalTitle" onclick="if (event.target === this) toggleImpressumModal(false);" class="fixed inset-0 z-50 hidden bg-timber/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="about-modal-card">
+      <div class="about-modal-header">
+        <div class="about-modal-title-row">
+          <h3 id="impressumModalTitle" data-i18n="impressumTitle" class="about-modal-title">Kontakt, Impressum &amp; Datenschutz</h3>
+          <button id="impressumModalCloseX" type="button" onclick="toggleImpressumModal(false)" class="p-2 -mr-2 rounded-lg hover:bg-tint text-timber transition" aria-label="Schliessen">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div class="about-modal-rule" aria-hidden="true"></div>
       </div>
-      <div class="p-5 space-y-3.5 text-xs sm:text-sm text-slateMoss leading-relaxed">
+      <div class="about-modal-body">
         <div>
           <div class="font-bold text-timber">Hütedienst Gabriel</div>
           <div>Manuela Gabriel</div>
           <div class="mt-1">E-Mail: <a id="impressumEmailLink" href="mailto:manoualady@gmail.com" class="text-pine font-semibold hover:underline">manoualady@gmail.com</a></div>
         </div>
-        <div class="pt-3 border-t border-stoneRule">
-          <div data-i18n="impressumPrivacyTitle" class="font-bold text-timber mb-1">Datenschutz (Schweizer nDSG)</div>
+        <div class="pt-4 mt-4 border-t border-stoneRule">
+          <div data-i18n="impressumPrivacyTitle" class="font-bold text-timber mb-1.5">Datenschutz (Schweizer nDSG)</div>
           <p data-i18n="impressumPrivacyBody">
-            Verantwortlich im Sinne des Schweizer Datenschutzgesetzes (nDSG) ist Manuela Gabriel (Kontakt siehe oben). Ihre Angaben aus einer Anfrage werden ausschliesslich zur Bearbeitung der Anfrage und zur Durchführung des vereinbarten Einsatzes verwendet. Diese Website wird über GitHub Pages (GitHub Inc., USA) gehostet, wobei technisch bedingt Server-Logdaten (wie die IP-Adresse) anfallen.
+            Verantwortlich im Sinne des Schweizer Datenschutzgesetzes (nDSG) ist Manuela Gabriel (Kontakt siehe oben). Ihre Angaben aus einer Anfrage werden ausschliesslich zur Bearbeitung der Anfrage und zur Durchführung des vereinbarten Einsatzes verwendet. Über das Buchungsformular eingegebene Daten werden technisch über den Dienst Web3Forms per E-Mail zur Bearbeitung der Anfrage weitergeleitet. Diese Website wird über GitHub Pages (GitHub Inc., USA) gehostet, wobei technisch bedingt Server-Logdaten (wie die IP-Adresse) anfallen.
           </p>
         </div>
+      </div>
+      <div class="about-modal-footer">
+        <button id="impressumModalCloseBtn" type="button" onclick="toggleImpressumModal(false)" data-i18n="aboutCloseBtn" class="about-modal-close-btn">Schliessen</button>
       </div>
     </div>
   </div>
 
   <!-- HOST ADMIN MODAL (?admin=1) -->
-  <div id="hostModal" class="fixed inset-0 z-50 hidden bg-timber/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+  <div id="hostModal" role="dialog" aria-modal="true" onclick="if (event.target === this) toggleHostModal(false);" class="fixed inset-0 z-50 hidden bg-timber/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-sheet w-full max-w-xl rounded-t-xl sm:rounded-xl border border-stoneRule shadow-xl max-h-[90vh] flex flex-col overflow-hidden">
       <div class="px-5 py-4 border-b border-stoneRule flex items-center justify-between bg-ground">
         <div>
-          <h3 data-i18n="adminTitle" class="font-bold text-base text-timber">Host-Ansicht &amp; Kalender-Sync (Manuela Gabriel)</h3>
-          <p data-i18n="adminSubtitle" class="text-xs text-slateMoss">Sperrtage verwalten, Anfragen bestätigen &amp; Google Kalender verbinden</p>
+          <h3 data-i18n="adminTitle" class="font-bold text-base text-timber">Host-Ansicht (Manuela Gabriel)</h3>
+          <p data-i18n="adminSubtitle" class="text-xs text-slateMoss">Sperrtage verwalten &amp; lokale Anfragen einsehen</p>
         </div>
-        <button type="button" onclick="toggleHostModal(false)" class="p-2 rounded-lg hover:bg-tint text-timber" aria-label="Close">
+        <button type="button" onclick="toggleHostModal(false)" class="p-2 rounded-lg hover:bg-tint text-timber" aria-label="Schliessen">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -1170,42 +1254,15 @@
       </div>
 
       <div class="p-5 overflow-y-auto space-y-5 text-sm">
-        <div class="p-3.5 rounded-lg bg-ground border border-stoneRule space-y-3">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label for="adminHostEmail" data-i18n="adminEmailLabel" class="block font-bold text-xs text-timber mb-1">Empfänger E-Mail-Adresse</label>
-              <input type="email" id="adminHostEmail" oninput="saveAdminEmailSettings()" placeholder="manoualady@gmail.com" class="w-full px-3 py-2 rounded-lg border border-stoneRule bg-sheet focus:border-pine text-xs sm:text-sm" />
-            </div>
-            <div>
-              <label for="adminHostWhatsapp" data-i18n="adminWhatsappLabel" class="block font-bold text-xs text-timber mb-1">WhatsApp-Nummer (optional, +41…)</label>
-              <input type="tel" id="adminHostWhatsapp" oninput="saveAdminEmailSettings()" placeholder="+41 79 000 00 00" class="w-full px-3 py-2 rounded-lg border border-stoneRule bg-sheet focus:border-pine text-xs sm:text-sm tabular" />
-            </div>
-          </div>
-          <label class="flex items-center justify-between gap-3 cursor-pointer">
-            <span data-i18n-html="adminAutoMailto" class="text-xs font-semibold text-timber">E-Mail-Programm &amp; Google-Formular beim Absenden automatisch auslösen (<code class="bg-tint px-1 rounded">mailto:</code> + Connector)</span>
-            <input type="checkbox" id="adminAutoMailto" onchange="saveAdminEmailSettings()" class="accent-[#1E3729] w-4 h-4 rounded" />
-          </label>
-        </div>
-
         <div>
           <h4 data-i18n="adminBlockedTitle" class="font-bold text-timber mb-1">Wöchentliche Sperrtage (Negative Blockierung)</h4>
-          <p data-i18n="adminBlockedDesc" class="text-xs text-slateMoss mb-2.5">Deaktivierte Wochentage erscheinen im Buchungskalender durchgestrichen und werden bei mehrtägigen Zeiträumen nicht verrechnet.</p>
+          <p data-i18n="adminBlockedDesc" class="text-xs text-slateMoss mb-2.5">Deaktivierte Wochentage erscheinen im Buchungskalender durchgestrichen.</p>
           <div id="weekdayBlockToggles" class="grid grid-cols-7 gap-1.5 text-center"></div>
         </div>
 
         <div>
           <h4 data-i18n="adminRequestsTitle" class="font-bold text-timber mb-1.5">Lokal gespeicherte Buchungsanfragen</h4>
           <div id="adminRequestsList" class="space-y-2 text-xs tabular"></div>
-        </div>
-
-        <div class="p-3.5 rounded-lg bg-ground border border-stoneRule space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <span data-i18n="adminScriptTitle" class="font-bold text-xs text-timber">Google Kalender &amp; Formular Sync (Apps Script)</span>
-            <button type="button" onclick="copyAppsScript()" data-i18n="adminCopyScript" class="px-2.5 py-1 rounded-md bg-pine text-white text-xs font-semibold hover:bg-pineHover flex-shrink-0">Script kopieren</button>
-          </div>
-          <p data-i18n-html="adminScriptDesc" class="text-xs text-slateMoss leading-relaxed">
-            Mit diesem kostenlosen Google Apps Script werden neue Einträge aus Ihrem Google Formular automatisch als <code class="bg-tint px-1 rounded">[ANFRAGE]</code>-Termin in Ihren privaten Google Kalender eingetragen.
-          </p>
         </div>
       </div>
     </div>
@@ -1218,7 +1275,7 @@
     const I18N = {
       de: {
         htmlLang: 'de-CH',
-        pageTitle: 'Hütedienst Gabriel — Haus, Tier & Stall | Online Buchung',
+        pageTitle: 'Hütedienst Gabriel – Haus, Tier & Stall | Online Buchung',
         heroHeadline: 'Geplante Abwesenheit oder überraschender Ausfall?',
         bannerRegion: 'Obwalden & Nidwalden',
         heroSubline: 'Ich kümmere mich liebevoll um Ihr Zuhause, Ihren Garten sowie Ihre Haus- und Hoftiere <br class="hero-desktop-br" />– zuverlässig, diskret, mit viel Erfahrung und nach Ihren Vorgaben.',
@@ -1227,12 +1284,10 @@
         aboutPara1: 'Ich bin in der Region verwurzelt. Schon als Kind habe ich im Stall bei den Kühen mitgeholfen und hatte später ein eigenes Pferd. In verschiedenen Einrichtungen war ich zudem für Enten, Hühner, Schafe, Ziegen sowie traumatisierte Hunde da. Gerade für scheue, eigenwillige oder schwierige Tiere bringe ich die nötige Geduld und das Verständnis mit. Mein persönliches Highlight war ein Einsatz in einer Rettungsstation im Ausland, wo ich mich um Geparden, Erdmännchen und Löwen kümmern durfte.',
         aboutPara2: 'Ich habe selbst einen Garten und viele Topfpflanzen. Schon oft war ich froh, alles in guten Händen zu wissen. Jedes Zuhause und jedes Wesen hat seine Eigenheiten – ich freue mich darauf, diese kennenzulernen. Referenzen gebe ich auf Anfrage gerne weiter.',
         aboutCloseBtn: 'Schliessen',
-        regionBadge: 'Ennetmoos, Sarnen & Umgebung (NW/OW)',
-        regionBadgeShort: 'Ennetmoos & Sarnen (NW/OW)',
         adminButton: 'Kalender-Admin',
-        impressumBtn: 'Kontakt & Impressum',
+        impressumBtn: 'Kontakt, Impressum & Datenschutz',
         footerNote: 'Hütedienst Gabriel',
-        backAria: 'Zurück',
+        backBtn: '← Zurück',
 
         stepNav1: 'Leistung & Ort',
         stepNav2: 'Zeitraum & Häufigkeit',
@@ -1242,18 +1297,19 @@
         stepNav3Short: 'Kontakt',
 
         step1Title: 'Leistung & Einsatzort wählen',
-        step1Subtitle: 'Schritt 1 von 3 · Unverbindliche Terminanfrage',
+        step1Subtitle: 'Schritt 1 von 3',
         step2Title: 'Zeitraum & Häufigkeit wählen',
         step2TitleOvernight: 'Zeitraum wählen',
         step2Subtitle: 'Schritt 2 von 3',
         step3Title: 'Angaben zu Tier, Haus & Kontakt',
-        step3Subtitle: 'Schritt 3 von 3 · Persönliche Hinweise für den Einsatz',
-        step4Title: 'Anfrage erfasst (unverbindlich)',
-        step4Subtitle: 'Automatisch ans Formular gesendet · E-Mail, WhatsApp & Kalender bereit',
+        step3Subtitle: 'Schritt 3 von 3',
+        step4Title: 'Anfrage gesendet',
+        step4Subtitle: '',
 
         ctaStep1: 'Weiter zum Zeitraum',
         ctaStep2: 'Weiter zu den Angaben',
         ctaStep3: 'Unverbindlich anfragen',
+        sendingBtn: 'Wird gesendet…',
         detailsToggle: 'Übersicht',
 
         dossierTitle: 'Unverbindliche Anfrage',
@@ -1261,16 +1317,14 @@
         dossierPeriod: 'Zeitraum',
         dossierFrequency: 'Häufigkeit',
         dossierTravel: 'Anfahrt',
-        dossierRate: 'Tarif / Ansatz',
+        dossierRate: 'Ansatz',
         dossierPriceByArrangement: 'Gesamtpreis nach persönlicher Absprache',
         nonBindingHint: 'Ihre Anfrage ist unverbindlich. Alle Details klären wir zuerst persönlich.',
 
         unitPerHour: 'Stundensatz',
-        unitPerNight: 'auf Anfrage',
-        priceFrom: 'ab {amount}',
+        unitPerNight: 'nach Absprache',
         hourlyRateLabel: 'CHF {rate} / Std.',
         overnightRateLabel: 'Preis auf Anfrage',
-        overnightRateDetail: 'Preis auf Anfrage (ab CHF {rate} / Nacht, nach Absprache)',
         minBookingHint: 'Mindesteinsatz: 1 Stunde',
         travelIncludedValue: 'Inklusive',
         travelPerVisit: '+CHF {fee} / Besuch',
@@ -1313,9 +1367,9 @@
         changeBtn: 'Ändern',
 
         labelName: 'Vor- und Nachname *',
-        phName: 'z.B. Anna & Reto Odermatt',
+        phName: 'z. B. Anna & Reto Odermatt',
         labelPhone: 'Telefon / WhatsApp *',
-        phPhone: 'z.B. 079 123 45 67',
+        phPhone: 'z. B. 079 123 45 67',
         labelEmail: 'E-Mail-Adresse *',
         phEmail: 'name@beispiel.ch',
         labelLocation: 'PLZ & Ort *',
@@ -1327,33 +1381,22 @@
         phNotes: 'Bitte beschreiben Sie den Einsatz kurz stichwortartig (z. B. Füttern, Ausmisten, Pflanzen giessen, Medikamente, gewünschte Tages- oder Fixzeiten).',
         ndsgConsent: 'Ich stimme zu, dass meine Angaben gemäss Schweizer Datenschutzgesetz (nDSG) zur Terminprüfung und Kontaktaufnahme durch <strong class="text-timber">Hütedienst Gabriel</strong> verwendet werden. *',
 
-        confirmStatus: 'Status: Unverbindliche Anfrage erfasst • Prüfung durch Manuela Gabriel',
-        confirmHeading: 'Herzlichen Dank für Ihre Anfrage!',
-        confirmCopy: 'Ihre Angaben wurden übermittelt. Sie können die Anfrage zusätzlich per E-Mail oder WhatsApp senden und den Termin direkt in Ihren Kalender speichern.',
-        receiptRef: 'Referenz-Nr.',
-        receiptService: 'Leistung:',
-        receiptPeriod: 'Zeitraum:',
-        receiptFrequency: 'Häufigkeit:',
-        receiptTravel: 'Anfahrt:',
-        receiptRate: 'Tarif / Ansatz:',
-        receiptLocation: 'PLZ & Ort:',
-        receiptContact: 'Kontakt:',
-        receiptPets: 'Tierart(en) & Anzahl:',
-        receiptNotes: 'Aufgaben & Ablauf:',
-        openEmailBtn: 'In E-Mail-App öffnen',
-        whatsappBtn: 'Per WhatsApp senden',
-        icsBtn: '.ics Kalendereintrag',
-        googleCalBtn: 'Google Kalender',
-        mailtoHint: 'Empfängerin: <span class="font-semibold text-timber">{email}</span> · Tipp: Sie können zusätzlich die <code class="bg-tint px-1 rounded">.ics</code>-Kalenderdatei speichern.',
-        copyBtn: 'Zusammenfassung kopieren',
-        copiedBtn: 'Kopiert',
-        googleFormBtn: 'Vorausgefülltes Formular öffnen',
-        gformSending: 'Wird gleichzeitig an das Google-Formular übermittelt…',
-        gformSent: 'Automatisch an das Google-Formular übermittelt',
-        gformPending: 'Wird beim Öffnen von E-Mail oder WhatsApp automatisch ans Google-Formular gesendet',
-        gformError: 'Direkt-Übermittlung blockiert · Bitte vorausgefülltes Formular nutzen',
-        gformRetryBtn: 'Erneut senden',
-        newBookingBtn: 'Weitere Anfrage erfassen',
+        submitErrorBefore: 'Ihre Anfrage konnte leider nicht gesendet werden. Bitte versuchen Sie es noch einmal oder nehmen Sie direkt über ',
+        submitErrorAfter: ' Kontakt mit mir auf. Ihre Angaben bleiben hier erhalten.',
+
+        confirmHeading: 'Herzlichen Dank, Ihre Anfrage ist eingegangen. Ich melde mich baldmöglichst bei Ihnen.',
+        receiptService: 'Leistung',
+        receiptRate: 'Ansatz',
+        receiptPeriod: 'Zeitraum',
+        receiptFrequency: 'Häufigkeit',
+        receiptTravel: 'Anfahrt',
+        receiptName: 'Name',
+        receiptPhone: 'Telefon / WhatsApp',
+        receiptEmail: 'E-Mail-Adresse',
+        receiptLocation: 'PLZ & Ort',
+        receiptPets: 'Tierart(en) & Anzahl',
+        receiptNotes: 'Aufgaben & Ablauf',
+        newBookingBtn: 'Neue Anfrage',
 
         trustTitle: 'So läuft ein Einsatz ab',
         trustStep1Title: 'Unverbindliche Anfrage',
@@ -1365,29 +1408,18 @@
 
         impressumTitle: 'Kontakt, Impressum & Datenschutz',
         impressumPrivacyTitle: 'Datenschutz (Schweizer nDSG)',
-        impressumPrivacyBody: 'Verantwortlich im Sinne des Schweizer Datenschutzgesetzes (nDSG) ist Manuela Gabriel (Kontakt siehe oben). Ihre Angaben aus einer Anfrage werden ausschliesslich zur Bearbeitung der Anfrage und zur Durchführung des vereinbarten Einsatzes verwendet. Diese Website wird über GitHub Pages (GitHub Inc., USA) gehostet, wobei technisch bedingt Server-Logdaten (wie die IP-Adresse) anfallen.',
+        impressumPrivacyBody: 'Verantwortlich im Sinne des Schweizer Datenschutzgesetzes (nDSG) ist Manuela Gabriel (Kontakt siehe oben). Ihre Angaben aus einer Anfrage werden ausschliesslich zur Bearbeitung der Anfrage und zur Durchführung des vereinbarten Einsatzes verwendet. Über das Buchungsformular eingegebene Daten werden technisch über den Dienst Web3Forms per E-Mail zur Bearbeitung der Anfrage weitergeleitet. Diese Website wird über GitHub Pages (GitHub Inc., USA) gehostet, wobei technisch bedingt Server-Logdaten (wie die IP-Adresse) anfallen.',
 
-        adminTitle: 'Host-Ansicht & Kalender-Sync (Manuela Gabriel)',
-        adminSubtitle: 'Sperrtage verwalten, Anfragen bestätigen & Google Kalender verbinden',
-        adminEmailLabel: 'Empfänger E-Mail-Adresse',
-        adminWhatsappLabel: 'WhatsApp-Nummer (optional, +41…)',
-        adminAutoMailto: 'E-Mail-Programm & Google-Formular beim Absenden automatisch auslösen (<code class="bg-tint px-1 rounded">mailto:</code> + Connector)',
+        adminTitle: 'Host-Ansicht (Manuela Gabriel)',
+        adminSubtitle: 'Sperrtage verwalten & lokale Anfragen einsehen',
         adminBlockedTitle: 'Wöchentliche Sperrtage (Negative Blockierung)',
-        adminBlockedDesc: 'Deaktivierte Wochentage erscheinen im Buchungskalender durchgestrichen (standardmässig sind alle Wochentage buchbar).',
+        adminBlockedDesc: 'Deaktivierte Wochentage erscheinen im Buchungskalender durchgestrichen.',
         adminRequestsTitle: 'Lokal gespeicherte Buchungsanfragen',
         adminEmptyRequests: 'Noch keine lokalen Test- oder Buchungsanfragen in diesem Browser gespeichert.',
         adminApproveBtn: 'Bestätigen',
         adminConfirmedStatus: 'Bestätigt',
-        adminScriptTitle: 'Google Kalender & Formular Sync (Apps Script)',
-        adminCopyScript: 'Script kopieren',
-        adminScriptDesc: 'Mit diesem kostenlosen Google Apps Script werden neue Einträge aus Ihrem Google Formular automatisch als <code class="bg-tint px-1 rounded">[ANFRAGE]</code>-Termin in Ihren privaten Google Kalender eingetragen.',
 
         toastSelectDateFirst: 'Bitte wählen Sie zuerst ein Datum oder einen Zeitraum im Kalender.',
-        toastMailto: 'E-Mail-Programm wird geöffnet & Anfrage an Google-Formular gesendet…',
-        toastSubmitted: 'Unverbindliche Anfrage erfasst!',
-        toastIcs: 'Kalenderdatei (.ics) heruntergeladen!',
-        toastCopied: 'In die Zwischenablage kopiert!',
-        toastCopyFailed: 'Kopieren fehlgeschlagen.',
         toastRuleUpdated: 'Verfügbarkeitsregel gespeichert',
         toastApproved: 'Anfrage {id} als bestätigt markiert!',
 
@@ -1441,27 +1473,6 @@
             detail: 'Engelberg, Lungern sowie Ortschaften ausserhalb der erwähnten Gebiete und abgelegene Berglagen – Fahrtspesen und Machbarkeit nach Absprache.'
           }
         },
-        mail: {
-          subject: 'Unverbindliche Anfrage Hütedienst Gabriel: {service} – {range} ({client})',
-          greeting: 'Grüezi Frau Gabriel,',
-          intro: 'gerne möchte ich folgenden Einsatz unverbindlich über Hütedienst Gabriel anfragen:',
-          secBooking: '--- ANFRAGEDETAILS ({id}) ---',
-          category: 'Leistung',
-          rate: 'Tarif / Ansatz',
-          period: 'Zeitraum',
-          frequency: 'Häufigkeit',
-          zone: 'Anfahrt',
-          secClient: '--- KUNDENDATEN ---',
-          name: 'Vor- und Nachname',
-          phone: 'Telefon / WhatsApp',
-          email: 'E-Mail-Adresse',
-          location: 'PLZ & Ort',
-          secNotes: '--- AUFGABEN & ABLAUF ---',
-          pets: 'Tierart(en) & Anzahl',
-          notes: 'Aufgaben & Ablauf',
-          icsNote: 'Hinweis: Den Kalendereintrag (.ics) habe ich auf der Buchungsseite heruntergeladen und füge ihn bei Bedarf direkt als Anhang bei.',
-          closing: 'Freundliche Grüsse'
-        },
         moreInfoLabel: 'Gut zu wissen',
         optionInfo: {
           included: 'Für Einsätze in Alpnach, Buochs, Dallenwil, Ennetbürgen, Ennetmoos, Hergiswil, Kerns (Dorf), Oberdorf, Sarnen, Stans und Stansstad ist die Anfahrt kostenlos inklusive.',
@@ -1472,7 +1483,7 @@
 
       en: {
         htmlLang: 'en',
-        pageTitle: 'Hütedienst Gabriel — Home, Pet & Stable | Online Booking',
+        pageTitle: 'Hütedienst Gabriel – Home, Pet & Stable | Online Booking',
         heroHeadline: 'Planned absence or unexpected shortfall?',
         bannerRegion: 'Obwalden & Nidwalden',
         heroSubline: 'I care lovingly for your home, garden, pets, and farm animals <br class="hero-desktop-br" />– reliably, discreetly, with plenty of experience and according to your instructions.',
@@ -1481,12 +1492,10 @@
         aboutPara1: 'I am deeply rooted in the region. Even as a child, I helped out in the barn with the cows and later had a horse of my own. Across different places, I have also cared for ducks, chickens, sheep, goats, and traumatised dogs. Especially with shy, strong-willed, or challenging animals, I bring the patience and understanding they need. A personal highlight was volunteering at a wildlife rescue sanctuary abroad, where I had the privilege of caring for cheetahs, meerkats, and lions.',
         aboutPara2: 'I have a garden and many houseplants myself, and I have often been grateful to know everything is in good hands. Every home and every animal has its own character – I look forward to getting to know yours. I am happy to provide references upon request.',
         aboutCloseBtn: 'Close',
-        regionBadge: 'Ennetmoos, Sarnen & surroundings (NW/OW)',
-        regionBadgeShort: 'Ennetmoos & Sarnen (NW/OW)',
         adminButton: 'Calendar Admin',
-        impressumBtn: 'Contact & Imprint',
+        impressumBtn: 'Contact, Imprint & Privacy',
         footerNote: 'Hütedienst Gabriel',
-        backAria: 'Back',
+        backBtn: '← Back',
 
         stepNav1: 'Service & area',
         stepNav2: 'Dates & frequency',
@@ -1496,18 +1505,19 @@
         stepNav3Short: 'Contact',
 
         step1Title: 'Choose service & location',
-        step1Subtitle: 'Step 1 of 3 · Non-binding booking inquiry',
+        step1Subtitle: 'Step 1 of 3',
         step2Title: 'Choose dates & frequency',
         step2TitleOvernight: 'Choose dates',
         step2Subtitle: 'Step 2 of 3',
         step3Title: 'Pet, home & contact details',
-        step3Subtitle: 'Step 3 of 3 · Care instructions & contact',
-        step4Title: 'Inquiry recorded (non-binding)',
-        step4Subtitle: 'Synced to Google Form · Email, WhatsApp & calendar ready',
+        step3Subtitle: 'Step 3 of 3',
+        step4Title: 'Inquiry sent',
+        step4Subtitle: '',
 
         ctaStep1: 'Choose dates',
         ctaStep2: 'Continue to details',
         ctaStep3: 'Send non-binding inquiry',
+        sendingBtn: 'Sending…',
         detailsToggle: 'Summary',
 
         dossierTitle: 'Non-binding inquiry',
@@ -1520,11 +1530,9 @@
         nonBindingHint: 'Your inquiry is non-binding. We will clarify all details personally first.',
 
         unitPerHour: 'hourly rate',
-        unitPerNight: 'on request',
-        priceFrom: 'from {amount}',
+        unitPerNight: 'by arrangement',
         hourlyRateLabel: 'CHF {rate} / hr',
         overnightRateLabel: 'Price on request',
-        overnightRateDetail: 'Price on request (from CHF {rate} / night, by arrangement)',
         minBookingHint: 'Minimum booking: 1 hour',
         travelIncludedValue: 'Included',
         travelPerVisit: '+CHF {fee} / visit',
@@ -1581,33 +1589,22 @@
         phNotes: 'Please briefly describe the visit in bullet points (e.g. feeding, mucking out, watering plants, medication, preferred times of day or fixed times).',
         ndsgConsent: 'I agree that my details may be used by <strong class="text-timber">Hütedienst Gabriel</strong> in accordance with the Swiss Federal Act on Data Protection (FADP) to review availability and contact me. *',
 
-        confirmStatus: 'Status: Non-binding inquiry recorded • Review by Manuela Gabriel',
-        confirmHeading: 'Thank you for your request!',
-        confirmCopy: 'Your details have been submitted. You can also send your inquiry directly via email or WhatsApp and add the dates to your calendar.',
-        receiptRef: 'Reference',
-        receiptService: 'Service:',
-        receiptPeriod: 'Period:',
-        receiptFrequency: 'Frequency:',
-        receiptTravel: 'Travel:',
-        receiptRate: 'Rate:',
-        receiptLocation: 'Postal code & town:',
-        receiptContact: 'Contact:',
-        receiptPets: 'Pet species & count:',
-        receiptNotes: 'Tasks & routine:',
-        openEmailBtn: 'Open in email app',
-        whatsappBtn: 'Send via WhatsApp',
-        icsBtn: '.ics calendar file',
-        googleCalBtn: 'Google Calendar',
-        mailtoHint: 'Recipient: <span class="font-semibold text-timber">{email}</span> · Tip: You can also download the <code class="bg-tint px-1 rounded">.ics</code> calendar file.',
-        copyBtn: 'Copy summary',
-        copiedBtn: 'Copied',
-        googleFormBtn: 'Open prefilled Google Form',
-        gformSending: 'Submitting to Google Form simultaneously…',
-        gformSent: 'Automatically submitted to Google Form',
-        gformPending: 'Will submit to Google Form automatically when you open email or WhatsApp',
-        gformError: 'Direct sync blocked · Use prefilled Google Form button below',
-        gformRetryBtn: 'Retry sync',
-        newBookingBtn: 'Submit another inquiry',
+        submitErrorBefore: 'Unfortunately, your inquiry could not be sent. Please try again or contact me directly via ',
+        submitErrorAfter: '. Your entries have been kept.',
+
+        confirmHeading: 'Thank you very much, your inquiry has been received. I will get back to you as soon as possible.',
+        receiptService: 'Service',
+        receiptRate: 'Rate',
+        receiptPeriod: 'Period',
+        receiptFrequency: 'Frequency',
+        receiptTravel: 'Travel',
+        receiptName: 'Name',
+        receiptPhone: 'Phone / WhatsApp',
+        receiptEmail: 'Email address',
+        receiptLocation: 'Postal code & town',
+        receiptPets: 'Pet species & count',
+        receiptNotes: 'Tasks & routine',
+        newBookingBtn: 'New inquiry',
 
         trustTitle: 'How a visit works',
         trustStep1Title: 'Non-binding inquiry',
@@ -1619,29 +1616,18 @@
 
         impressumTitle: 'Contact, Imprint & Privacy',
         impressumPrivacyTitle: 'Privacy Notice (Swiss FADP / nDSG)',
-        impressumPrivacyBody: 'Manuela Gabriel (contact details above) is responsible under the Swiss Federal Act on Data Protection (FADP / nDSG). The details submitted in an inquiry are used exclusively to process the inquiry and carry out the agreed service. This website is hosted on GitHub Pages (GitHub Inc., USA), where server log data (such as the IP address) is technically collected.',
+        impressumPrivacyBody: 'Manuela Gabriel (contact details above) is responsible under the Swiss Federal Act on Data Protection (FADP / nDSG). The details submitted in an inquiry are used exclusively to process the inquiry and carry out the agreed service. Data entered in the booking form is technically forwarded by email via the Web3Forms service to process your inquiry. This website is hosted on GitHub Pages (GitHub Inc., USA), where server log data (such as the IP address) is technically collected.',
 
-        adminTitle: 'Host View & Calendar Sync (Manuela Gabriel)',
-        adminSubtitle: 'Manage blocked weekdays, confirm requests & connect Google Calendar',
-        adminEmailLabel: 'Recipient email address',
-        adminWhatsappLabel: 'WhatsApp number (optional, +41…)',
-        adminAutoMailto: 'Automatically trigger email app & Google Form on submit (<code class="bg-tint px-1 rounded">mailto:</code> + Connector)',
+        adminTitle: 'Host View (Manuela Gabriel)',
+        adminSubtitle: 'Manage blocked weekdays & view local inquiries',
         adminBlockedTitle: 'Weekly blocked days',
-        adminBlockedDesc: 'Disabled weekdays appear crossed out on the calendar (all weekdays are open by default).',
+        adminBlockedDesc: 'Disabled weekdays appear crossed out on the calendar.',
         adminRequestsTitle: 'Locally saved booking inquiries',
         adminEmptyRequests: 'No local test or booking inquiries stored in this browser yet.',
         adminApproveBtn: 'Confirm',
         adminConfirmedStatus: 'Confirmed',
-        adminScriptTitle: 'Google Calendar & Form Sync (Apps Script)',
-        adminCopyScript: 'Copy script',
-        adminScriptDesc: 'This free Google Apps Script automatically adds new Google Form submissions as <code class="bg-tint px-1 rounded">[ANFRAGE]</code> events in your private Google Calendar.',
 
         toastSelectDateFirst: 'Please select a date or date range on the calendar first.',
-        toastMailto: 'Opening email app & submitting to Google Form…',
-        toastSubmitted: 'Non-binding inquiry recorded!',
-        toastIcs: 'Calendar file (.ics) downloaded!',
-        toastCopied: 'Copied to clipboard!',
-        toastCopyFailed: 'Could not copy to clipboard.',
         toastRuleUpdated: 'Availability rule saved',
         toastApproved: 'Request {id} marked as confirmed!',
 
@@ -1695,27 +1681,6 @@
             detail: 'Engelberg, Lungern and locations outside the listed areas or remote mountain sites – travel fees and feasibility by arrangement.'
           }
         },
-        mail: {
-          subject: 'Non-binding inquiry Hütedienst Gabriel: {service} – {range} ({client})',
-          greeting: 'Hello Ms Gabriel,',
-          intro: 'I would like to make a non-binding inquiry for the following service via Hütedienst Gabriel:',
-          secBooking: '--- INQUIRY DETAILS ({id}) ---',
-          category: 'Service',
-          rate: 'Rate',
-          period: 'Period',
-          frequency: 'Frequency',
-          zone: 'Travel',
-          secClient: '--- CLIENT DETAILS ---',
-          name: 'Full name',
-          phone: 'Phone / WhatsApp',
-          email: 'Email address',
-          location: 'Postal code & town',
-          secNotes: '--- TASKS & ROUTINE ---',
-          pets: 'Pet species & count',
-          notes: 'Tasks & routine',
-          icsNote: 'Note: I have downloaded the calendar entry (.ics) from the booking page and can attach it directly if needed.',
-          closing: 'Kind regards'
-        },
         moreInfoLabel: 'Good to know',
         optionInfo: {
           included: 'For visits in Alpnach, Buochs, Dallenwil, Ennetbürgen, Ennetmoos, Hergiswil, Kerns (village), Oberdorf, Sarnen, Stans, and Stansstad, travel is included free of charge.',
@@ -1727,21 +1692,19 @@
 
       it: {
         htmlLang: 'it-CH',
-        pageTitle: 'Hütedienst Gabriel — Casa, Animali & Stalla | Prenotazione online',
+        pageTitle: 'Hütedienst Gabriel – Casa, Animali & Stalla | Prenotazione online',
         heroHeadline: 'Assenza pianificata o impedimento imprevisto?',
         bannerRegion: 'Obvaldo & Nidvaldo',
-        heroSubline: 'Mi occupo con cura della vostra casa, del giardino e dei vostri animali domestici e da cortile <br class="hero-desktop-br" />– in modo affidabile, discreto, con grande esperienza e secondo le vostre indicazioni.',
+        heroSubline: 'Mi occupo con cura della Sua casa, del Suo giardino e dei Suoi animali domestici e da cortile <br class="hero-desktop-br" />– in modo affidabile, discreto, con grande esperienza e secondo le Sue indicazioni.',
         aboutBtn: 'Chi sono',
         aboutTitle: 'Chi sono',
         aboutPara1: 'Sono radicata nella regione. Già da bambina davo una mano in stalla con le mucche e più tardi ho avuto un cavallo tutto mio. In diverse strutture mi sono inoltre occupata di anatre, galline, pecore, capre e cani traumatizzati. Soprattutto con gli animali timidi, testardi o difficili porto con me la pazienza e la comprensione necessarie. Un momento speciale per me è stato un periodo in un centro di recupero all’estero, dove ho potuto prendermi cura di ghepardi, suricati e leoni.',
         aboutPara2: 'Anch’io ho un giardino e molte piante in vaso, e spesso sono stata felice di sapere tutto in buone mani. Ogni casa e ogni essere ha le proprie abitudini – non vedo l’ora di conoscerle. Su richiesta fornisco volentieri referenze.',
         aboutCloseBtn: 'Chiudi',
-        regionBadge: 'Ennetmoos, Sarnen & dintorni (NW/OW)',
-        regionBadgeShort: 'Ennetmoos & Sarnen (NW/OW)',
         adminButton: 'Admin calendario',
-        impressumBtn: 'Contatto & Impressum',
+        impressumBtn: 'Contatto, Impressum & Protezione dei dati',
         footerNote: 'Hütedienst Gabriel',
-        backAria: 'Indietro',
+        backBtn: '← Indietro',
 
         stepNav1: 'Servizio & luogo',
         stepNav2: 'Periodo & frequenza',
@@ -1750,19 +1713,20 @@
         stepNav2Short: 'Periodo',
         stepNav3Short: 'Contatto',
 
-        step1Title: 'Scegli servizio e luogo',
-        step1Subtitle: 'Passo 1 di 3 · Richiesta non vincolante',
-        step2Title: 'Scegli periodo e frequenza',
-        step2TitleOvernight: 'Scegli periodo',
+        step1Title: 'Scelga servizio e luogo',
+        step1Subtitle: 'Passo 1 di 3',
+        step2Title: 'Scelga periodo e frequenza',
+        step2TitleOvernight: 'Scelga il periodo',
         step2Subtitle: 'Passo 2 di 3',
         step3Title: 'Dati animali, casa & contatto',
-        step3Subtitle: 'Passo 3 di 3 · Indicazioni e recapiti',
-        step4Title: 'Richiesta registrata (non vincolante)',
-        step4Subtitle: 'Inviato a Google Form · E-mail, WhatsApp & calendario pronti',
+        step3Subtitle: 'Passo 3 di 3',
+        step4Title: 'Richiesta inviata',
+        step4Subtitle: '',
 
-        ctaStep1: 'Scegli periodo',
-        ctaStep2: 'Continua ai dati',
+        ctaStep1: 'Avanti al periodo',
+        ctaStep2: 'Avanti ai dati',
         ctaStep3: 'Invia richiesta non vincolante',
+        sendingBtn: 'Invio in corso…',
         detailsToggle: 'Riepilogo',
 
         dossierTitle: 'Richiesta non vincolante',
@@ -1770,16 +1734,14 @@
         dossierPeriod: 'Periodo',
         dossierFrequency: 'Frequenza',
         dossierTravel: 'Trasferta',
-        dossierRate: 'Tariffa / base',
+        dossierRate: 'Tariffa',
         dossierPriceByArrangement: 'Prezzo complessivo su accordo personale',
-        nonBindingHint: 'La vostra richiesta non è vincolante. Chiariamo prima personalmente tutti i dettagli.',
+        nonBindingHint: 'La Sua richiesta non è vincolante. Chiariamo prima personalmente tutti i dettagli.',
 
         unitPerHour: 'tariffa oraria',
-        unitPerNight: 'su richiesta',
-        priceFrom: 'da {amount}',
+        unitPerNight: 'su accordo',
         hourlyRateLabel: 'CHF {rate} / ora',
         overnightRateLabel: 'Prezzo su richiesta',
-        overnightRateDetail: 'Prezzo su richiesta (da CHF {rate} / notte, su accordo)',
         minBookingHint: 'Durata minima: 1 ora',
         travelIncludedValue: 'Inclusa',
         travelPerVisit: '+CHF {fee} / visita',
@@ -1791,17 +1753,17 @@
         activeDayPlural: 'giorni attivi',
 
         zonesHeading: 'Luogo & trasferta',
-        zonesSubheading: 'Scegli la tua zona – eventuali spese di trasferta valgono per visita.',
+        zonesSubheading: 'Scelga la Sua zona – eventuali spese di trasferta valgono per visita.',
 
-        rangeHeaderTitle: 'Seleziona il periodo nel calendario (Dal – Al)',
+        rangeHeaderTitle: 'Selezioni il periodo nel calendario (Dal – Al)',
         rangeHintIdle: '1 clic = giorno singolo · 2° clic = periodo',
-        rangeHintPickEnd: 'Inizio: {start} · 2° clic = data di fine (o procedi per 1 giorno)',
+        rangeHintPickEnd: 'Inizio: {start} · 2° clic = data di fine (o proceda per 1 giorno)',
         startDateLabel: 'Data d’inizio (Dal)',
         endDateLabel: 'Data di fine (Al)',
-        startDatePending: 'Scegli inizio nel calendario…',
-        endDatePending: 'Scegli fine nel calendario…',
+        startDatePending: 'Scelga l’inizio nel calendario…',
+        endDatePending: 'Scelga la fine nel calendario…',
         dateNotSelected: 'Non ancora selezionato',
-        dateNotSelectedHint: 'Nessuna data selezionata – clicca nel calendario sul giorno desiderato.',
+        dateNotSelectedHint: 'Nessuna data selezionata – clicchi nel calendario sul giorno desiderato.',
         singleDayBtn: 'Solo 1 giorno',
         prevMonth: 'Precedente',
         nextMonth: 'Successivo',
@@ -1836,67 +1798,45 @@
         phNotes: 'Descriva brevemente l’intervento per punti (es. pasti, pulizia stalla, annaffiare piante, farmaci, fasce orarie o orari fissi desiderati).',
         ndsgConsent: 'Accetto che i miei dati siano trattati da <strong class="text-timber">Hütedienst Gabriel</strong> ai sensi della legge svizzera sulla protezione dei dati (LPD) per verificare la disponibilità e contattarmi. *',
 
-        confirmStatus: 'Stato: Richiesta non vincolante registrata • Verifica di Manuela Gabriel',
-        confirmHeading: 'Grazie mille per la tua richiesta!',
-        confirmCopy: 'I tuoi dati sono stati inviati. Puoi anche inviare la richiesta via e-mail o WhatsApp e salvare le date nel calendario.',
-        receiptRef: 'Riferimento',
-        receiptService: 'Servizio:',
-        receiptPeriod: 'Periodo:',
-        receiptFrequency: 'Frequenza:',
-        receiptTravel: 'Trasferta:',
-        receiptRate: 'Tariffa / base:',
-        receiptLocation: 'NPA & località:',
-        receiptContact: 'Contatto:',
-        receiptPets: 'Specie e numero di animali:',
-        receiptNotes: 'Compiti & svolgimento:',
-        openEmailBtn: 'Apri nell’app e-mail',
-        whatsappBtn: 'Invia su WhatsApp',
-        icsBtn: 'File calendario .ics',
-        googleCalBtn: 'Google Calendar',
-        mailtoHint: 'Destinatario: <span class="font-semibold text-timber">{email}</span> · Consiglio: puoi anche scaricare il file <code class="bg-tint px-1 rounded">.ics</code>.',
-        copyBtn: 'Copia riepilogo',
-        copiedBtn: 'Copiato',
-        googleFormBtn: 'Apri Google Form precompilato',
-        gformSending: 'Invio simultaneo a Google Form in corso…',
-        gformSent: 'Inviato automaticamente a Google Form',
-        gformPending: 'Verrà inviato automaticamente a Google Form all’apertura di e-mail o WhatsApp',
-        gformError: 'Invio diretto bloccato · Usa il modulo precompilato qui sotto',
-        gformRetryBtn: 'Riprova',
-        newBookingBtn: 'Invia un’altra richiesta',
+        submitErrorBefore: 'Purtroppo non è stato possibile inviare la Sua richiesta. La prego di riprovare oppure di contattarmi direttamente tramite ',
+        submitErrorAfter: '. I dati inseriti rimangono conservati.',
+
+        confirmHeading: 'Grazie mille, la Sua richiesta è stata ricevuta. La ricontatterò al più presto.',
+        receiptService: 'Servizio',
+        receiptRate: 'Tariffa',
+        receiptPeriod: 'Periodo',
+        receiptFrequency: 'Frequenza',
+        receiptTravel: 'Trasferta',
+        receiptName: 'Nome',
+        receiptPhone: 'Telefono / WhatsApp',
+        receiptEmail: 'Indirizzo e-mail',
+        receiptLocation: 'NPA & località',
+        receiptPets: 'Specie e numero di animali',
+        receiptNotes: 'Compiti & svolgimento',
+        newBookingBtn: 'Nuova richiesta',
 
         trustTitle: 'Come si svolge un intervento',
         trustStep1Title: 'Richiesta non vincolante',
-        trustStep1Body: 'Dopo la vostra richiesta tramite il modulo, vi ricontatto il più rapidamente possibile.',
+        trustStep1Body: 'Dopo la Sua richiesta tramite il modulo, La ricontatterò il più rapidamente possibile.',
         trustStep2Title: 'Incontro personale',
         trustStep2Body: 'Prima dell’intervento ci incontriamo sul posto per conoscerci e chiarire ogni domanda da entrambe le parti. Solo in seguito l’incarico diventa vincolante.',
         trustStep3Title: 'Intervento & aggiornamento',
-        trustStep3Body: 'Svolgo tutti i compiti come concordato e, su richiesta, vi aggiorno dopo ogni visita tramite WhatsApp – volentieri anche con foto o video.',
+        trustStep3Body: 'Svolgo tutti i compiti come concordato e, su richiesta, La aggiorno dopo ogni visita tramite WhatsApp – volentieri anche con foto o video.',
 
-        impressumTitle: 'Contatto, Impressum & Privacy',
+        impressumTitle: 'Contatto, Impressum & Protezione dei dati',
         impressumPrivacyTitle: 'Protezione dei dati (LPD svizzera)',
-        impressumPrivacyBody: 'Responsabile ai sensi della legge svizzera sulla protezione dei dati (LPD) è Manuela Gabriel (contatto vedi sopra). I dati forniti in una richiesta vengono utilizzati esclusivamente per elaborare la richiesta e svolgere l’intervento concordato. Questo sito web è ospitato tramite GitHub Pages (GitHub Inc., USA), il che comporta tecnicamente la registrazione di dati di log del server (come l’indirizzo IP).',
+        impressumPrivacyBody: 'Responsabile ai sensi della legge svizzera sulla protezione dei dati (LPD) è Manuela Gabriel (contatto vedi sopra). I dati forniti in una richiesta vengono utilizzati esclusivamente per elaborare la richiesta e svolgere l’intervento concordato. I dati inseriti nel modulo di prenotazione vengono inoltrati tecnicamente via e-mail tramite il servizio Web3Forms per l’elaborazione della richiesta. Questo sito web è ospitato tramite GitHub Pages (GitHub Inc., USA), il che comporta tecnicamente la registrazione di dati di log del server (come l’indirizzo IP).',
 
-        adminTitle: 'Vista host & sync calendario (Manuela Gabriel)',
-        adminSubtitle: 'Gestisci giorni bloccati, conferma richieste e collega Google Calendar',
-        adminEmailLabel: 'Indirizzo e-mail destinatario',
-        adminWhatsappLabel: 'Numero WhatsApp (opzionale, +41…)',
-        adminAutoMailto: 'Apri automaticamente app e-mail & Google Form all’invio (<code class="bg-tint px-1 rounded">mailto:</code> + Connettore)',
+        adminTitle: 'Vista host (Manuela Gabriel)',
+        adminSubtitle: 'Gestione giorni bloccati & richieste salvate localmente',
         adminBlockedTitle: 'Giorni settimanali bloccati',
-        adminBlockedDesc: 'I giorni disattivati appaiono barrati nel calendario (di default tutti i giorni sono disponibili).',
+        adminBlockedDesc: 'I giorni disattivati appaiono barrati nel calendario.',
         adminRequestsTitle: 'Richieste salvate localmente',
         adminEmptyRequests: 'Nessuna richiesta salvata localmente in questo browser.',
         adminApproveBtn: 'Conferma',
         adminConfirmedStatus: 'Confermata',
-        adminScriptTitle: 'Sync Google Calendar & Modulo (Apps Script)',
-        adminCopyScript: 'Copia script',
-        adminScriptDesc: 'Questo script Google Apps Script gratuito inserisce automaticamente le nuove richieste del modulo come evento <code class="bg-tint px-1 rounded">[ANFRAGE]</code> nel tuo Google Calendar privato.',
 
-        toastSelectDateFirst: 'Seleziona prima una data o un periodo nel calendario.',
-        toastMailto: 'Apertura app e-mail e invio a Google Form…',
-        toastSubmitted: 'Richiesta non vincolante registrata!',
-        toastIcs: 'File calendario (.ics) scaricato!',
-        toastCopied: 'Copiato negli appunti!',
-        toastCopyFailed: 'Copia non riuscita.',
+        toastSelectDateFirst: 'Selezioni prima una data o un periodo nel calendario.',
         toastRuleUpdated: 'Regola di disponibilità salvata',
         toastApproved: 'Richiesta {id} contrassegnata come confermata!',
 
@@ -1910,7 +1850,7 @@
             subtitle: 'Pasti, pulizia lettiere/gabbie, passeggiate, gioco e attenzioni, cura del pelo, semplice somministrazione di farmaci. Annaffiare piante in vaso e giardino, ritirare posta e pacchi, arieggiare e giri di controllo.',
             infoPoints: [
               'Vale per animali in casa e passeggiate (stalle esterne e recinti rientrano in «Stalla · Pascolo · Animali da cortile»).',
-              'Semplice somministrazione di farmaci (es. compresse, gocce) esclusivamente secondo le tue istruzioni chiare.',
+              'Semplice somministrazione di farmaci (es. compresse, gocce) esclusivamente secondo le Sue istruzioni chiare.',
               'Il servizio piante comprende irrigazione e, se necessario, raccolta di verdura matura (nessun taglio erba, diserbo o potatura siepi).',
               'Su richiesta incl. controllo visivo di acquari, tapparelle, preparazione rifiuti e aggiornamento fotografico quotidiano.'
             ]
@@ -1922,13 +1862,13 @@
             infoPoints: [
               'Vale per stalle private e piccole nonché stalle esterne e recinti esterni.',
               'Comprende al bisogno anche controllo recinzioni e stalla, cambio coperte/maschere antimosche secondo il meteo e conduzione alla mano.',
-              'La routine di stalla e la semplice somministrazione di farmaci seguono rigorosamente la tua introduzione e istruzione.'
+              'La routine di stalla e la semplice somministrazione di farmaci seguono rigorosamente la Sua introduzione e istruzione.'
             ]
           },
           overnight: {
             name: 'Pernottamento sul posto',
             imageAlt: 'Grafica notturna minimalista di una casa illuminata sotto la falce di luna e le stelle – pernottamento sul posto',
-            subtitle: 'Presenza notturna a casa tua incl. pasti serali/mattutini e giri di controllo. Esclusivamente previo incontro conoscitivo e accordo individuale.',
+            subtitle: 'Presenza notturna a casa Sua incl. pasti serali/mattutini e giri di controllo. Esclusivamente previo incontro conoscitivo e accordo individuale.',
             infoPoints: [
               'Prenotazione e prezzo definitivo esclusivamente dopo incontro conoscitivo personale sul posto (consegna chiavi, routine, contatti d’emergenza) e accordo individuale.',
               'Il prezzo dipende dal numero di animali, dall’impegno e dalla durata.',
@@ -1950,27 +1890,6 @@
             detail: 'Engelberg, Lungern nonché località al di fuori delle zone indicate e zone di montagna isolate – spese di trasferta e fattibilità su accordo.'
           }
         },
-        mail: {
-          subject: 'Richiesta non vincolante Hütedienst Gabriel: {service} – {range} ({client})',
-          greeting: 'Gentile Signora Gabriel,',
-          intro: 'desidero inviare una richiesta non vincolante per il seguente servizio tramite Hütedienst Gabriel:',
-          secBooking: '--- DETTAGLI RICHIESTA ({id}) ---',
-          category: 'Servizio',
-          rate: 'Tariffa / base',
-          period: 'Periodo',
-          frequency: 'Frequenza',
-          zone: 'Trasferta',
-          secClient: '--- DATI CLIENTE ---',
-          name: 'Nome e cognome',
-          phone: 'Telefono / WhatsApp',
-          email: 'Indirizzo e-mail',
-          location: 'NPA & località',
-          secNotes: '--- COMPITI & SVOLGIMENTO ---',
-          pets: 'Specie e numero di animali',
-          notes: 'Compiti & svolgimento',
-          icsNote: 'Nota: ho scaricato il file calendario (.ics) dalla pagina di prenotazione e posso allegarlo se necessario.',
-          closing: 'Cordiali saluti'
-        },
         moreInfoLabel: 'Buono a sapersi',
         optionInfo: {
           included: 'Per interventi ad Alpnach, Buochs, Dallenwil, Ennetbürgen, Ennetmoos, Hergiswil, Kerns (paese), Oberdorf, Sarnen, Stans e Stansstad la trasferta è inclusa gratuitamente.',
@@ -1981,7 +1900,7 @@
     };
 
     // =========================================================================
-    // SERVICE, ADD-ON, ZONE & GOOGLE FORM DEFINITIONS
+    // SERVICE, ZONE & WEB3FORMS DEFINITIONS
     // =========================================================================
     const SERVICES = [
       {
@@ -1998,7 +1917,6 @@
       },
       {
         id: 'overnight',
-        flatNightRate: 150,
         billingType: 'overnight',
         image: 'assets/uebernachtung.png'
       }
@@ -2019,24 +1937,8 @@
     ];
 
     const DEFAULT_HOST_EMAIL = 'manoualady@gmail.com';
-    const DEFAULT_HOST_WHATSAPP = '';
-
-    // Google Form Live Connector Schema
-    const GOOGLE_FORM_ID = '1FAIpQLSe3FUH_Dpl1s_rvXuQ3L5jr0Exo5qgFSN7F0Tmd9UydsKzi1g';
-    const GOOGLE_FORM_VIEW_URL = `https://docs.google.com/forms/d/e/${GOOGLE_FORM_ID}/viewform`;
-    const GOOGLE_FORM_RESPONSE_URL = `https://docs.google.com/forms/d/e/${GOOGLE_FORM_ID}/formResponse`;
-    const GOOGLE_FORM_FIELDS = {
-      zone: 'entry.530651043',
-      services: 'entry.526845797',
-      careType: 'entry.1523360456',
-      startDate: 'entry.1921772173',
-      startTime: 'entry.2106924435',
-      endDate: 'entry.183106273',
-      name: 'entry.1823462567',
-      email: 'entry.957722906',
-      phone: 'entry.1310526988',
-      notes: 'entry.271908897'
-    };
+    const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+    const WEB3FORMS_ACCESS_KEY = 'e2ee203d-2aeb-4273-8cec-b41f5c2e7d12';
 
     const CHECK_SVG = '<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>';
     const INFO_ICON_SVG = '<svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 16v-4m0-4h.01"/></svg>';
@@ -2048,14 +1950,6 @@
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
-    }
-
-    function escapeICSValue(str) {
-      return String(str || '')
-        .replace(/\\/g, '\\\\')
-        .replace(/;/g, '\\;')
-        .replace(/,/g, '\\,')
-        .replace(/\r?\n/g, '\\n');
     }
 
     function safeGetStorage(key, fallback) {
@@ -2096,15 +1990,6 @@
       return false;
     }
 
-    // Migrate legacy placeholder email if previously cached in localStorage
-    function resolveInitialHostEmail() {
-      const stored = safeGetStorage('hg_host_email', DEFAULT_HOST_EMAIL);
-      if (!stored || stored === 'huetedienst.gabriel@example.ch') {
-        return DEFAULT_HOST_EMAIL;
-      }
-      return stored;
-    }
-
     // Application State
     const state = {
       lang: detectInitialLang(),
@@ -2112,6 +1997,8 @@
       step: 1,
       maxReachedStep: 1,
       mobileDrawerOpen: false,
+      isSubmitting: false,
+      submitErrorVisible: false,
       selectedServiceId: 'group_a',
       selectedZoneId: 'included',
       selectedFrequency: 'daily_1',
@@ -2123,9 +2010,7 @@
       endDateStr: '',
       hoverDateStr: '',
       rangeStep: 'pick_start',
-      hostEmail: resolveInitialHostEmail(),
-      hostWhatsapp: safeGetStorage('hg_host_whatsapp', DEFAULT_HOST_WHATSAPP),
-      autoOpenMailto: safeGetStorage('hg_auto_mailto', 'true') !== 'false',
+      hostEmail: DEFAULT_HOST_EMAIL,
       blockedWeekdays: safeGetJSONStorage('hg_blocked_weekdays', []),
       blockedDates: [],
       pendingRequests: safeGetJSONStorage('hg_requests', []),
@@ -2396,9 +2281,10 @@
       const d = dict();
       document.documentElement.lang = d.htmlLang;
       document.title = d.pageTitle;
-      document.getElementById('backBtn').setAttribute('aria-label', d.backAria);
       const aboutCloseX = document.getElementById('aboutModalCloseX');
       if (aboutCloseX) aboutCloseX.setAttribute('aria-label', d.aboutCloseBtn);
+      const impressumCloseX = document.getElementById('impressumModalCloseX');
+      if (impressumCloseX) impressumCloseX.setAttribute('aria-label', d.aboutCloseBtn);
       if (hoverInfoState.activeKey && hoverInfoState.anchorEl) {
         showOptionInfoPopup(hoverInfoState.activeKey, hoverInfoState.anchorEl);
       }
@@ -2424,15 +2310,17 @@
 
       const orderedDays = [1, 2, 3, 4, 5, 6, 0];
       document.getElementById('calendarWeekdayHeaders').innerHTML = orderedDays
-        .map(idx => `<span class="text-xs font-semibold text-slateMoss py-1">${d.weekdays[idx]}</span>`)
+        .map(idx => `<span class="text-sm font-semibold text-slateMoss py-1">${d.weekdays[idx]}</span>`)
         .join('');
-
-      document.getElementById('copyBtnText').textContent = t('copyBtn');
 
       const impEmail = document.getElementById('impressumEmailLink');
       if (impEmail) {
         impEmail.href = `mailto:${state.hostEmail}`;
         impEmail.textContent = state.hostEmail;
+      }
+
+      if (state.submitErrorVisible) {
+        renderSubmitErrorBox();
       }
 
       updateStepHeader();
@@ -2457,18 +2345,6 @@
       return state.blockedWeekdays.includes(dateObj.getDay()) || state.blockedDates.includes(isoStr);
     }
 
-    function findFirstAvailableTomorrow() {
-      const d = new Date();
-      d.setHours(0, 0, 0, 0);
-      d.setDate(d.getDate() + 1);
-      let guard = 0;
-      while (isDateBlocked(d) && guard < 365) {
-        d.setDate(d.getDate() + 1);
-        guard++;
-      }
-      return d;
-    }
-
     function init() {
       const adminBtn = document.getElementById('adminTriggerBtn');
       if (adminBtn) {
@@ -2482,10 +2358,6 @@
       state.calendarMonth = today.getMonth();
       state.selectedFrequency = FREQUENCIES[0].id;
       syncVisitDaysFromRange();
-
-      document.getElementById('adminHostEmail').value = state.hostEmail;
-      document.getElementById('adminHostWhatsapp').value = state.hostWhatsapp;
-      document.getElementById('adminAutoMailto').checked = state.autoOpenMailto;
 
       document.addEventListener('click', (e) => {
         const infoPopup = document.getElementById('optionInfoPopup');
@@ -2542,22 +2414,6 @@
           renderAdminPanel();
         })
         .catch(() => {});
-    }
-
-    function saveAdminEmailSettings() {
-      const emailInput = document.getElementById('adminHostEmail').value.trim();
-      const waInput = document.getElementById('adminHostWhatsapp').value.trim();
-      state.hostEmail = emailInput || DEFAULT_HOST_EMAIL;
-      state.hostWhatsapp = waInput;
-      state.autoOpenMailto = document.getElementById('adminAutoMailto').checked;
-      try {
-        localStorage.setItem('hg_host_email', state.hostEmail);
-        localStorage.setItem('hg_host_whatsapp', state.hostWhatsapp);
-        localStorage.setItem('hg_auto_mailto', String(state.autoOpenMailto));
-      } catch (e) {}
-      if (state.lastBooking) {
-        updateMailtoControls(state.lastBooking);
-      }
     }
 
     // =========================================================================
@@ -2628,10 +2484,6 @@
     function syncVisitDaysFromRange() {
       const stats = getRangeStats();
       state.visitDays = stats.activeCount;
-      const labelEl = document.getElementById('visitDaysLabel');
-      if (labelEl) {
-        labelEl.textContent = stats.activeCount > 0 ? formatDayCount(stats.activeCount) : '–';
-      }
       return stats;
     }
 
@@ -2646,7 +2498,7 @@
     function getServiceRateShortText(service) {
       if (!service) return '';
       if (service.billingType === 'overnight') {
-        return t('overnightRateLabel', { rate: service.flatNightRate });
+        return t('overnightRateLabel');
       }
       return t('hourlyRateLabel', { rate: service.hourlyRate });
     }
@@ -2654,7 +2506,7 @@
     function getServiceRateDetailText(service) {
       if (!service) return '';
       if (service.billingType === 'overnight') {
-        return t('overnightRateDetail', { rate: service.flatNightRate });
+        return t('overnightRateLabel');
       }
       return `${t('hourlyRateLabel', { rate: service.hourlyRate })} (${t('minBookingHint')})`;
     }
@@ -2662,7 +2514,7 @@
     function getServiceRateDetailTextDE(service) {
       if (!service) return '';
       if (service.billingType === 'overnight') {
-        return I18N.de.overnightRateDetail.replace('{rate}', service.flatNightRate);
+        return I18N.de.overnightRateLabel;
       }
       return `${I18N.de.hourlyRateLabel.replace('{rate}', service.hourlyRate)} (${I18N.de.minBookingHint})`;
     }
@@ -2690,7 +2542,7 @@
         const active = s.id === state.selectedServiceId;
         const copy = getServiceText(s.id);
         const priceDisplay = s.billingType === 'overnight'
-          ? t('priceFrom', { amount: `CHF ${s.flatNightRate}` })
+          ? t('overnightRateLabel')
           : `CHF ${s.hourlyRate}${t('perHourShort')}`;
         const unitDisplay = s.billingType === 'overnight'
           ? t('unitPerNight')
@@ -2749,9 +2601,9 @@
                 <span class="slot-radio ${active ? 'active' : ''}"></span>
                 <span class="font-bold text-sm text-timber">${zCopy.name}</span>
               </div>
-              <span class="text-xs sm:text-sm font-bold tabular flex-shrink-0 ${active ? 'text-pine' : 'text-slateMoss'}">${priceRight}</span>
+              <span class="text-sm font-bold tabular flex-shrink-0 ${active ? 'text-pine' : 'text-slateMoss'}">${priceRight}</span>
             </div>
-            <p class="text-xs text-slateMoss mt-1.5 pl-7 leading-relaxed">${zCopy.detail}</p>
+            <p class="text-sm text-slateMoss mt-1.5 pl-7 leading-relaxed">${zCopy.detail}</p>
           </button>
         `;
       }).join('');
@@ -2797,46 +2649,6 @@
     function resetToSingleDay() {
       if (!state.selectedDateStr) return;
       state.endDateStr = state.selectedDateStr;
-      state.rangeStep = 'pick_start';
-      state.hoverDateStr = '';
-      syncVisitDaysFromRange();
-      renderMonthCalendar();
-      updateBottomBarAndDossier();
-    }
-
-    function changeVisitDays(delta) {
-      if (!state.selectedDateStr) {
-        if (delta <= 0) return;
-        const firstAvail = findFirstAvailableTomorrow();
-        state.selectedDateStr = toISODate(firstAvail);
-        state.endDateStr = state.selectedDateStr;
-        state.calendarYear = firstAvail.getFullYear();
-        state.calendarMonth = firstAvail.getMonth();
-        state.rangeStep = 'pick_start';
-        state.hoverDateStr = '';
-        syncVisitDaysFromRange();
-        renderMonthCalendar();
-        updateBottomBarAndDossier();
-        return;
-      }
-
-      const targetActive = Math.max(1, Math.min(21, state.visitDays + delta));
-      const startObj = parseISODate(state.selectedDateStr);
-      const cursor = new Date(startObj);
-      let counted = 0;
-      let lastValid = new Date(startObj);
-      let guard = 0;
-
-      while (counted < targetActive && guard < 60) {
-        if (!isDateBlocked(cursor)) {
-          counted++;
-          lastValid = new Date(cursor);
-        }
-        cursor.setDate(cursor.getDate() + 1);
-        guard++;
-      }
-
-      state.endDateStr = toISODate(lastValid);
       state.rangeStep = 'pick_start';
       state.hoverDateStr = '';
       syncVisitDaysFromRange();
@@ -3178,7 +2990,6 @@
     }
 
     function updateStepHeader() {
-      const backBtn = document.getElementById('backBtn');
       const bottomBar = document.getElementById('bottomBar');
       const stepTitle = document.getElementById('stepTitle');
       const stepSubtitle = document.getElementById('stepSubtitle');
@@ -3196,7 +3007,7 @@
         const isReachable = n <= state.maxReachedStep && state.step !== 4;
 
         btn.disabled = !isReachable;
-        btn.className = `px-2.5 sm:px-5 py-2.5 flex items-center gap-1.5 sm:gap-2 text-left text-xs font-semibold transition ${
+        btn.className = `px-2.5 sm:px-5 py-2.5 flex items-center gap-1.5 sm:gap-2 text-left text-sm font-semibold transition ${
           n < 3 ? 'border-r border-stoneRule/80' : ''
         } ${
           isCurrent
@@ -3207,49 +3018,49 @@
         }`;
 
         if (isDone) {
-          num.className = 'w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold bg-pineSoft text-pine flex-shrink-0';
+          num.className = 'w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold bg-pineSoft text-pine flex-shrink-0';
           num.innerHTML = CHECK_SVG;
         } else if (isCurrent) {
-          num.className = 'w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold bg-pine text-white tabular flex-shrink-0';
+          num.className = 'w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold bg-pine text-white tabular flex-shrink-0';
           num.textContent = String(n);
         } else {
-          num.className = 'w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold border border-stoneRule text-slateMoss tabular flex-shrink-0';
+          num.className = 'w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold border border-stoneRule text-slateMoss tabular flex-shrink-0';
           num.textContent = String(n);
         }
       });
 
       if (state.step === 1) {
-        backBtn.classList.add('hidden');
         bottomBar.classList.remove('hidden');
         stepRail.classList.remove('hidden');
         desktopDossier.classList.remove('lg:hidden');
         workspaceGrid.className = 'grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-6 lg:gap-8 items-start';
         stepTitle.textContent = t('step1Title');
         stepSubtitle.textContent = t('step1Subtitle');
+        stepSubtitle.classList.remove('hidden');
       } else if (state.step === 2) {
-        backBtn.classList.remove('hidden');
         bottomBar.classList.remove('hidden');
         stepRail.classList.remove('hidden');
         desktopDossier.classList.remove('lg:hidden');
         workspaceGrid.className = 'grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-6 lg:gap-8 items-start';
         stepTitle.textContent = isOvernight ? t('step2TitleOvernight') : t('step2Title');
         stepSubtitle.textContent = t('step2Subtitle');
+        stepSubtitle.classList.remove('hidden');
       } else if (state.step === 3) {
-        backBtn.classList.remove('hidden');
         bottomBar.classList.remove('hidden');
         stepRail.classList.remove('hidden');
         desktopDossier.classList.remove('lg:hidden');
         workspaceGrid.className = 'grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-6 lg:gap-8 items-start';
         stepTitle.textContent = t('step3Title');
         stepSubtitle.textContent = t('step3Subtitle');
+        stepSubtitle.classList.remove('hidden');
       } else if (state.step === 4) {
-        backBtn.classList.add('hidden');
         bottomBar.classList.add('hidden');
         stepRail.classList.add('hidden');
         desktopDossier.classList.add('lg:hidden');
         workspaceGrid.className = 'max-w-3xl mx-auto';
         stepTitle.textContent = t('step4Title');
-        stepSubtitle.textContent = t('step4Subtitle');
+        stepSubtitle.textContent = '';
+        stepSubtitle.classList.add('hidden');
       }
     }
 
@@ -3260,6 +3071,9 @@
       state.step = stepNum;
       if (stepNum <= 3 && stepNum > state.maxReachedStep) {
         state.maxReachedStep = stepNum;
+      }
+      if (stepNum !== 3) {
+        hideSubmitErrorBox();
       }
       [1, 2, 3, 4].forEach(n => {
         const el = document.getElementById(`step${n}`);
@@ -3281,6 +3095,7 @@
     }
 
     function nextStep() {
+      if (state.isSubmitting) return;
       if (state.step === 1) {
         goToStep(2);
       } else if (state.step === 2) {
@@ -3300,6 +3115,7 @@
     }
 
     function prevStep() {
+      if (state.isSubmitting) return;
       if (state.step > 1 && state.step < 4) {
         goToStep(state.step - 1);
       }
@@ -3318,11 +3134,13 @@
       const zCopy = getZoneText(zone.id);
       const isOvernight = service.billingType === 'overnight';
 
-      const ctaLabel = state.step === 1
-        ? t('ctaStep1')
-        : state.step === 2
-          ? t('ctaStep2')
-          : t('ctaStep3');
+      const ctaLabel = state.isSubmitting
+        ? t('sendingBtn')
+        : state.step === 1
+          ? t('ctaStep1')
+          : state.step === 2
+            ? t('ctaStep2')
+            : t('ctaStep3');
 
       const periodText = state.selectedDateStr
         ? formatPeriodDisplay(state.selectedDateStr, state.endDateStr)
@@ -3333,7 +3151,7 @@
       const rateMain = getServiceRateShortText(service);
       const rateSub = isOvernight ? '' : t('minBookingHint');
 
-      // Mobile sticky bottom bar (no calculated grand total)
+      // Mobile sticky overview bar (summary only – no duplicate Weiter button)
       const mobileSummaryEl = document.getElementById('mobileSummaryDisplay');
       if (mobileSummaryEl) {
         mobileSummaryEl.textContent = rateMain;
@@ -3342,12 +3160,12 @@
       if (mobileServiceLabel) {
         mobileServiceLabel.textContent = sCopy.name;
       }
-      const primaryCtaBtn = document.getElementById('primaryCtaBtn');
-      if (primaryCtaBtn) primaryCtaBtn.textContent = ctaLabel;
 
       // Desktop sticky green overview box
+      const desktopCtaBtn = document.getElementById('desktopPrimaryCtaBtn');
       const desktopCtaText = document.getElementById('desktopPrimaryCtaText');
       const stepBadge = document.getElementById('dossierStepBadge');
+      if (desktopCtaBtn) desktopCtaBtn.disabled = state.isSubmitting;
       if (desktopCtaText) desktopCtaText.textContent = ctaLabel;
       if (stepBadge) stepBadge.textContent = `${Math.min(state.step, 3)} / 3`;
 
@@ -3384,7 +3202,7 @@
             <span class="text-[#C9D6CA] leading-snug flex-shrink-0">${escapeHTML(r.label)}</span>
             <div class="text-right leading-snug">
               <div class="${r.muted ? 'text-[#BDCCBE] font-medium' : 'font-semibold text-white'}">${escapeHTML(r.value)}</div>
-              ${r.sub ? `<div class="text-[11px] text-[#C9D6CA] mt-0.5">${escapeHTML(r.sub)}</div>` : ''}
+              ${r.sub ? `<div class="text-sm text-[#C9D6CA] mt-0.5">${escapeHTML(r.sub)}</div>` : ''}
             </div>
           </div>
         `).join('');
@@ -3404,7 +3222,7 @@
               <span class="text-slateMoss flex-shrink-0">${escapeHTML(r.label)}</span>
               <div class="text-right">
                 <div class="${r.muted ? 'text-slateMoss font-medium' : 'font-semibold text-timber'}">${escapeHTML(r.value)}</div>
-                ${r.sub ? `<div class="text-[11px] text-slateMoss">${escapeHTML(r.sub)}</div>` : ''}
+                ${r.sub ? `<div class="text-sm text-slateMoss">${escapeHTML(r.sub)}</div>` : ''}
               </div>
             </div>
           `).join('') +
@@ -3437,263 +3255,78 @@
     }
 
     // =========================================================================
-    // GOOGLE FORM LIVE CONNECTOR (Fires simultaneously with mailto: / WhatsApp)
+    // STEP 3 -> 4: WEB3FORMS BACKGROUND SUBMISSION & CALM CONFIRMATION
     // =========================================================================
-    function mapBookingToGoogleForm(booking) {
-      const isSarnenLocation = /sarnen/i.test(booking.clientLocation || '');
-      const zoneOption = isSarnenLocation
-        ? 'Zone A: Sarnen (OW) — Werktags ab 17:00'
-        : 'Zone B: Ennetmoos & Umgebung (NW) — Werktags ab 17:30';
+    function renderSubmitErrorBox() {
+      const box = document.getElementById('submitErrorBox');
+      if (!box) return;
+      box.innerHTML = `${escapeHTML(t('submitErrorBefore'))}<button type="button" onclick="toggleImpressumModal(true)" class="submit-error-link">${escapeHTML(t('impressumBtn'))}</button>${escapeHTML(t('submitErrorAfter'))}`;
+      box.classList.remove('hidden');
+      state.submitErrorVisible = true;
+    }
 
-      const searchText = `${booking.petDetailsDE || booking.petDetails} ${booking.careNotes}`;
-      const serviceChecks = new Set();
-
-      if (
-        booking.service.id === 'group_b' ||
-        /(pferd|pony|esel|schaf|ziege|kuh|kühe|rind|stall|hof|horse|sheep|cow|cattle|cheval|mouton|vache|cavall|pecor|mucc)/i.test(searchText)
-      ) {
-        serviceChecks.add('Pferde betreuen / Stallarbeit');
+    function hideSubmitErrorBox() {
+      const box = document.getElementById('submitErrorBox');
+      if (box) {
+        box.classList.add('hidden');
+        box.innerHTML = '';
       }
+      state.submitErrorVisible = false;
+    }
 
-      if (booking.service.id === 'overnight') {
-        serviceChecks.add('Hausbesuch / Hauskontrolle');
-        serviceChecks.add('Hunde füttern');
-      } else if (booking.service.id === 'group_a') {
-        serviceChecks.add('Hausbesuch / Hauskontrolle');
-        if (!booking.noPets && /(katz|kater|büsi|miez|cat|kitten|chat|gatt)/i.test(searchText)) {
-          serviceChecks.add('Katzen füttern');
-        }
-        if (!booking.noPets && /(hund|welpe|gassi|dog|puppy|chien|can[ei])/i.test(searchText)) {
-          serviceChecks.add('Hunde füttern');
-        }
+    function setSubmittingUI(isSubmitting) {
+      state.isSubmitting = isSubmitting;
+      const submitBtn = document.getElementById('submitBookingBtn');
+      const backBtn = document.getElementById('step3BackBtn');
+      if (submitBtn) {
+        submitBtn.disabled = isSubmitting;
+        submitBtn.textContent = isSubmitting ? t('sendingBtn') : t('ctaStep3');
       }
-
-      if (/(pflanz|giess|garten|blumen|gewächshaus|plant|water|garden|arros|jardin|piant|giardin)/i.test(searchText)) {
-        serviceChecks.add('Pflanzen giessen');
+      if (backBtn) {
+        backBtn.disabled = isSubmitting;
       }
+      updateBottomBarAndDossier();
+    }
 
-      if (serviceChecks.size === 0) {
-        serviceChecks.add('Hausbesuch / Hauskontrolle');
-      }
+    function buildWeb3FormsPayload(booking) {
+      const serviceNameDE = I18N.de.services[booking.service.id].name;
+      const zoneNameDE = I18N.de.zones[booking.zone.id].name;
+      const periodDisplay = formatPeriodDisplay(booking.dateStr, booking.endDateStr);
+      const rateDE = booking.isOvernight
+        ? I18N.de.overnightRateLabel
+        : getServiceRateDetailTextDE(booking.service);
 
-      const hasMultiOrOvernight =
-        booking.service.id === 'overnight' ||
-        booking.visitDays > 1 ||
-        booking.endDateStr > booking.dateStr;
-
-      const careTypeOption = hasMultiOrOvernight
-        ? 'Übernachtung / Mehrtägige Betreuung'
-        : 'Einzelbesuch / Kurzbetreuung';
-
-      const [startYear, startMonth, startDay] = booking.dateStr.split('-');
-      const fallbackClock = '09:00';
-      const [startHour, startMinute] = fallbackClock.split(':');
-
-      let endParts = null;
-      if (hasMultiOrOvernight) {
-        let effectiveEndISO = booking.endDateStr || booking.dateStr;
-        if (booking.service.id === 'overnight' && effectiveEndISO === booking.dateStr) {
-          const nextMorning = parseISODate(booking.dateStr);
-          nextMorning.setDate(nextMorning.getDate() + 1);
-          effectiveEndISO = toISODate(nextMorning);
-        }
-        const [ey, em, ed] = effectiveEndISO.split('-');
-        endParts = { year: ey, month: em, day: ed, iso: effectiveEndISO };
-      }
-
-      const deService = I18N.de.services[booking.service.id] || getServiceText(booking.service.id);
-      const deZone = I18N.de.zones[booking.zone.id] || getZoneText(booking.zone.id);
-      const periodText = formatPeriodDisplay(booking.dateStr, booking.endDateStr);
-      const deRate = getServiceRateDetailTextDE(booking.service);
-      const deTravelRate = getZoneRateTextDE(booking.zone);
-      const dePets = booking.noPets ? I18N.de.noPetsLabel : (booking.petDetailsDE || booking.petDetails);
-
-      const noteLines = [
-        `[${booking.id} · Gesamtpreis nach persönlicher Absprache]`,
-        `Leistung: ${deService.name} (${deRate})`,
-        `Zeitraum: ${periodText}`
-      ];
-      if (!booking.isOvernight && booking.frequencyId) {
-        noteLines.push(`Häufigkeit: ${getFrequencyLabelDE(booking.frequencyId)}`);
-      }
-      noteLines.push(
-        `Anfahrt: ${deZone.name} (${deTravelRate})`,
-        `PLZ & Ort: ${booking.clientLocation}`,
-        `Tierart(en) & Anzahl: ${dePets}`,
-        `Aufgaben & Ablauf: ${booking.careNotes}`
-      );
-      const structuredNotes = noteLines.join('\n');
-
-      return {
-        zoneOption,
-        serviceChecks: Array.from(serviceChecks),
-        careTypeOption,
-        startYear,
-        startMonth,
-        startDay,
-        startHour,
-        startMinute,
-        fallbackClock,
-        endParts,
-        structuredNotes
+      const payload = {
+        access_key: WEB3FORMS_ACCESS_KEY,
+        subject: `Neue Anfrage Hütedienst Gabriel – ${booking.clientName} (${serviceNameDE})`,
+        from_name: 'Hütedienst Gabriel Website',
+        name: booking.clientName,
+        botcheck: booking.botcheck
       };
-    }
 
-    function buildGoogleFormResponseParams(booking) {
-      const mapped = mapBookingToGoogleForm(booking);
-      const params = new URLSearchParams();
-
-      params.append(GOOGLE_FORM_FIELDS.zone, mapped.zoneOption);
-      mapped.serviceChecks.forEach(item => {
-        params.append(GOOGLE_FORM_FIELDS.services, item);
-      });
-      params.append(GOOGLE_FORM_FIELDS.careType, mapped.careTypeOption);
-
-      params.append(`${GOOGLE_FORM_FIELDS.startDate}_year`, mapped.startYear);
-      params.append(`${GOOGLE_FORM_FIELDS.startDate}_month`, mapped.startMonth);
-      params.append(`${GOOGLE_FORM_FIELDS.startDate}_day`, mapped.startDay);
-
-      params.append(`${GOOGLE_FORM_FIELDS.startTime}_hour`, mapped.startHour);
-      params.append(`${GOOGLE_FORM_FIELDS.startTime}_minute`, mapped.startMinute);
-
-      if (mapped.endParts) {
-        params.append(`${GOOGLE_FORM_FIELDS.endDate}_year`, mapped.endParts.year);
-        params.append(`${GOOGLE_FORM_FIELDS.endDate}_month`, mapped.endParts.month);
-        params.append(`${GOOGLE_FORM_FIELDS.endDate}_day`, mapped.endParts.day);
+      if (booking.clientEmail) {
+        payload.email = booking.clientEmail;
       }
 
-      params.append(GOOGLE_FORM_FIELDS.name, booking.clientName);
-      params.append(GOOGLE_FORM_FIELDS.email, booking.clientEmail);
-      params.append(GOOGLE_FORM_FIELDS.phone, booking.clientPhone);
-      params.append(GOOGLE_FORM_FIELDS.notes, mapped.structuredNotes);
-
-      params.append(`${GOOGLE_FORM_FIELDS.zone}_sentinel`, '');
-      params.append(`${GOOGLE_FORM_FIELDS.services}_sentinel`, '');
-      params.append(`${GOOGLE_FORM_FIELDS.careType}_sentinel`, '');
-      params.append('fvv', '1');
-      params.append('pageHistory', '0');
-
-      return params;
-    }
-
-    function buildPrefilledGoogleFormURL(booking) {
-      const mapped = mapBookingToGoogleForm(booking);
-      const params = new URLSearchParams();
-      params.set('usp', 'pp_url');
-      params.set(GOOGLE_FORM_FIELDS.zone, mapped.zoneOption);
-      mapped.serviceChecks.forEach(item => {
-        params.append(GOOGLE_FORM_FIELDS.services, item);
-      });
-      params.set(GOOGLE_FORM_FIELDS.careType, mapped.careTypeOption);
-      params.set(GOOGLE_FORM_FIELDS.startDate, booking.dateStr);
-      params.set(GOOGLE_FORM_FIELDS.startTime, mapped.fallbackClock);
-      if (mapped.endParts) {
-        params.set(GOOGLE_FORM_FIELDS.endDate, mapped.endParts.iso);
+      payload['Leistung'] = serviceNameDE;
+      payload['Ansatz'] = rateDE;
+      payload['Zeitraum'] = periodDisplay;
+      if (!booking.isOvernight && booking.frequencyId) {
+        payload['Häufigkeit / Wie oft'] = getFrequencyLabelDE(booking.frequencyId);
       }
-      params.set(GOOGLE_FORM_FIELDS.name, booking.clientName);
-      params.set(GOOGLE_FORM_FIELDS.email, booking.clientEmail);
-      params.set(GOOGLE_FORM_FIELDS.phone, booking.clientPhone);
-      params.set(GOOGLE_FORM_FIELDS.notes, mapped.structuredNotes);
-      return `${GOOGLE_FORM_VIEW_URL}?${params.toString()}`;
+      payload['Anfahrtszone'] = `${zoneNameDE} (${getZoneRateTextDE(booking.zone)})`;
+      payload['Telefon'] = booking.clientPhone;
+      payload['PLZ & Ort'] = booking.clientLocation;
+      payload['Tierart(en) & Anzahl'] = booking.petDetailsDE;
+      payload['Aufgaben & Ablauf'] = booking.careNotes;
+      payload['Website-Sprache'] = state.lang.toUpperCase();
+
+      return payload;
     }
 
-    function resolveGoogleFormEndpoint() {
-      try {
-        const host = window.location.hostname;
-        if (host === 'localhost' || host === '127.0.0.1') {
-          const override = new URLSearchParams(window.location.search).get('gform_endpoint');
-          if (override) return override;
-        }
-      } catch (e) {}
-      return GOOGLE_FORM_RESPONSE_URL;
-    }
+    async function submitBooking() {
+      if (state.isSubmitting) return;
 
-    function updateGoogleFormBanner(booking = state.lastBooking) {
-      const banner = document.getElementById('gformSyncBanner');
-      if (!banner || !booking) return;
-
-      const status = booking.gformStatus || 'pending';
-      if (status === 'sent') {
-        banner.className = 'p-3.5 rounded-lg border border-pine/30 bg-pineSoft/65 text-xs sm:text-sm flex flex-wrap items-center justify-between gap-2.5';
-        banner.innerHTML = `
-          <div class="flex items-center gap-2.5 text-pine font-semibold">
-            <span class="w-5 h-5 rounded-full bg-pine text-white flex items-center justify-center flex-shrink-0">${CHECK_SVG}</span>
-            <span>${t('gformSent')}</span>
-          </div>
-        `;
-      } else if (status === 'sending') {
-        banner.className = 'p-3.5 rounded-lg border border-stoneRule bg-ground text-xs sm:text-sm flex flex-wrap items-center justify-between gap-2.5';
-        banner.innerHTML = `
-          <div class="flex items-center gap-2.5 text-timber font-semibold">
-            <span class="w-4 h-4 rounded-full border-2 border-pine border-t-transparent animate-spin flex-shrink-0"></span>
-            <span>${t('gformSending')}</span>
-          </div>
-        `;
-      } else if (status === 'error') {
-        banner.className = 'p-3.5 rounded-lg border border-russet/40 bg-russetSoft/75 text-xs sm:text-sm flex flex-wrap items-center justify-between gap-2.5';
-        banner.innerHTML = `
-          <span class="text-russet font-semibold">${t('gformError')}</span>
-          <button type="button" onclick="triggerGoogleFormConnector(state.lastBooking, true)" class="px-2.5 py-1 rounded-md bg-sheet border border-russet/40 text-russet font-bold text-xs hover:bg-russetSoft transition">${t('gformRetryBtn')}</button>
-        `;
-      } else {
-        banner.className = 'p-3.5 rounded-lg border border-ochre/35 bg-ochreSoft/60 text-xs sm:text-sm flex flex-wrap items-center justify-between gap-2.5';
-        banner.innerHTML = `
-          <span class="text-timber font-medium">${t('gformPending')}</span>
-        `;
-      }
-    }
-
-    function triggerGoogleFormConnector(booking, force = false) {
-      if (!booking) return Promise.resolve(false);
-      if (!force && (booking.gformStatus === 'sending' || booking.gformStatus === 'sent')) {
-        return Promise.resolve(true);
-      }
-
-      booking.gformStatus = 'sending';
-      updateGoogleFormBanner(booking);
-
-      const endpoint = resolveGoogleFormEndpoint();
-      const bodyStr = buildGoogleFormResponseParams(booking).toString();
-
-      return fetch(endpoint, {
-        method: 'POST',
-        mode: 'no-cors',
-        keepalive: true,
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'
-        },
-        body: bodyStr
-      }).then(() => {
-        booking.gformStatus = 'sent';
-        updateGoogleFormBanner(booking);
-        return true;
-      }).catch(() => {
-        try {
-          if (navigator.sendBeacon) {
-            const blob = new Blob([bodyStr], { type: 'application/x-www-form-urlencoded;charset=UTF-8' });
-            if (navigator.sendBeacon(endpoint, blob)) {
-              booking.gformStatus = 'sent';
-              updateGoogleFormBanner(booking);
-              return true;
-            }
-          }
-        } catch (e) {}
-        booking.gformStatus = 'error';
-        updateGoogleFormBanner(booking);
-        return false;
-      });
-    }
-
-    function handleMailtoOpen() {
-      if (state.lastBooking) {
-        triggerGoogleFormConnector(state.lastBooking);
-      }
-    }
-
-    // =========================================================================
-    // STEP 4: BOOKING SUBMISSION, WHATSAPP, .ICS & GOOGLE CALENDAR
-    // =========================================================================
-    function submitBooking() {
       const service = getSelectedService();
       const zone = getSelectedZone();
       const stats = getRangeStats();
@@ -3703,6 +3336,7 @@
       const rawPets = document.getElementById('petDetails').value.trim();
       const petValue = noPetsChecked ? t('noPetsLabel') : rawPets;
       const petValueDE = noPetsChecked ? I18N.de.noPetsLabel : rawPets;
+      const botcheckEl = document.getElementById('botcheck');
 
       const booking = {
         id: `HG-${Math.floor(1000 + Math.random() * 9000)}`,
@@ -3715,7 +3349,6 @@
         skippedDates: stats.skippedDates,
         dateStr: stats.startISO,
         endDateStr: stats.endISO,
-        gformStatus: 'pending',
         clientName: document.getElementById('clientName').value.trim(),
         clientPhone: document.getElementById('clientPhone').value.trim(),
         clientEmail: document.getElementById('clientEmail').value.trim(),
@@ -3723,41 +3356,63 @@
         noPets: noPetsChecked,
         petDetails: petValue,
         petDetailsDE: petValueDE,
-        careNotes: document.getElementById('careNotes').value.trim()
+        careNotes: document.getElementById('careNotes').value.trim(),
+        botcheck: Boolean(botcheckEl && botcheckEl.checked)
       };
 
-      state.lastBooking = booking;
+      const payload = buildWeb3FormsPayload(booking);
 
-      const sCopy = getServiceText(booking.service.id);
-      const periodDisplay = formatPeriodDisplay(booking.dateStr, booking.endDateStr);
-      const freqPart = !booking.isOvernight && booking.frequencyId
-        ? ` · ${getFrequencyLabel(booking.frequencyId)}`
-        : '';
+      hideSubmitErrorBox();
+      setSubmittingUI(true);
 
-      state.pendingRequests.unshift({
-        id: booking.id,
-        client: `${booking.clientName}, ${booking.clientLocation}`,
-        service: sCopy.name,
-        dateTime: `${periodDisplay}${freqPart}`,
-        rateSummary: getServiceRateShortText(booking.service),
-        status: 'pending'
-      });
       try {
-        localStorage.setItem('hg_requests', JSON.stringify(state.pendingRequests.slice(0, 30)));
-      } catch (e) {}
+        const response = await fetch(WEB3FORMS_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
 
-      const mailtoUrl = renderConfirmation(booking);
-      goToStep(4);
+        let data = null;
+        try {
+          data = await response.json();
+        } catch (parseErr) {
+          data = null;
+        }
 
-      if (state.autoOpenMailto) {
-        triggerGoogleFormConnector(booking);
-        showToast(t('toastMailto'));
-        setTimeout(() => {
-          window.location.href = mailtoUrl;
-        }, 250);
-      } else {
-        updateGoogleFormBanner(booking);
-        showToast(t('toastSubmitted'));
+        if (response.ok && data && data.success === true) {
+          state.lastBooking = booking;
+
+          const sCopy = getServiceText(booking.service.id);
+          const periodDisplay = formatPeriodDisplay(booking.dateStr, booking.endDateStr);
+          const freqPart = !booking.isOvernight && booking.frequencyId
+            ? ` · ${getFrequencyLabel(booking.frequencyId)}`
+            : '';
+
+          state.pendingRequests.unshift({
+            id: booking.id,
+            client: `${booking.clientName}, ${booking.clientLocation}`,
+            service: sCopy.name,
+            dateTime: `${periodDisplay}${freqPart}`,
+            rateSummary: getServiceRateShortText(booking.service),
+            status: 'pending'
+          });
+          try {
+            localStorage.setItem('hg_requests', JSON.stringify(state.pendingRequests.slice(0, 30)));
+          } catch (e) {}
+
+          renderConfirmation(booking);
+          renderAdminPanel();
+          goToStep(4);
+        } else {
+          renderSubmitErrorBox();
+        }
+      } catch (err) {
+        renderSubmitErrorBox();
+      } finally {
+        setSubmittingUI(false);
       }
     }
 
@@ -3765,298 +3420,50 @@
       const sCopy = getServiceText(booking.service.id);
       const zCopy = getZoneText(booking.zone.id);
       const periodFormatted = formatPeriodDisplay(booking.dateStr, booking.endDateStr);
-      const freqRowHtml = !booking.isOvernight && booking.frequencyId
-        ? `
-        <div class="flex justify-between gap-3">
-          <span class="text-slateMoss">${t('receiptFrequency')}</span>
-          <span class="font-semibold text-timber text-right">${escapeHTML(getFrequencyLabel(booking.frequencyId))}</span>
-        </div>`
-        : '';
       const travelSummary = `${zCopy.name} · ${getZoneRateText(booking.zone)}`;
       const rateSummary = getServiceRateDetailText(booking.service);
       const petDisplay = booking.noPets ? t('noPetsLabel') : booking.petDetails;
-      const notesHtml = escapeHTML(booking.careNotes).replace(/\r?\n/g, '<br>');
 
-      document.getElementById('confirmationCard').innerHTML = `
-        <div class="flex items-center justify-between border-b border-stoneRule pb-2">
-          <span class="text-xs font-semibold text-slateMoss">${t('receiptRef')}</span>
-          <span class="font-bold text-timber">${escapeHTML(booking.id)}</span>
-        </div>
-        <div class="flex justify-between gap-3">
-          <span class="text-slateMoss">${t('receiptService')}</span>
-          <span class="font-semibold text-timber text-right">${escapeHTML(sCopy.name)}</span>
-        </div>
-        <div class="flex justify-between gap-3">
-          <span class="text-slateMoss">${t('receiptPeriod')}</span>
-          <span class="font-semibold text-timber text-right">${escapeHTML(periodFormatted)}</span>
-        </div>
-        ${freqRowHtml}
-        <div class="flex justify-between gap-3">
-          <span class="text-slateMoss">${t('receiptTravel')}</span>
-          <span class="font-medium text-timber text-right">${escapeHTML(travelSummary)}</span>
-        </div>
-        <div class="flex justify-between gap-3">
-          <span class="text-slateMoss">${t('receiptRate')}</span>
-          <span class="font-medium text-timber text-right">${escapeHTML(rateSummary)}</span>
-        </div>
-        <div class="flex justify-between gap-3">
-          <span class="text-slateMoss">${t('receiptLocation')}</span>
-          <span class="font-medium text-timber text-right">${escapeHTML(booking.clientLocation)}</span>
-        </div>
-        <div class="flex justify-between gap-3">
-          <span class="text-slateMoss">${t('receiptContact')}</span>
-          <span class="font-medium text-timber text-right">${escapeHTML(booking.clientName)} (${escapeHTML(booking.clientPhone)})</span>
-        </div>
-        <div class="flex justify-between gap-3">
-          <span class="text-slateMoss">${t('receiptPets')}</span>
-          <span class="font-medium text-timber text-right">${escapeHTML(petDisplay)}</span>
-        </div>
-        <div class="border-t border-stoneRule/70 pt-2.5 space-y-1">
-          <div class="text-slateMoss text-xs font-semibold">${t('receiptNotes')}</div>
-          <div class="font-medium text-timber leading-relaxed">${notesHtml}</div>
-        </div>
-        <div class="border-t border-stoneRule pt-2.5 text-xs sm:text-sm font-semibold text-pine">
-          ${t('dossierPriceByArrangement')}
-        </div>
-      `;
-
-      document.getElementById('googleCalLink').href = buildGoogleCalendarURL(booking);
-      const gformLink = document.getElementById('googleFormFallbackLink');
-      if (gformLink) gformLink.href = buildPrefilledGoogleFormURL(booking);
-      const waLink = document.getElementById('whatsappLink');
-      if (waLink) waLink.href = buildWhatsAppURL(booking);
-      updateGoogleFormBanner(booking);
-      return updateMailtoControls(booking);
-    }
-
-    function buildSummaryPlainText(booking) {
-      const sCopy = getServiceText(booking.service.id);
-      const zCopy = getZoneText(booking.zone.id);
-      const m = dict().mail;
-      const periodLine = formatPeriodDisplay(booking.dateStr, booking.endDateStr);
-      const travelSummary = `${zCopy.name} (${getZoneRateText(booking.zone)})`;
-      const rateSummary = getServiceRateDetailText(booking.service);
-      const petDisplay = booking.noPets ? t('noPetsLabel') : booking.petDetails;
-
-      const lines = [
-        `HÜTEDIENST GABRIEL (${booking.id})`,
-        `• ${m.category}: ${sCopy.name}`,
-        `• ${m.rate}: ${rateSummary}`,
-        `• ${m.period}: ${periodLine}`
+      const rows = [
+        { label: t('receiptService'), value: sCopy.name },
+        { label: t('receiptRate'), value: rateSummary },
+        { label: t('receiptPeriod'), value: periodFormatted }
       ];
       if (!booking.isOvernight && booking.frequencyId) {
-        lines.push(`• ${m.frequency}: ${getFrequencyLabel(booking.frequencyId)}`);
+        rows.push({ label: t('receiptFrequency'), value: getFrequencyLabel(booking.frequencyId) });
       }
-      lines.push(
-        `• ${m.zone}: ${travelSummary}`,
-        `• ${m.name}: ${booking.clientName}`,
-        `• ${m.phone}: ${booking.clientPhone} | ${m.email}: ${booking.clientEmail}`,
-        `• ${m.location}: ${booking.clientLocation}`,
-        `• ${m.pets}: ${petDisplay}`,
-        `• ${m.notes}: ${booking.careNotes}`,
-        `• ${t('dossierPriceByArrangement')}`
+      rows.push(
+        { label: t('receiptTravel'), value: travelSummary },
+        { label: t('receiptName'), value: booking.clientName },
+        { label: t('receiptPhone'), value: booking.clientPhone }
       );
-      return lines.join('\n');
-    }
-
-    function buildWhatsAppURL(booking) {
-      const m = dict().mail;
-      const msg = `${m.greeting}\n\n${m.intro}\n\n${buildSummaryPlainText(booking)}`;
-      const cleanDigits = (state.hostWhatsapp || '').replace(/[^\d]/g, '');
-      return cleanDigits.length >= 9
-        ? `https://wa.me/${cleanDigits}?text=${encodeURIComponent(msg)}`
-        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
-    }
-
-    function buildMailtoURL(booking) {
-      const m = dict().mail;
-      const sCopy = getServiceText(booking.service.id);
-      const zCopy = getZoneText(booking.zone.id);
-      const periodDisplay = formatPeriodDisplay(booking.dateStr, booking.endDateStr);
-      const travelSummary = `${zCopy.name} (${getZoneRateText(booking.zone)})`;
-      const rateSummary = getServiceRateDetailText(booking.service);
-      const petDisplay = booking.noPets ? t('noPetsLabel') : booking.petDetails;
-
-      const subject = m.subject
-        .replace('{service}', sCopy.name)
-        .replace('{range}', periodDisplay)
-        .replace('{client}', booking.clientName);
-
-      const bookingLines = [
-        m.greeting,
-        '',
-        m.intro,
-        '',
-        m.secBooking.replace('{id}', booking.id),
-        `${m.category}: ${sCopy.name}`,
-        `${m.rate}: ${rateSummary}`,
-        `${m.period}: ${periodDisplay}`
-      ];
-      if (!booking.isOvernight && booking.frequencyId) {
-        bookingLines.push(`${m.frequency}: ${getFrequencyLabel(booking.frequencyId)}`);
+      if (booking.clientEmail) {
+        rows.push({ label: t('receiptEmail'), value: booking.clientEmail });
       }
-      bookingLines.push(
-        `${m.zone}: ${travelSummary}`,
-        `${t('dossierPriceByArrangement')}`,
-        '',
-        m.secClient,
-        `${m.name}: ${booking.clientName}`,
-        `${m.phone}: ${booking.clientPhone}`,
-        `${m.email}: ${booking.clientEmail}`,
-        `${m.location}: ${booking.clientLocation}`,
-        '',
-        m.secNotes,
-        `${m.pets}: ${petDisplay}`,
-        `${m.notes}: ${booking.careNotes}`,
-        '',
-        m.icsNote,
-        '',
-        m.closing,
-        booking.clientName
+      rows.push(
+        { label: t('receiptLocation'), value: booking.clientLocation },
+        { label: t('receiptPets'), value: petDisplay }
       );
 
-      const recipient = encodeURIComponent(state.hostEmail || DEFAULT_HOST_EMAIL);
-      return `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bookingLines.join('\n'))}`;
-    }
-
-    function updateMailtoControls(booking) {
-      const mailtoUrl = buildMailtoURL(booking);
-      const linkEl = document.getElementById('mailtoLink');
-      if (linkEl) linkEl.href = mailtoUrl;
-      const waEl = document.getElementById('whatsappLink');
-      if (waEl) waEl.href = buildWhatsAppURL(booking);
-      const hintEl = document.getElementById('mailtoRecipientHint');
-      if (hintEl) hintEl.innerHTML = t('mailtoHint', { email: state.hostEmail });
-      return mailtoUrl;
-    }
-
-    function formatICSDate(dt) {
-      const pad = n => String(n).padStart(2, '0');
-      return `${dt.getFullYear()}${pad(dt.getMonth() + 1)}${pad(dt.getDate())}T${pad(dt.getHours())}${pad(dt.getMinutes())}00`;
-    }
-
-    function formatICSDateOnly(dt) {
-      const pad = n => String(n).padStart(2, '0');
-      return `${dt.getFullYear()}${pad(dt.getMonth() + 1)}${pad(dt.getDate())}`;
-    }
-
-    function getAllDayEventBounds(booking) {
-      const start = parseISODate(booking.dateStr);
-      const endInclusive = parseISODate(booking.endDateStr || booking.dateStr);
-      const endExclusive = new Date(endInclusive.getFullYear(), endInclusive.getMonth(), endInclusive.getDate() + 1);
-      const nextDay = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 1);
-      return { start, endExclusive, nextDay };
-    }
-
-    function buildGoogleCalendarURL(booking) {
-      const { start, endExclusive } = getAllDayEventBounds(booking);
-      const sCopy = getServiceText(booking.service.id);
-      const zCopy = getZoneText(booking.zone.id);
-      const m = dict().mail;
-      const petDisplay = booking.noPets ? t('noPetsLabel') : booking.petDetails;
-      const title = encodeURIComponent(`Hütedienst Gabriel: ${sCopy.name}`);
-      const detailLines = [
-        `${t('receiptRef')}: ${booking.id}`,
-        `${m.category}: ${sCopy.name}`
-      ];
-      if (!booking.isOvernight && booking.frequencyId) {
-        detailLines.push(`${m.frequency}: ${getFrequencyLabel(booking.frequencyId)}`);
+      const card = document.getElementById('confirmationCard');
+      if (card) {
+        card.innerHTML =
+          rows.map(r => `
+            <div class="confirm-row">
+              <span class="text-slateMoss flex-shrink-0">${escapeHTML(r.label)}</span>
+              <span class="confirm-row-val">${escapeHTML(r.value)}</span>
+            </div>
+          `).join('') +
+          `
+            <div class="pt-3 border-t border-stoneRule/80 space-y-1">
+              <div class="text-slateMoss">${escapeHTML(t('receiptNotes'))}</div>
+              <div class="font-medium text-timber leading-relaxed">${escapeHTML(booking.careNotes)}</div>
+            </div>
+            <div class="pt-3 border-t border-stoneRule/80 font-semibold text-pine">
+              ${escapeHTML(t('dossierPriceByArrangement'))}
+            </div>
+          `;
       }
-      detailLines.push(
-        `${m.zone}: ${zCopy.name} (${getZoneRateText(booking.zone)})`,
-        `${m.name}: ${booking.clientName} (${booking.clientPhone})`,
-        `${m.location}: ${booking.clientLocation}`,
-        `${m.pets}: ${petDisplay}`,
-        `${m.notes}: ${booking.careNotes}`,
-        t('dossierPriceByArrangement')
-      );
-      const details = encodeURIComponent(detailLines.join('\n'));
-      const location = encodeURIComponent(booking.clientLocation);
-      return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${formatICSDateOnly(start)}/${formatICSDateOnly(endExclusive)}&details=${details}&location=${location}`;
-    }
-
-    function buildICSContent(b) {
-      const { start, endExclusive, nextDay } = getAllDayEventBounds(b);
-      const sCopy = getServiceText(b.service.id);
-      const zCopy = getZoneText(b.zone.id);
-      const m = dict().mail;
-      const petDisplay = b.noPets ? t('noPetsLabel') : b.petDetails;
-      const skipped = Array.isArray(b.skippedDates) ? b.skippedDates : [];
-      const calSpan = b.calendarDays || b.visitDays;
-
-      let dateLines = '';
-      if (skipped.length > 0 && calSpan > 1) {
-        const exdateLines = skipped.map(iso => {
-          return `EXDATE;VALUE=DATE:${formatICSDateOnly(parseISODate(iso))}\r\n`;
-        }).join('');
-        dateLines =
-          `DTSTART;VALUE=DATE:${formatICSDateOnly(start)}\r\n` +
-          `DTEND;VALUE=DATE:${formatICSDateOnly(nextDay)}\r\n` +
-          `RRULE:FREQ=DAILY;COUNT=${calSpan}\r\n` +
-          exdateLines;
-      } else {
-        dateLines =
-          `DTSTART;VALUE=DATE:${formatICSDateOnly(start)}\r\n` +
-          `DTEND;VALUE=DATE:${formatICSDateOnly(endExclusive)}\r\n`;
-      }
-
-      const descLines = [
-        `${t('receiptRef')}: ${b.id}`,
-        `${m.category}: ${sCopy.name}`,
-        `${m.rate}: ${getServiceRateDetailText(b.service)}`
-      ];
-      if (!b.isOvernight && b.frequencyId) {
-        descLines.push(`${m.frequency}: ${getFrequencyLabel(b.frequencyId)}`);
-      }
-      descLines.push(
-        `${m.zone}: ${zCopy.name} (${getZoneRateText(b.zone)})`,
-        `${m.name}: ${b.clientName} (${b.clientPhone}, ${b.clientEmail})`,
-        `${m.location}: ${b.clientLocation}`,
-        `${m.pets}: ${petDisplay}`,
-        `${m.notes}: ${b.careNotes}`,
-        t('dossierPriceByArrangement')
-      );
-      const desc = escapeICSValue(descLines.join('\n'));
-
-      return (
-        'BEGIN:VCALENDAR\r\n' +
-        'VERSION:2.0\r\n' +
-        'PRODID:-//Huetedienst Gabriel//CH//DE\r\n' +
-        'CALSCALE:GREGORIAN\r\n' +
-        'BEGIN:VEVENT\r\n' +
-        `UID:${b.id}@huetedienst-gabriel.ch\r\n` +
-        `DTSTAMP:${formatICSDate(new Date())}\r\n` +
-        dateLines +
-        `SUMMARY:${escapeICSValue(`Hütedienst Gabriel – ${sCopy.name}`)}\r\n` +
-        `LOCATION:${escapeICSValue(b.clientLocation)}\r\n` +
-        `DESCRIPTION:${desc}\r\n` +
-        'END:VEVENT\r\n' +
-        'END:VCALENDAR'
-      );
-    }
-
-    function downloadICS() {
-      const b = state.lastBooking;
-      if (!b) return;
-      const icsContent = buildICSContent(b);
-      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
-      link.download = `Huetedienst-Gabriel-${b.id}.ics`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      showToast(t('toastIcs'));
-    }
-
-    function copyBookingSummary() {
-      const b = state.lastBooking;
-      if (!b) return;
-      copyToClipboard(buildSummaryPlainText(b));
-      document.getElementById('copyBtnText').textContent = t('copiedBtn');
-      setTimeout(() => {
-        document.getElementById('copyBtnText').textContent = t('copyBtn');
-      }, 2500);
     }
 
     function resetBooking() {
@@ -4065,6 +3472,14 @@
       state.rangeStep = 'pick_start';
       state.hoverDateStr = '';
       state.maxReachedStep = 1;
+      state.lastBooking = null;
+      state.noPets = false;
+      hideSubmitErrorBox();
+
+      const form = document.getElementById('bookingForm');
+      if (form) form.reset();
+      toggleNoPetsMode();
+
       syncVisitDaysFromRange();
       goToStep(1);
     }
@@ -4072,6 +3487,14 @@
     // =========================================================================
     // ABOUT, IMPRESSUM & HOST ADMIN MODALS
     // =========================================================================
+    function syncBodyScrollLock() {
+      const anyModalOpen = ['aboutModal', 'impressumModal', 'hostModal'].some(id => {
+        const el = document.getElementById(id);
+        return el && !el.classList.contains('hidden');
+      });
+      document.body.style.overflow = anyModalOpen ? 'hidden' : '';
+    }
+
     function toggleAboutModal(open) {
       const modal = document.getElementById('aboutModal');
       if (!modal) return;
@@ -4079,7 +3502,7 @@
       if (open) {
         if (isCurrentlyOpen) return;
         modal.classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
+        syncBodyScrollLock();
         const bodyEl = modal.querySelector('.about-modal-body');
         if (bodyEl) bodyEl.scrollTop = 0;
         const closeX = document.getElementById('aboutModalCloseX');
@@ -4087,18 +3510,38 @@
       } else {
         if (!isCurrentlyOpen) return;
         modal.classList.add('hidden');
-        document.body.style.overflow = '';
+        syncBodyScrollLock();
         const trigger = document.getElementById('aboutTriggerBtn');
         if (trigger) trigger.focus();
       }
     }
 
     function toggleImpressumModal(open) {
-      document.getElementById('impressumModal').classList.toggle('hidden', !open);
+      const modal = document.getElementById('impressumModal');
+      if (!modal) return;
+      const isCurrentlyOpen = !modal.classList.contains('hidden');
+      if (open) {
+        if (isCurrentlyOpen) return;
+        modal.classList.remove('hidden');
+        syncBodyScrollLock();
+        const bodyEl = modal.querySelector('.about-modal-body');
+        if (bodyEl) bodyEl.scrollTop = 0;
+        const closeX = document.getElementById('impressumModalCloseX');
+        if (closeX) closeX.focus();
+      } else {
+        if (!isCurrentlyOpen) return;
+        modal.classList.add('hidden');
+        syncBodyScrollLock();
+        const trigger = document.getElementById('impressumTriggerBtn');
+        if (trigger) trigger.focus();
+      }
     }
 
     function toggleHostModal(open) {
-      document.getElementById('hostModal').classList.toggle('hidden', !open);
+      const modal = document.getElementById('hostModal');
+      if (!modal) return;
+      modal.classList.toggle('hidden', !open);
+      syncBodyScrollLock();
       if (open) renderAdminPanel();
     }
 
@@ -4112,10 +3555,9 @@
         localStorage.setItem('hg_blocked_weekdays', JSON.stringify(state.blockedWeekdays));
       } catch (e) {}
 
-      if (isDateBlocked(parseISODate(state.selectedDateStr), state.selectedDateStr)) {
-        const next = findFirstAvailableTomorrow();
-        state.selectedDateStr = toISODate(next);
-        if (state.endDateStr < state.selectedDateStr) state.endDateStr = state.selectedDateStr;
+      if (state.selectedDateStr && isDateBlocked(parseISODate(state.selectedDateStr), state.selectedDateStr)) {
+        state.selectedDateStr = '';
+        state.endDateStr = '';
       }
       syncVisitDaysFromRange();
       renderAdminPanel();
@@ -4139,20 +3581,23 @@
     function renderAdminPanel() {
       const orderedDays = [1, 2, 3, 4, 5, 6, 0];
       const toggles = document.getElementById('weekdayBlockToggles');
-      toggles.innerHTML = orderedDays.map(d => {
-        const blocked = state.blockedWeekdays.includes(d);
-        return `
-          <button type="button" onclick="toggleWeekdayBlock(${d})" class="py-2 rounded-lg border text-xs font-bold transition ${
-            blocked
-              ? 'bg-russetSoft border-russet text-russet line-through'
-              : 'bg-pineSoft border-pine/30 text-timber'
-          }">
-            ${dict().weekdays[d]}
-          </button>
-        `;
-      }).join('');
+      if (toggles) {
+        toggles.innerHTML = orderedDays.map(d => {
+          const blocked = state.blockedWeekdays.includes(d);
+          return `
+            <button type="button" onclick="toggleWeekdayBlock(${d})" class="py-2 rounded-lg border text-xs font-bold transition ${
+              blocked
+                ? 'bg-russetSoft border-russet text-russet line-through'
+                : 'bg-pineSoft border-pine/30 text-timber'
+            }">
+              ${dict().weekdays[d]}
+            </button>
+          `;
+        }).join('');
+      }
 
       const reqList = document.getElementById('adminRequestsList');
+      if (!reqList) return;
       if (state.pendingRequests.length === 0) {
         reqList.innerHTML = `
           <div class="p-3.5 rounded-lg bg-ground border border-stoneRule text-slateMoss text-center">
@@ -4178,52 +3623,6 @@
         `;
         }).join('');
       }
-    }
-
-    function copyAppsScript() {
-      const script = `function onFormSubmit(e) {
-  var cal = CalendarApp.getDefaultCalendar();
-  var r = e.namedValues || {};
-  var name = (r['Vor- und Nachname'] && r['Vor- und Nachname'][0]) || 'Kunde';
-  var leistungen = (r['Gewünschte Leistungen'] && r['Gewünschte Leistungen'][0]) || 'Hütedienst';
-  var datumStr = (r['Gewünschtes Datum (Start)'] && r['Gewünschtes Datum (Start)'][0]) || '';
-  var zeitStr = (r['Gewünschte Uhrzeit'] && r['Gewünschte Uhrzeit'][0]) || '09:00';
-  var start = new Date(datumStr + 'T' + zeitStr + ':00');
-  if (isNaN(start.getTime())) start = new Date();
-  var end = new Date(start.getTime() + 90 * 60000);
-  cal.createEvent('[ANFRAGE] ' + leistungen + ' – ' + name, start, end, {
-    description: JSON.stringify(r, null, 2)
-  });
-}`;
-      copyToClipboard(script);
-    }
-
-    function copyToClipboard(text) {
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(() => {
-          showToast(t('toastCopied'));
-        }).catch(() => {
-          fallbackCopy(text);
-        });
-        return;
-      }
-      fallbackCopy(text);
-    }
-
-    function fallbackCopy(text) {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        showToast(t('toastCopied'));
-      } catch (err) {
-        showToast(t('toastCopyFailed'));
-      }
-      document.body.removeChild(textarea);
     }
 
     function showToast(msg) {
