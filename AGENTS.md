@@ -48,8 +48,9 @@ Project memory and operating guidelines for AI agents and contributors working i
 ├── .github/workflows/pages.yml # Production (main) & PR Preview (/preview/) GitHub Pages workflow
 ├── readme.md                   # Repository README
 └── assets/
-    ├── logo.png                # Cropped transparent-background emblem (header, favicon, touch icon)
-    ├── og-image.jpg            # 1200x630 Open Graph preview image for WhatsApp & social links
+    ├── favicon-v2.png          # 192x192 brand monogram favicon
+    ├── apple-touch-icon-v2.png # 180x180 iOS touch icon
+    ├── og-preview-v2.png       # 1200x630 Open Graph / WhatsApp / Twitter preview image
     ├── service-gruppe-a.webp   # Illustration for Gruppe A (light care & walks)
     ├── service-gruppe-b.webp   # Illustration for Gruppe B (stable work & large animals)
     ├── service-overnight.webp  # Illustration for overnight care
@@ -83,7 +84,7 @@ Defined in `index.html` (*Swiss Alpine Buchungsblatt*):
 - **Host Admin Modal (`#hostModal`, gated via `?admin=1` or `#admin`):** Manages host email (`hg_host_email`), WhatsApp number (`hg_host_whatsapp`), auto-`mailto` + Google Form connector toggle (`hg_auto_mailto`), persisted weekly blocked weekdays (`hg_blocked_weekdays`, merged with `availability.json`), local request log (`hg_requests`), and Google Apps Script sync snippet.
 
 ### GitHub Pages Path Rules
-- Because the site is served under the `/gabriel/` subpath (`https://huetedienst.github.io/gabriel/`), always use **relative paths** for local assets (e.g., `assets/logo.png`, `availability.json`, never `/assets/logo.png`).
+- Because the site is served under the `/gabriel/` subpath (`https://huetedienst.github.io/gabriel/`), always use **relative paths** for local assets (e.g., `assets/favicon-v2.png`, `availability.json`, never `/assets/favicon-v2.png`).
 - Keep `og:url` and `og:image` pointing to absolute `https://huetedienst.github.io/gabriel/...` URLs.
 
 ## Verification Checklist Before Merging
