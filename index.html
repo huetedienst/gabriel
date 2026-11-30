@@ -719,7 +719,40 @@
       font-weight: 600;
       color: var(--timber);
     }
+    .cal-month-label {
+      white-space: nowrap;
+    }
+    .cal-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-width: 40px;
+      min-height: 40px;
+      padding: 0 8px;
+    }
+    .cal-nav-mobile-arrow {
+      font-size: 1.375rem;
+      line-height: 1;
+      font-weight: 500;
+    }
+    .cal-nav-desktop-only {
+      display: none;
+    }
     @media (min-width: 640px) {
+      .cal-nav-btn {
+        min-width: auto;
+        min-height: 36px;
+        padding: 6px 10px;
+      }
+      .cal-nav-mobile-arrow {
+        display: none;
+      }
+      .cal-nav-desktop-only {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
       .step3-submit-btn {
         flex: 0 0 auto;
       }
@@ -745,7 +778,6 @@
           <nav aria-label="Language" class="banner-lang-switch" role="radiogroup">
             <button type="button" role="radio" data-lang-btn="de" onclick="setLanguage('de')" aria-checked="true" class="lang-btn is-active">DE</button>
             <button type="button" role="radio" data-lang-btn="en" onclick="setLanguage('en')" aria-checked="false" class="lang-btn">EN</button>
-            <button type="button" role="radio" data-lang-btn="it" onclick="setLanguage('it')" aria-checked="false" class="lang-btn">IT</button>
           </nav>
         </div>
 
@@ -879,15 +911,21 @@
             <!-- Left: Full-Month Swiss Calendar with Connected Range Ribbon -->
             <div class="p-5 sm:p-6 bg-sheet" onmouseleave="clearRangeHover()">
               <div class="flex items-center justify-between gap-2 mb-4">
-                <span id="monthLabel" class="font-display font-bold text-lg text-timber">November 2026</span>
-                <div class="flex items-center gap-1.5">
-                  <button id="prevMonthBtn" type="button" onclick="shiftMonth(-1)" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-stoneRule hover:bg-tint disabled:opacity-35 disabled:cursor-not-allowed text-sm font-semibold text-timber transition">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-                    <span data-i18n="prevMonth">Vorheriger</span>
+                <span id="monthLabel" class="font-display font-bold text-lg text-timber cal-month-label">November 2026</span>
+                <div class="flex items-center gap-1.5 flex-shrink-0">
+                  <button id="prevMonthBtn" type="button" onclick="shiftMonth(-1)" aria-label="Vorheriger Monat" class="cal-nav-btn rounded-lg border border-stoneRule hover:bg-tint disabled:opacity-35 disabled:cursor-not-allowed text-sm font-semibold text-timber transition">
+                    <span class="cal-nav-mobile-arrow" aria-hidden="true">‹</span>
+                    <span class="cal-nav-desktop-only">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                      <span data-i18n="prevMonth">Vorheriger</span>
+                    </span>
                   </button>
-                  <button id="nextMonthBtn" type="button" onclick="shiftMonth(1)" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-stoneRule hover:bg-tint text-sm font-semibold text-timber transition">
-                    <span data-i18n="nextMonth">Nächster</span>
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                  <button id="nextMonthBtn" type="button" onclick="shiftMonth(1)" aria-label="Nächster Monat" class="cal-nav-btn rounded-lg border border-stoneRule hover:bg-tint text-sm font-semibold text-timber transition">
+                    <span class="cal-nav-mobile-arrow" aria-hidden="true">›</span>
+                    <span class="cal-nav-desktop-only">
+                      <span data-i18n="nextMonth">Nächster</span>
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </span>
                   </button>
                 </div>
               </div>
@@ -957,8 +995,8 @@
             <!-- Row 2: Email & PLZ/Ort -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label for="clientEmail" data-i18n="labelEmail" class="block text-sm font-bold text-timber mb-1.5">E-Mail-Adresse *</label>
-                <input type="email" id="clientEmail" name="email" required autocomplete="email" data-i18n-placeholder="phEmail" placeholder="name@beispiel.ch" class="w-full px-3.5 py-2.5 rounded-lg border border-stoneRule bg-sheet focus:border-pine text-sm text-timber placeholder:text-slateMoss/65" />
+                <label for="clientEmail" data-i18n="labelEmail" class="block text-sm font-bold text-timber mb-1.5">E-Mail-Adresse (optional)</label>
+                <input type="email" id="clientEmail" name="email" autocomplete="email" data-i18n-placeholder="phEmail" placeholder="name@beispiel.ch" class="w-full px-3.5 py-2.5 rounded-lg border border-stoneRule bg-sheet focus:border-pine text-sm text-timber placeholder:text-slateMoss/65" />
               </div>
               <div>
                 <label for="clientLocation" data-i18n="labelLocation" class="block text-sm font-bold text-timber mb-1.5">PLZ &amp; Ort *</label>
@@ -1056,12 +1094,12 @@
 
             <button id="desktopPrimaryCtaBtn" type="button" onclick="nextStep()" class="w-full py-3 px-4 rounded-lg bg-[#FAF9F5] hover:bg-[#E8EDE2] active:scale-[0.99] text-pine font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
               <span id="desktopPrimaryCtaText">Weiter zum Zeitraum</span>
-              <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
+              <svg id="desktopPrimaryCtaArrow" class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
               </svg>
             </button>
 
-            <p data-i18n="nonBindingHint" class="text-sm text-[#BDCCBE] leading-relaxed text-center">
+            <p id="dossierNonBindingHint" data-i18n="nonBindingHint" class="text-sm text-[#BDCCBE] leading-relaxed text-center">
               Ihre Anfrage ist unverbindlich. Alle Details klären wir zuerst persönlich.
             </p>
           </div>
@@ -1223,7 +1261,7 @@
         <div>
           <div class="font-bold text-timber">Hütedienst Gabriel</div>
           <div>Manuela Gabriel</div>
-          <div class="mt-1">E-Mail: <a id="impressumEmailLink" href="mailto:manoualady@gmail.com" class="text-pine font-semibold hover:underline">manoualady@gmail.com</a></div>
+          <div class="mt-1"><span data-i18n="impressumEmailLabel">E-Mail</span>: <a id="impressumEmailLink" href="mailto:manoualady@gmail.com" class="text-pine font-semibold hover:underline">manoualady@gmail.com</a></div>
         </div>
         <div class="pt-4 mt-4 border-t border-stoneRule">
           <div data-i18n="impressumPrivacyTitle" class="font-bold text-timber mb-1.5">Datenschutz (Schweizer nDSG)</div>
@@ -1270,7 +1308,7 @@
 
   <script>
     // =========================================================================
-    // MULTILINGUAL DICTIONARY (DE / EN / IT) — Strict Swiss Orthography
+    // MULTILINGUAL DICTIONARY (DE / EN) — Strict Swiss Orthography
     // =========================================================================
     const I18N = {
       de: {
@@ -1304,7 +1342,6 @@
         step3Title: 'Angaben zu Tier, Haus & Kontakt',
         step3Subtitle: 'Schritt 3 von 3',
         step4Title: 'Anfrage gesendet',
-        step4Subtitle: '',
 
         ctaStep1: 'Weiter zum Zeitraum',
         ctaStep2: 'Weiter zu den Angaben',
@@ -1329,7 +1366,7 @@
         travelIncludedValue: 'Inklusive',
         travelPerVisit: '+CHF {fee} / Besuch',
         travelOnRequest: 'auf Anfrage',
-        perHourShort: '/Std.',
+        perHourShort: ' / Std.',
         daySingular: 'Tag',
         dayPlural: 'Tage',
         activeDaySingular: 'Einsatztag',
@@ -1350,6 +1387,8 @@
         singleDayBtn: 'Nur 1 Tag',
         prevMonth: 'Vorheriger',
         nextMonth: 'Nächster',
+        prevMonthAria: 'Vorheriger Monat',
+        nextMonthAria: 'Nächster Monat',
         frequencyHeading: 'Wie oft?',
         frequencyTimesHint: 'Gewünschte Tages- oder Fixzeiten bitte im nächsten Schritt bei «Aufgaben & Ablauf» angeben.',
         frequencies: {
@@ -1370,7 +1409,7 @@
         phName: 'z. B. Anna & Reto Odermatt',
         labelPhone: 'Telefon / WhatsApp *',
         phPhone: 'z. B. 079 123 45 67',
-        labelEmail: 'E-Mail-Adresse *',
+        labelEmail: 'E-Mail-Adresse (optional)',
         phEmail: 'name@beispiel.ch',
         labelLocation: 'PLZ & Ort *',
         phLocation: 'PLZ und Wohnort',
@@ -1407,6 +1446,7 @@
         trustStep3Body: 'Ich erledige alle Aufgaben wie vereinbart und melde mich auf Wunsch nach jedem Besuch per WhatsApp – gerne auch mit Foto oder Video.',
 
         impressumTitle: 'Kontakt, Impressum & Datenschutz',
+        impressumEmailLabel: 'E-Mail',
         impressumPrivacyTitle: 'Datenschutz (Schweizer nDSG)',
         impressumPrivacyBody: 'Verantwortlich im Sinne des Schweizer Datenschutzgesetzes (nDSG) ist Manuela Gabriel (Kontakt siehe oben). Ihre Angaben aus einer Anfrage werden ausschliesslich zur Bearbeitung der Anfrage und zur Durchführung des vereinbarten Einsatzes verwendet. Über das Buchungsformular eingegebene Daten werden technisch über den Dienst Web3Forms per E-Mail zur Bearbeitung der Anfrage weitergeleitet. Diese Website wird über GitHub Pages (GitHub Inc., USA) gehostet, wobei technisch bedingt Server-Logdaten (wie die IP-Adresse) anfallen.',
 
@@ -1512,7 +1552,6 @@
         step3Title: 'Pet, home & contact details',
         step3Subtitle: 'Step 3 of 3',
         step4Title: 'Inquiry sent',
-        step4Subtitle: '',
 
         ctaStep1: 'Choose dates',
         ctaStep2: 'Continue to details',
@@ -1537,7 +1576,7 @@
         travelIncludedValue: 'Included',
         travelPerVisit: '+CHF {fee} / visit',
         travelOnRequest: 'on request',
-        perHourShort: '/hr',
+        perHourShort: ' / hr',
         daySingular: 'day',
         dayPlural: 'days',
         activeDaySingular: 'visit day',
@@ -1558,6 +1597,8 @@
         singleDayBtn: 'Single day',
         prevMonth: 'Previous',
         nextMonth: 'Next',
+        prevMonthAria: 'Previous month',
+        nextMonthAria: 'Next month',
         frequencyHeading: 'How often?',
         frequencyTimesHint: 'Please enter preferred times of day or fixed times in the next step under “Tasks & routine”.',
         frequencies: {
@@ -1578,7 +1619,7 @@
         phName: 'e.g. Anna & Reto Odermatt',
         labelPhone: 'Phone / WhatsApp *',
         phPhone: 'e.g. 079 123 45 67',
-        labelEmail: 'Email address *',
+        labelEmail: 'Email address (optional)',
         phEmail: 'name@example.ch',
         labelLocation: 'Postal code & town *',
         phLocation: 'Postal code and town',
@@ -1615,6 +1656,7 @@
         trustStep3Body: 'I carry out all tasks as agreed and, if you wish, check in via WhatsApp after every visit – gladly with a photo or video.',
 
         impressumTitle: 'Contact, Imprint & Privacy',
+        impressumEmailLabel: 'Email',
         impressumPrivacyTitle: 'Privacy Notice (Swiss FADP / nDSG)',
         impressumPrivacyBody: 'Manuela Gabriel (contact details above) is responsible under the Swiss Federal Act on Data Protection (FADP / nDSG). The details submitted in an inquiry are used exclusively to process the inquiry and carry out the agreed service. Data entered in the booking form is technically forwarded by email via the Web3Forms service to process your inquiry. This website is hosted on GitHub Pages (GitHub Inc., USA), where server log data (such as the IP address) is technically collected.',
 
@@ -1686,215 +1728,6 @@
           included: 'For visits in Alpnach, Buochs, Dallenwil, Ennetbürgen, Ennetmoos, Hergiswil, Kerns (village), Oberdorf, Sarnen, Stans, and Stansstad, travel is included free of charge.',
           extended: 'For Beckenried, Emmetten, Giswil (valley), Sachseln, Wolfenschiessen (valley) and elevated farms/mountain areas in OW/NW, a +CHF 15 travel fee applies per visit (once per stay for overnight bookings).',
           other: 'For Engelberg, Lungern, and locations outside the listed areas or remote mountain sites, we clarify travel fees and feasibility individually.'
-        }
-      },
-
-
-      it: {
-        htmlLang: 'it-CH',
-        pageTitle: 'Hütedienst Gabriel – Casa, Animali & Stalla | Prenotazione online',
-        heroHeadline: 'Assenza pianificata o impedimento imprevisto?',
-        bannerRegion: 'Obvaldo & Nidvaldo',
-        heroSubline: 'Mi occupo con cura della Sua casa, del Suo giardino e dei Suoi animali domestici e da cortile <br class="hero-desktop-br" />– in modo affidabile, discreto, con grande esperienza e secondo le Sue indicazioni.',
-        aboutBtn: 'Chi sono',
-        aboutTitle: 'Chi sono',
-        aboutPara1: 'Sono radicata nella regione. Già da bambina davo una mano in stalla con le mucche e più tardi ho avuto un cavallo tutto mio. In diverse strutture mi sono inoltre occupata di anatre, galline, pecore, capre e cani traumatizzati. Soprattutto con gli animali timidi, testardi o difficili porto con me la pazienza e la comprensione necessarie. Un momento speciale per me è stato un periodo in un centro di recupero all’estero, dove ho potuto prendermi cura di ghepardi, suricati e leoni.',
-        aboutPara2: 'Anch’io ho un giardino e molte piante in vaso, e spesso sono stata felice di sapere tutto in buone mani. Ogni casa e ogni essere ha le proprie abitudini – non vedo l’ora di conoscerle. Su richiesta fornisco volentieri referenze.',
-        aboutCloseBtn: 'Chiudi',
-        adminButton: 'Admin calendario',
-        impressumBtn: 'Contatto, Impressum & Protezione dei dati',
-        footerNote: 'Hütedienst Gabriel',
-        backBtn: '← Indietro',
-
-        stepNav1: 'Servizio & luogo',
-        stepNav2: 'Periodo & frequenza',
-        stepNav3: 'Contatto & note',
-        stepNav1Short: 'Servizio',
-        stepNav2Short: 'Periodo',
-        stepNav3Short: 'Contatto',
-
-        step1Title: 'Scelga servizio e luogo',
-        step1Subtitle: 'Passo 1 di 3',
-        step2Title: 'Scelga periodo e frequenza',
-        step2TitleOvernight: 'Scelga il periodo',
-        step2Subtitle: 'Passo 2 di 3',
-        step3Title: 'Dati animali, casa & contatto',
-        step3Subtitle: 'Passo 3 di 3',
-        step4Title: 'Richiesta inviata',
-        step4Subtitle: '',
-
-        ctaStep1: 'Avanti al periodo',
-        ctaStep2: 'Avanti ai dati',
-        ctaStep3: 'Invia richiesta non vincolante',
-        sendingBtn: 'Invio in corso…',
-        detailsToggle: 'Riepilogo',
-
-        dossierTitle: 'Richiesta non vincolante',
-        dossierSelectedService: 'Servizio',
-        dossierPeriod: 'Periodo',
-        dossierFrequency: 'Frequenza',
-        dossierTravel: 'Trasferta',
-        dossierRate: 'Tariffa',
-        dossierPriceByArrangement: 'Prezzo complessivo su accordo personale',
-        nonBindingHint: 'La Sua richiesta non è vincolante. Chiariamo prima personalmente tutti i dettagli.',
-
-        unitPerHour: 'tariffa oraria',
-        unitPerNight: 'su accordo',
-        hourlyRateLabel: 'CHF {rate} / ora',
-        overnightRateLabel: 'Prezzo su richiesta',
-        minBookingHint: 'Durata minima: 1 ora',
-        travelIncludedValue: 'Inclusa',
-        travelPerVisit: '+CHF {fee} / visita',
-        travelOnRequest: 'su richiesta',
-        perHourShort: '/ora',
-        daySingular: 'giorno',
-        dayPlural: 'giorni',
-        activeDaySingular: 'giorno attivo',
-        activeDayPlural: 'giorni attivi',
-
-        zonesHeading: 'Luogo & trasferta',
-        zonesSubheading: 'Scelga la Sua zona – eventuali spese di trasferta valgono per visita.',
-
-        rangeHeaderTitle: 'Selezioni il periodo nel calendario (Dal – Al)',
-        rangeHintIdle: '1 clic = giorno singolo · 2° clic = periodo',
-        rangeHintPickEnd: 'Inizio: {start} · 2° clic = data di fine (o proceda per 1 giorno)',
-        startDateLabel: 'Data d’inizio (Dal)',
-        endDateLabel: 'Data di fine (Al)',
-        startDatePending: 'Scelga l’inizio nel calendario…',
-        endDatePending: 'Scelga la fine nel calendario…',
-        dateNotSelected: 'Non ancora selezionato',
-        dateNotSelectedHint: 'Nessuna data selezionata – clicchi nel calendario sul giorno desiderato.',
-        singleDayBtn: 'Solo 1 giorno',
-        prevMonth: 'Precedente',
-        nextMonth: 'Successivo',
-        frequencyHeading: 'Con quale frequenza?',
-        frequencyTimesHint: 'Indichi eventuali fasce orarie o orari fissi nel passo successivo alla voce «Compiti & svolgimento».',
-        frequencies: {
-          daily_1: '1× al giorno',
-          daily_2: '2× al giorno',
-          every_2_3_days: 'Ogni 2–3 giorni',
-          weekly_1: '1× a settimana',
-          single_or_arrange: 'Visita singola / su accordo'
-        },
-        blockedDayTitle: 'Giorno bloccato (nessuna visita)',
-        selectedSingle: 'Selezionato: {start} (1 giorno)',
-        selectedRange: 'Periodo: {start} – {end} ({active} {activeLabel})',
-        skippedNotice: '{count} giorno bloccato nel periodo',
-        skippedNoticePlural: '{count} giorni bloccati nel periodo',
-        changeBtn: 'Modifica',
-
-        labelName: 'Nome e cognome *',
-        phName: 'es. Anna & Reto Odermatt',
-        labelPhone: 'Telefono / WhatsApp *',
-        phPhone: 'es. 079 123 45 67',
-        labelEmail: 'Indirizzo e-mail *',
-        phEmail: 'nome@esempio.ch',
-        labelLocation: 'NPA & località *',
-        phLocation: 'NPA e località',
-        labelPets: 'Specie e numero di animali *',
-        phPets: 'es. 2 gatti, 1 cane, 2 cavalli',
-        noPetsLabel: 'Nessun animale (solo casa / giardino)',
-        labelNotes: 'Compiti & svolgimento *',
-        phNotes: 'Descriva brevemente l’intervento per punti (es. pasti, pulizia stalla, annaffiare piante, farmaci, fasce orarie o orari fissi desiderati).',
-        ndsgConsent: 'Accetto che i miei dati siano trattati da <strong class="text-timber">Hütedienst Gabriel</strong> ai sensi della legge svizzera sulla protezione dei dati (LPD) per verificare la disponibilità e contattarmi. *',
-
-        submitErrorBefore: 'Purtroppo non è stato possibile inviare la Sua richiesta. La prego di riprovare oppure di contattarmi direttamente tramite ',
-        submitErrorAfter: '. I dati inseriti rimangono conservati.',
-
-        confirmHeading: 'Grazie mille, la Sua richiesta è stata ricevuta. La ricontatterò al più presto.',
-        receiptService: 'Servizio',
-        receiptRate: 'Tariffa',
-        receiptPeriod: 'Periodo',
-        receiptFrequency: 'Frequenza',
-        receiptTravel: 'Trasferta',
-        receiptName: 'Nome',
-        receiptPhone: 'Telefono / WhatsApp',
-        receiptEmail: 'Indirizzo e-mail',
-        receiptLocation: 'NPA & località',
-        receiptPets: 'Specie e numero di animali',
-        receiptNotes: 'Compiti & svolgimento',
-        newBookingBtn: 'Nuova richiesta',
-
-        trustTitle: 'Come si svolge un intervento',
-        trustStep1Title: 'Richiesta non vincolante',
-        trustStep1Body: 'Dopo la Sua richiesta tramite il modulo, La ricontatterò il più rapidamente possibile.',
-        trustStep2Title: 'Incontro personale',
-        trustStep2Body: 'Prima dell’intervento ci incontriamo sul posto per conoscerci e chiarire ogni domanda da entrambe le parti. Solo in seguito l’incarico diventa vincolante.',
-        trustStep3Title: 'Intervento & aggiornamento',
-        trustStep3Body: 'Svolgo tutti i compiti come concordato e, su richiesta, La aggiorno dopo ogni visita tramite WhatsApp – volentieri anche con foto o video.',
-
-        impressumTitle: 'Contatto, Impressum & Protezione dei dati',
-        impressumPrivacyTitle: 'Protezione dei dati (LPD svizzera)',
-        impressumPrivacyBody: 'Responsabile ai sensi della legge svizzera sulla protezione dei dati (LPD) è Manuela Gabriel (contatto vedi sopra). I dati forniti in una richiesta vengono utilizzati esclusivamente per elaborare la richiesta e svolgere l’intervento concordato. I dati inseriti nel modulo di prenotazione vengono inoltrati tecnicamente via e-mail tramite il servizio Web3Forms per l’elaborazione della richiesta. Questo sito web è ospitato tramite GitHub Pages (GitHub Inc., USA), il che comporta tecnicamente la registrazione di dati di log del server (come l’indirizzo IP).',
-
-        adminTitle: 'Vista host (Manuela Gabriel)',
-        adminSubtitle: 'Gestione giorni bloccati & richieste salvate localmente',
-        adminBlockedTitle: 'Giorni settimanali bloccati',
-        adminBlockedDesc: 'I giorni disattivati appaiono barrati nel calendario.',
-        adminRequestsTitle: 'Richieste salvate localmente',
-        adminEmptyRequests: 'Nessuna richiesta salvata localmente in questo browser.',
-        adminApproveBtn: 'Conferma',
-        adminConfirmedStatus: 'Confermata',
-
-        toastSelectDateFirst: 'Selezioni prima una data o un periodo nel calendario.',
-        toastRuleUpdated: 'Regola di disponibilità salvata',
-        toastApproved: 'Richiesta {id} contrassegnata come confermata!',
-
-        weekdays: ['Dom.', 'Lun.', 'Mar.', 'Mer.', 'Gio.', 'Ven.', 'Sab.'],
-        months: ['Gennaio', 'Febbraio', 'Marzo', 'Aprile', 'Maggio', 'Giugno', 'Luglio', 'Agosto', 'Settembre', 'Ottobre', 'Novembre', 'Dicembre'],
-
-        services: {
-          group_a: {
-            name: 'Casa · Giardino · Animali domestici',
-            imageAlt: 'Gatto in giardino, cane e porcellino d’India – cura di casa, giardino e animali domestici',
-            subtitle: 'Pasti, pulizia lettiere/gabbie, passeggiate, gioco e attenzioni, cura del pelo, semplice somministrazione di farmaci. Annaffiare piante in vaso e giardino, ritirare posta e pacchi, arieggiare e giri di controllo.',
-            infoPoints: [
-              'Vale per animali in casa e passeggiate (stalle esterne e recinti rientrano in «Stalla · Pascolo · Animali da cortile»).',
-              'Semplice somministrazione di farmaci (es. compresse, gocce) esclusivamente secondo le Sue istruzioni chiare.',
-              'Il servizio piante comprende irrigazione e, se necessario, raccolta di verdura matura (nessun taglio erba, diserbo o potatura siepi).',
-              'Su richiesta incl. controllo visivo di acquari, tapparelle, preparazione rifiuti e aggiornamento fotografico quotidiano.'
-            ]
-          },
-          group_b: {
-            name: 'Stalla · Pascolo · Animali da cortile',
-            imageAlt: 'Capra in stalla, Manuela Gabriel con asini al pascolo e con un maiale nella paglia',
-            subtitle: 'Pulizia box, lettiera, fieno/acqua, pascolo, giri di controllo, cura del pelo, attenzioni e semplice somministrazione di farmaci in stalla e nei recinti esterni.',
-            infoPoints: [
-              'Vale per stalle private e piccole nonché stalle esterne e recinti esterni.',
-              'Comprende al bisogno anche controllo recinzioni e stalla, cambio coperte/maschere antimosche secondo il meteo e conduzione alla mano.',
-              'La routine di stalla e la semplice somministrazione di farmaci seguono rigorosamente la Sua introduzione e istruzione.'
-            ]
-          },
-          overnight: {
-            name: 'Pernottamento sul posto',
-            imageAlt: 'Grafica notturna minimalista di una casa illuminata sotto la falce di luna e le stelle – pernottamento sul posto',
-            subtitle: 'Presenza notturna a casa Sua incl. pasti serali/mattutini e giri di controllo. Esclusivamente previo incontro conoscitivo e accordo individuale.',
-            infoPoints: [
-              'Prenotazione e prezzo definitivo esclusivamente dopo incontro conoscitivo personale sul posto (consegna chiavi, routine, contatti d’emergenza) e accordo individuale.',
-              'Il prezzo dipende dal numero di animali, dall’impegno e dalla durata.',
-              'Gli orari di presenza diurna e notturna vengono concordati individualmente.'
-            ]
-          }
-        },
-        zones: {
-          included: {
-            name: 'Zona locale',
-            detail: 'Alpnach, Buochs, Dallenwil, Ennetbürgen, Ennetmoos, Hergiswil, Kerns (paese), Oberdorf, Sarnen, Stans, Stansstad.'
-          },
-          extended: {
-            name: 'Zona estesa',
-            detail: 'Beckenried, Emmetten, Giswil (valle), Sachseln, Wolfenschiessen (valle) nonché fattorie in quota e zone di montagna in OW/NW (es. Melchtal, Flüeli-Ranft, Schwendi, Oberrickenbach).'
-          },
-          other: {
-            name: 'Altre zone',
-            detail: 'Engelberg, Lungern nonché località al di fuori delle zone indicate e zone di montagna isolate – spese di trasferta e fattibilità su accordo.'
-          }
-        },
-        moreInfoLabel: 'Buono a sapersi',
-        optionInfo: {
-          included: 'Per interventi ad Alpnach, Buochs, Dallenwil, Ennetbürgen, Ennetmoos, Hergiswil, Kerns (paese), Oberdorf, Sarnen, Stans e Stansstad la trasferta è inclusa gratuitamente.',
-          extended: 'Per Beckenried, Emmetten, Giswil (valle), Sachseln, Wolfenschiessen (valle) e fattorie/zone di montagna in OW/NW si applica un supplemento di +CHF 15 per visita (una tantum per soggiorno nei pernottamenti).',
-          other: 'Per Engelberg, Lungern e località fuori dalle zone indicate o isolate concordiamo personalmente spese di trasferta e fattibilità.'
         }
       }
     };
@@ -2285,6 +2118,10 @@
       if (aboutCloseX) aboutCloseX.setAttribute('aria-label', d.aboutCloseBtn);
       const impressumCloseX = document.getElementById('impressumModalCloseX');
       if (impressumCloseX) impressumCloseX.setAttribute('aria-label', d.aboutCloseBtn);
+      const prevMonthBtn = document.getElementById('prevMonthBtn');
+      if (prevMonthBtn) prevMonthBtn.setAttribute('aria-label', d.prevMonthAria);
+      const nextMonthBtn = document.getElementById('nextMonthBtn');
+      if (nextMonthBtn) nextMonthBtn.setAttribute('aria-label', d.nextMonthAria);
       if (hoverInfoState.activeKey && hoverInfoState.anchorEl) {
         showOptionInfoPopup(hoverInfoState.activeKey, hoverInfoState.anchorEl);
       }
@@ -2558,7 +2395,6 @@
               <img
                 src="${s.image}"
                 alt="${escapeHTML(copy.imageAlt || copy.name)}"
-                loading="lazy"
                 decoding="async"
                 class="service-photo-img"
               />
@@ -2767,23 +2603,23 @@
       if (startBoxVal) {
         if (!hasSelection) {
           startBoxVal.textContent = t('startDatePending');
-          startBoxVal.className = 'text-xs sm:text-sm font-semibold text-slateMoss mt-0.5';
+          startBoxVal.className = 'text-sm font-semibold text-slateMoss mt-0.5';
         } else {
           startBoxVal.textContent = formatSwissDate(selStartObj);
-          startBoxVal.className = 'text-xs sm:text-sm font-bold text-timber mt-0.5';
+          startBoxVal.className = 'text-sm font-bold text-timber mt-0.5';
         }
       }
       if (endBoxVal) {
         if (!hasSelection) {
           endBoxVal.textContent = t('endDatePending');
-          endBoxVal.className = 'text-xs sm:text-sm font-semibold text-slateMoss mt-0.5';
+          endBoxVal.className = 'text-sm font-semibold text-slateMoss mt-0.5';
         } else if (state.rangeStep === 'pick_end' && state.endDateStr === state.selectedDateStr && !isHoverPreview) {
           endBoxVal.textContent = t('endDatePending');
-          endBoxVal.className = 'text-xs sm:text-sm font-semibold text-pine mt-0.5';
+          endBoxVal.className = 'text-sm font-semibold text-pine mt-0.5';
         } else {
           const shownEndObj = isHoverPreview ? parseISODate(effectiveEndISO) : selEndObj;
           endBoxVal.textContent = formatSwissDate(shownEndObj);
-          endBoxVal.className = 'text-xs sm:text-sm font-bold text-timber mt-0.5';
+          endBoxVal.className = 'text-sm font-bold text-timber mt-0.5';
         }
       }
       if (startBoxBtn) {
@@ -3164,9 +3000,13 @@
       // Desktop sticky green overview box
       const desktopCtaBtn = document.getElementById('desktopPrimaryCtaBtn');
       const desktopCtaText = document.getElementById('desktopPrimaryCtaText');
+      const desktopCtaArrow = document.getElementById('desktopPrimaryCtaArrow');
+      const dossierHint = document.getElementById('dossierNonBindingHint');
       const stepBadge = document.getElementById('dossierStepBadge');
       if (desktopCtaBtn) desktopCtaBtn.disabled = state.isSubmitting;
       if (desktopCtaText) desktopCtaText.textContent = ctaLabel;
+      if (desktopCtaArrow) desktopCtaArrow.classList.toggle('hidden', state.step === 3 || state.isSubmitting);
+      if (dossierHint) dossierHint.classList.toggle('hidden', state.step === 3);
       if (stepBadge) stepBadge.textContent = `${Math.min(state.step, 3)} / 3`;
 
       const dossierService = document.getElementById('dossierServiceTitle');

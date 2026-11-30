@@ -59,12 +59,11 @@ Project memory and operating guidelines for AI agents and contributors working i
 
 ## Key Domain & Implementation Conventions
 
-### Multilingual Support (`DE` / `EN` / `IT`) & Swiss Locale
-- Maintain all **3 languages** in `index.html`'s `I18N` dictionary:
+### Multilingual Support (`DE` / `EN`) & Swiss Locale
+- Maintain both **2 languages** in `index.html`'s `I18N` dictionary:
   - **`de` (`de-CH`, default):** Swiss Standard German — **use `ss`, never `ß`** (e.g., `giessen`, `Grüsse`, `Grosstiere`, `Strasse`, `ausschliesslich`).
   - **`en`:** Clear, friendly English.
-  - **`it` (`it-CH`):** Natural Swiss Italian.
-- Whenever any user-facing text is added or edited, update all three language entries together.
+- Whenever any user-facing text is added or edited, update both language entries together.
 - Currency is always **CHF** (`CHF 38`, `CHF 52`, `CHF 135`).
 - Dates use Swiss format (`DD.MM.YYYY`) and the calendar follows Swiss week order (**Monday–Sunday**).
 
