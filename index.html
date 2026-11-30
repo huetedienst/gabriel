@@ -239,14 +239,6 @@
       opacity: 0.75;
     }
 
-    .hours-step-btn:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-    .hours-step-btn:disabled:hover {
-      background-color: var(--sheet);
-    }
-
     .brand-banner {
       width: 100%;
       background-color: #1A332E;
@@ -449,6 +441,48 @@
     .service-card.is-active .service-card-body {
       padding: 14px 15px 15px;
     }
+    .freq-btn {
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      border-radius: 8px;
+      background-color: var(--sheet);
+      transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .freq-btn.is-active {
+      border: 2px solid var(--pine);
+      padding: 10px 11px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    }
+    .freq-btn:not(.is-active) {
+      border: 1px solid var(--rule);
+      padding: 11px 12px;
+    }
+    .freq-btn:not(.is-active):hover {
+      background-color: rgba(232, 237, 226, 0.55);
+    }
+    .freq-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .input-disabled {
+      background-color: var(--ground);
+      color: var(--slate);
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .truncate {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between pb-28 lg:pb-12 overflow-x-hidden">
@@ -502,8 +536,8 @@
             </button>
             <button type="button" id="railBtn2" onclick="jumpToCompletedStep(2)" class="px-2.5 sm:px-5 py-2.5 flex items-center gap-1.5 sm:gap-2 text-left font-semibold transition border-r border-stoneRule/80">
               <span id="railNum2" class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold tabular flex-shrink-0">2</span>
-              <span data-i18n="stepNav2Short" class="sm:hidden">Termin</span>
-              <span data-i18n="stepNav2" class="hidden sm:inline">Datum &amp; Zeit</span>
+              <span data-i18n="stepNav2Short" class="sm:hidden">Zeitraum</span>
+              <span data-i18n="stepNav2" class="hidden sm:inline">Zeitraum &amp; Häufigkeit</span>
             </button>
             <button type="button" id="railBtn3" onclick="jumpToCompletedStep(3)" class="px-2.5 sm:px-5 py-2.5 flex items-center gap-1.5 sm:gap-2 text-left font-semibold transition">
               <span id="railNum3" class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold tabular flex-shrink-0">3</span>
@@ -527,26 +561,10 @@
           </div>
         </div>
 
-        <!-- STEP 1: SERVICE GALLERY, DURATION, ADD-ONS & TRAVEL ZONE -->
+        <!-- STEP 1: SERVICE GALLERY & TRAVEL ZONE -->
         <section id="step1" class="step-panel divide-y divide-stoneRule">
           <div class="p-4 sm:p-6">
             <div id="serviceList" class="grid grid-cols-1 md:grid-cols-3 gap-3.5"></div>
-          </div>
-
-          <div id="hoursSelectorPanel" class="p-4 sm:p-6 bg-ground/40">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h3 class="text-base font-bold text-timber" id="hoursPanelTitle">Gewünschte Einsatzdauer pro Tag</h3>
-                <p class="text-xs sm:text-sm text-slateMoss mt-0.5" id="hoursPanelSubtitle">Mindesteinsatz: 1 Stunde</p>
-              </div>
-              <div class="flex items-center gap-2" id="hoursStepperControls">
-                <button id="hoursDecBtn" type="button" onclick="changeHours(-0.5)" data-i18n="stepMinus30" class="hours-step-btn px-3 py-2 rounded-lg border border-stoneRule bg-sheet hover:bg-tint disabled:opacity-35 disabled:cursor-not-allowed text-xs sm:text-sm font-bold text-timber transition tabular">− 30 Min.</button>
-                <span id="hoursLabel" class="text-sm font-bold text-timber tabular min-w-[100px] text-center">1 Std. / Tag</span>
-                <button id="hoursIncBtn" type="button" onclick="changeHours(0.5)" data-i18n="stepPlus30" class="hours-step-btn px-3 py-2 rounded-lg border border-stoneRule bg-sheet hover:bg-tint disabled:opacity-35 disabled:cursor-not-allowed text-xs sm:text-sm font-bold text-timber transition tabular">+ 30 Min.</button>
-              </div>
-            </div>
-            <p id="hoursLongerHint" data-i18n="hoursLongerHint" class="text-xs text-slateMoss mt-2.5 leading-relaxed">Längere Einsätze (über 4 Std.) nach persönlicher Absprache.</p>
-            <div id="hourPresetPills" class="mt-3.5 flex flex-wrap gap-2 hidden"></div>
           </div>
 
           <div class="p-4 sm:p-6 bg-sheet">
@@ -568,15 +586,15 @@
           </div>
         </section>
 
-        <!-- STEP 2: VISIBLE START/END DATE RANGE PICKER, SWISS CALENDAR & TIME SLOTS -->
+        <!-- STEP 2: VISIBLE START/END DATE RANGE PICKER, SWISS CALENDAR & FREQUENCY ("WIE OFT?") -->
         <section id="step2" class="step-panel hidden divide-y divide-stoneRule">
           <!-- Explicit Start & End Date Range Readout + Quick Days Stepper -->
           <div class="p-4 sm:px-6 sm:py-4 bg-ground/45 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 data-i18n="rangeHeaderTitle" class="text-sm sm:text-base font-bold text-timber">Zeitraum im Kalender wählen (Start- &amp; Enddatum)</h3>
-                <p data-i18n="holidaySubtext" class="text-xs text-slateMoss mt-0.5">Ideal für Haus-, Tier- oder Stalldienst während den Ferien</p>
-                <p id="rangeInstructionText" class="text-xs text-slateMoss mt-0.5">Klicken Sie im Kalender auf das Startdatum und danach auf das Enddatum.</p>
+                <h3 data-i18n="rangeHeaderTitle" class="text-sm sm:text-base font-bold text-timber">Zeitraum im Kalender wählen (Von – Bis)</h3>
+                <p data-i18n="holidaySubtext" class="text-xs text-slateMoss mt-0.5">Ideal für Einzeltermine oder Ferien- und Alltagshilfe</p>
+                <p id="rangeInstructionText" class="text-xs text-slateMoss mt-0.5">Klicken Sie im Kalender auf ein Datum (1 Klick = Einzeltag, 2. Klick = Zeitraum).</p>
               </div>
               <div class="flex items-center gap-1.5">
                 <button id="singleDayResetBtn" type="button" onclick="resetToSingleDay()" data-i18n="singleDayBtn" class="hidden px-2.5 py-1.5 rounded-lg border border-stoneRule bg-sheet hover:bg-tint text-xs font-semibold text-timber transition">Nur 1 Tag</button>
@@ -584,7 +602,7 @@
                   <button type="button" onclick="changeVisitDays(-1)" class="w-7 h-7 rounded-md hover:bg-tint font-bold text-timber flex items-center justify-center transition" aria-label="−">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M5 12h14"/></svg>
                   </button>
-                  <span id="visitDaysLabel" class="text-xs sm:text-sm font-bold text-timber tabular min-w-[76px] text-center">1 Tag</span>
+                  <span id="visitDaysLabel" class="text-xs sm:text-sm font-bold text-timber tabular min-w-[76px] text-center">–</span>
                   <button type="button" onclick="changeVisitDays(1)" class="w-7 h-7 rounded-md hover:bg-tint font-bold text-timber flex items-center justify-center transition" aria-label="+">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
                   </button>
@@ -596,17 +614,17 @@
             <div class="grid grid-cols-2 gap-2.5 sm:gap-3 tabular">
               <button type="button" id="startBoxBtn" onclick="startFreshRangePick()" class="p-2.5 sm:p-3 rounded-lg border bg-sheet text-left transition">
                 <div data-i18n="startDateLabel" class="text-[11px] font-semibold text-slateMoss">Startdatum (Von)</div>
-                <div id="startBoxValue" class="text-xs sm:text-sm font-bold text-timber mt-0.5"></div>
+                <div id="startBoxValue" class="text-xs sm:text-sm font-semibold text-slateMoss mt-0.5">Startdatum im Kalender wählen…</div>
               </button>
               <button type="button" id="endBoxBtn" onclick="armEndDatePick()" class="p-2.5 sm:p-3 rounded-lg border bg-sheet text-left transition">
                 <div data-i18n="endDateLabel" class="text-[11px] font-semibold text-slateMoss">Enddatum (Bis)</div>
-                <div id="endBoxValue" class="text-xs sm:text-sm font-bold text-timber mt-0.5"></div>
+                <div id="endBoxValue" class="text-xs sm:text-sm font-semibold text-slateMoss mt-0.5">Enddatum im Kalender wählen…</div>
               </button>
             </div>
           </div>
 
-          <!-- Side-by-Side Calendar + Time Slots -->
-          <div class="grid grid-cols-1 md:grid-cols-[1.14fr_0.86fr] divide-y md:divide-y-0 md:divide-x divide-stoneRule">
+          <!-- Side-by-Side Calendar + Visit Frequency ("Wie oft?") -->
+          <div id="step2Grid" class="grid grid-cols-1 md:grid-cols-[1.14fr_0.86fr] divide-y md:divide-y-0 md:divide-x divide-stoneRule">
             <!-- Left: Full-Month Swiss Calendar with Connected Range Ribbon -->
             <div class="p-4 sm:p-6 bg-sheet" onmouseleave="clearRangeHover()">
               <div class="flex items-center justify-between gap-2 mb-3.5">
@@ -635,13 +653,12 @@
               </div>
             </div>
 
-            <!-- Right: Preferred Time Window (Single-Select Radio) -->
-            <div class="p-4 sm:p-6 bg-ground/25 flex flex-col">
+            <!-- Right: Visit Frequency ("Wie oft?") – hidden for Overnight Card 3 -->
+            <div id="frequencyPanel" class="p-4 sm:p-5 bg-ground/25 flex flex-col">
               <div class="mb-3">
-                <h3 id="slotsHeadingEl" data-i18n="slotsHeading" class="text-sm sm:text-base font-bold text-timber">Gewünschtes Zeitfenster</h3>
-                <p id="slotsSubheadingEl" data-i18n="slotsSubheading" class="text-xs text-slateMoss mt-0.5">Die genaue Uhrzeit vereinbaren wir persönlich.</p>
+                <h3 id="frequencyHeadingEl" data-i18n="frequencyHeading" class="text-sm sm:text-base font-bold text-timber">Wie oft?</h3>
               </div>
-              <div id="timeSlotList" role="radiogroup" aria-labelledby="slotsHeadingEl" class="space-y-2 flex-1"></div>
+              <div id="frequencyList" role="radiogroup" aria-labelledby="frequencyHeadingEl" class="space-y-2 flex-1"></div>
             </div>
           </div>
         </section>
@@ -658,42 +675,46 @@
           </div>
 
           <form id="bookingForm" class="space-y-4" onsubmit="event.preventDefault(); submitBooking();">
+            <!-- Row 1: Name & Phone/WhatsApp -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="clientName" data-i18n="labelName" class="block text-xs font-bold text-timber mb-1.5">Vor- und Nachname *</label>
-                <input type="text" id="clientName" required autocomplete="name" data-i18n-placeholder="phName" placeholder="z.B. Anna &amp; Reto Odermatt" class="w-full px-3.5 py-2.5 rounded-lg border border-stoneRule bg-sheet focus:border-pine text-sm text-timber placeholder:text-slateMoss/65" />
+                <input type="text" id="clientName" name="name" required autocomplete="name" data-i18n-placeholder="phName" placeholder="z.B. Anna &amp; Reto Odermatt" class="w-full px-3.5 py-2.5 rounded-lg border border-stoneRule bg-sheet focus:border-pine text-sm text-timber placeholder:text-slateMoss/65" />
               </div>
               <div>
                 <label for="clientPhone" data-i18n="labelPhone" class="block text-xs font-bold text-timber mb-1.5">Telefon / WhatsApp *</label>
-                <input type="tel" id="clientPhone" required autocomplete="tel" data-i18n-placeholder="phPhone" placeholder="z.B. 079 123 45 67" class="w-full px-3.5 py-2.5 rounded-lg border border-stoneRule bg-sheet focus:border-pine text-sm text-timber tabular placeholder:text-slateMoss/65" />
+                <input type="tel" id="clientPhone" name="telefon" required autocomplete="tel" data-i18n-placeholder="phPhone" placeholder="z.B. 079 123 45 67" class="w-full px-3.5 py-2.5 rounded-lg border border-stoneRule bg-sheet focus:border-pine text-sm text-timber tabular placeholder:text-slateMoss/65" />
               </div>
             </div>
 
+            <!-- Row 2: Email & PLZ/Ort -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="clientEmail" data-i18n="labelEmail" class="block text-xs font-bold text-timber mb-1.5">E-Mail-Adresse *</label>
-                <input type="email" id="clientEmail" required autocomplete="email" data-i18n-placeholder="phEmail" placeholder="name@beispiel.ch" class="w-full px-3.5 py-2.5 rounded-lg border border-stoneRule bg-sheet focus:border-pine text-sm text-timber placeholder:text-slateMoss/65" />
+                <input type="email" id="clientEmail" name="email" required autocomplete="email" data-i18n-placeholder="phEmail" placeholder="name@beispiel.ch" class="w-full px-3.5 py-2.5 rounded-lg border border-stoneRule bg-sheet focus:border-pine text-sm text-timber placeholder:text-slateMoss/65" />
               </div>
               <div>
-                <label for="clientAddress" data-i18n="labelAddress" class="block text-xs font-bold text-timber mb-1.5">Adresse &amp; PLZ / Ort *</label>
-                <input type="text" id="clientAddress" required autocomplete="street-address" data-i18n-placeholder="phAddress" placeholder="z.B. Dorfstrasse 12, 6372 Ennetmoos" class="w-full px-3.5 py-2.5 rounded-lg border border-stoneRule bg-sheet focus:border-pine text-sm text-timber placeholder:text-slateMoss/65" />
+                <label for="clientLocation" data-i18n="labelLocation" class="block text-xs font-bold text-timber mb-1.5">PLZ &amp; Ort *</label>
+                <input type="text" id="clientLocation" name="plz_ort" required autocomplete="off" data-i18n-placeholder="phLocation" placeholder="PLZ und Wohnort" class="w-full px-3.5 py-2.5 rounded-lg border border-stoneRule bg-sheet focus:border-pine text-sm text-timber placeholder:text-slateMoss/65" />
               </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Row 3: Pet species & count + "Keine Tiere" toggle -->
+            <div class="space-y-2">
               <div>
-                <label for="petDetails" data-i18n="labelPets" class="block text-xs font-bold text-timber mb-1.5">Tierart(en) &amp; Name(n)</label>
-                <input type="text" id="petDetails" data-i18n-placeholder="phPets" placeholder="z.B. 2 Katzen (Milo &amp; Luna), 1 Pferd" class="w-full px-3.5 py-2.5 rounded-lg border border-stoneRule bg-sheet focus:border-pine text-sm text-timber placeholder:text-slateMoss/65" />
+                <label for="petDetails" data-i18n="labelPets" class="block text-xs font-bold text-timber mb-1.5">Tierart(en) &amp; Anzahl *</label>
+                <input type="text" id="petDetails" name="tiere" required autocomplete="off" data-i18n-placeholder="phPets" placeholder="z. B. 2 Katzen, 1 Hund, 2 Pferde" class="w-full px-3.5 py-2.5 rounded-lg border border-stoneRule bg-sheet focus:border-pine text-sm text-timber placeholder:text-slateMoss/65 transition" />
               </div>
-              <div>
-                <label for="keyHandover" data-i18n="labelKey" class="block text-xs font-bold text-timber mb-1.5">Schlüsselübergabe</label>
-                <select id="keyHandover" class="w-full px-3.5 py-2.5 rounded-lg border border-stoneRule bg-sheet focus:border-pine text-sm text-timber"></select>
-              </div>
+              <label class="inline-flex items-center gap-2.5 text-xs sm:text-sm text-slateMoss cursor-pointer select-none">
+                <input type="checkbox" id="noPetsCheckbox" onchange="toggleNoPetsMode()" class="accent-[#1E3729] w-4 h-4 rounded flex-shrink-0" />
+                <span data-i18n="noPetsLabel">Keine Tiere (nur Haus / Garten)</span>
+              </label>
             </div>
 
+            <!-- Row 4: Tasks & Routine -->
             <div>
-              <label for="careNotes" data-i18n="labelNotes" class="block text-xs font-bold text-timber mb-1.5">Ihre Angaben &amp; individuellen Wünsche</label>
-              <textarea id="careNotes" rows="5" data-i18n-placeholder="phNotes" placeholder="Beschreiben Sie hier kurz Ihre Tiere oder Aufgaben sowie alles, was Sie zusätzlich benötigen oder was nicht aufgeführt ist (z. B. Mehrfachbesuche pro Tag, besondere Routinen, spezielle Wünsche)." class="w-full px-3.5 py-2.5 rounded-lg border border-stoneRule bg-sheet focus:border-pine text-sm text-timber placeholder:text-slateMoss/65 leading-relaxed"></textarea>
+              <label for="careNotes" data-i18n="labelNotes" class="block text-xs font-bold text-timber mb-1.5">Aufgaben &amp; Ablauf *</label>
+              <textarea id="careNotes" name="aufgaben_ablauf" rows="5" required data-i18n-placeholder="phNotes" placeholder="Bitte beschreiben Sie den Einsatz kurz stichwortartig (z. B. Füttern, Ausmisten, Pflanzen giessen, Medikamente, besondere Routinen)." class="w-full px-3.5 py-2.5 rounded-lg border border-stoneRule bg-sheet focus:border-pine text-sm text-timber placeholder:text-slateMoss/65 leading-relaxed"></textarea>
             </div>
 
             <label class="flex items-start gap-3 p-3.5 rounded-lg bg-ground/65 border border-stoneRule cursor-pointer">
@@ -703,10 +724,12 @@
               </span>
             </label>
 
-            <div class="p-3.5 rounded-lg bg-ground/65 border border-stoneRule text-xs sm:text-sm space-y-1">
-              <div data-i18n="nonBindingBoxTitle" class="font-bold text-timber">Komplett unverbindliche Anfrage</div>
-              <p data-i18n="nonBindingBoxBody" class="text-slateMoss leading-relaxed">
-                Sie müssen noch nichts bezahlen und gehen keinerlei Verpflichtung ein. Ich prüfe meine Verfügbarkeit und melde mich bei Ihnen. Auch meine Zusage verpflichtet Sie noch zu nichts – ein Einsatz kommt erst nach Ihrer definitiven Rückbestätigung zustande.
+            <div class="pt-1 space-y-2">
+              <button type="submit" data-i18n="ctaStep3" class="w-full py-3.5 px-5 rounded-lg bg-pine hover:bg-pineHover active:scale-[0.99] text-white font-bold text-sm shadow-sm transition">
+                Unverbindlich anfragen
+              </button>
+              <p data-i18n="nonBindingHint" class="text-xs text-slateMoss text-center leading-relaxed">
+                Ihre Anfrage ist unverbindlich. Alle Details klären wir zuerst persönlich.
               </p>
             </div>
           </form>
@@ -800,35 +823,27 @@
 
           <div class="p-5 space-y-4 text-sm">
             <div class="space-y-1">
-              <div data-i18n="dossierSelectedService" class="text-[11px] font-semibold text-[#C9D6CA]">Gewählte Leistung</div>
+              <div data-i18n="dossierSelectedService" class="text-[11px] font-semibold text-[#C9D6CA]">Leistung</div>
               <div id="dossierServiceTitle" class="font-bold text-base text-white leading-snug"></div>
-              <div id="dossierZoneLine" class="text-xs text-[#C9D6CA]"></div>
             </div>
 
-            <div class="p-3 rounded-lg bg-white/[0.07] border border-white/10 space-y-1">
-              <div data-i18n="dossierSchedule" class="text-[11px] font-semibold text-[#C9D6CA]">Wunschzeitraum</div>
-              <div id="dossierScheduleValue" class="text-xs font-semibold text-white tabular leading-relaxed"></div>
-              <div id="dossierTimeWindowValue" class="text-[11px] text-[#DCE6DC] tabular leading-relaxed"></div>
-            </div>
-
-            <div id="dossierLines" class="space-y-2 pt-1 text-xs tabular"></div>
+            <div id="dossierLines" class="space-y-2.5 pt-2 border-t border-white/15 text-xs tabular"></div>
 
             <div class="h-px ledger-perforation my-1"></div>
 
-            <div class="flex items-baseline justify-between gap-3 pt-1">
-              <span data-i18n="totalLabel" class="text-xs font-semibold text-[#C9D6CA]">Total</span>
-              <span id="desktopTotalPriceDisplay" class="text-2xl font-bold text-white tabular">CHF 50</span>
-            </div>
+            <p data-i18n="dossierPriceByArrangement" class="text-xs font-semibold text-[#FAF9F5] leading-snug">
+              Gesamtpreis nach persönlicher Absprache
+            </p>
 
             <button id="desktopPrimaryCtaBtn" type="button" onclick="nextStep()" class="w-full py-3 px-4 rounded-lg bg-[#FAF9F5] hover:bg-[#E8EDE2] active:scale-[0.99] text-pine font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
-              <span id="desktopPrimaryCtaText">Datum und Uhrzeit wählen</span>
+              <span id="desktopPrimaryCtaText">Weiter zum Zeitraum</span>
               <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
               </svg>
             </button>
 
-            <p data-i18n="dossierNoObligation" class="text-[11px] text-[#BDCCBE] leading-relaxed text-center">
-              Noch keine Zahlung nötig
+            <p data-i18n="nonBindingHint" class="text-[11px] text-[#BDCCBE] leading-relaxed text-center">
+              Ihre Anfrage ist unverbindlich. Alle Details klären wir zuerst persönlich.
             </p>
           </div>
         </div>
@@ -894,19 +909,19 @@
     </div>
   </footer>
 
-  <!-- MOBILE STICKY BOTTOM ACTION BAR + EXPANDABLE BREAKDOWN -->
+  <!-- MOBILE STICKY BOTTOM ACTION BAR + EXPANDABLE OVERVIEW -->
   <div id="bottomBar" class="lg:hidden fixed bottom-0 inset-x-0 bg-sheet/95 backdrop-blur-md border-t border-stoneRule shadow-[0_-4px_16px_rgba(35,30,24,0.08)] z-30">
     <div id="mobileBreakdownDrawer" class="hidden border-b border-stoneRule bg-ground/90 px-4 py-3 text-xs tabular space-y-1.5"></div>
     <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <button type="button" onclick="toggleMobileBreakdown()" class="text-left group">
-        <div class="flex items-center gap-1 text-[11px] font-semibold text-slateMoss">
-          <span data-i18n="totalLabel">Total</span>
-          <span class="underline decoration-stoneRule group-hover:text-timber" data-i18n="detailsToggle">Preisdetails</span>
+      <button type="button" onclick="toggleMobileBreakdown()" class="text-left group min-w-0">
+        <div class="flex items-center gap-1.5 text-[11px] font-semibold text-slateMoss">
+          <span id="mobileServiceNameDisplay" class="truncate">Haus · Garten · Haustiere</span>
+          <span class="underline decoration-stoneRule group-hover:text-timber flex-shrink-0" data-i18n="detailsToggle">Übersicht</span>
         </div>
-        <div id="totalPriceDisplay" class="text-lg font-bold text-timber tabular">CHF 50</div>
+        <div id="mobileSummaryDisplay" class="text-sm sm:text-base font-bold text-timber tabular">CHF 50 / Std.</div>
       </button>
-      <button id="primaryCtaBtn" type="button" onclick="nextStep()" class="px-5 sm:px-7 py-3 rounded-lg bg-pine hover:bg-pineHover active:scale-[0.99] text-white font-bold text-sm shadow-sm transition">
-        Datum und Uhrzeit wählen
+      <button id="primaryCtaBtn" type="button" onclick="nextStep()" class="px-5 sm:px-7 py-3 rounded-lg bg-pine hover:bg-pineHover active:scale-[0.99] text-white font-bold text-sm shadow-sm transition flex-shrink-0">
+        Weiter zum Zeitraum
       </button>
     </div>
   </div>
@@ -1046,117 +1061,81 @@
         backAria: 'Zurück',
 
         stepNav1: 'Leistung & Ort',
-        stepNav2: 'Datum & Zeit',
+        stepNav2: 'Zeitraum & Häufigkeit',
         stepNav3: 'Kontakt & Infos',
         stepNav1Short: 'Leistung',
-        stepNav2Short: 'Termin',
+        stepNav2Short: 'Zeitraum',
         stepNav3Short: 'Kontakt',
 
         step1Title: 'Leistung & Einsatzort wählen',
         step1Subtitle: 'Schritt 1 von 3 · Unverbindliche Terminanfrage',
-        step2Title: 'Zeitraum und Uhrzeit wählen',
-        step2Subtitle: 'Schritt 2 von 3 · Start- & Enddatum im Kalender markieren',
+        step2Title: 'Zeitraum & Häufigkeit wählen',
+        step2TitleOvernight: 'Zeitraum wählen',
+        step2Subtitle: 'Schritt 2 von 3 · Einzeltag oder Zeitraum im Kalender markieren',
         step3Title: 'Angaben zu Tier, Haus & Kontakt',
         step3Subtitle: 'Schritt 3 von 3 · Persönliche Hinweise für den Einsatz',
         step4Title: 'Anfrage erfasst (unverbindlich)',
         step4Subtitle: 'Automatisch ans Formular gesendet · E-Mail, WhatsApp & Kalender bereit',
 
-        ctaStep1: 'Datum und Uhrzeit wählen',
+        ctaStep1: 'Weiter zum Zeitraum',
         ctaStep2: 'Weiter zu den Angaben',
         ctaStep3: 'Unverbindlich anfragen',
-        totalLabel: 'Total',
-        detailsToggle: 'Preisdetails',
+        detailsToggle: 'Übersicht',
 
         dossierTitle: 'Unverbindliche Anfrage',
-        dossierSelectedService: 'Gewählte Leistung',
-        dossierBase: 'Grundleistung / Tag',
+        dossierSelectedService: 'Leistung',
+        dossierPeriod: 'Zeitraum',
+        dossierFrequency: 'Häufigkeit',
         dossierTravel: 'Anfahrt',
-        dossierSubtotalDay: 'Grundleistung × Einsatztage',
-        dossierSubtotalNight: 'Übernachtung × Nächte',
-        dossierSchedule: 'Wunschzeitraum',
-        dossierNoObligation: 'Noch keine Zahlung nötig',
+        dossierRate: 'Tarif / Ansatz',
+        dossierPriceByArrangement: 'Gesamtpreis nach persönlicher Absprache',
+        nonBindingHint: 'Ihre Anfrage ist unverbindlich. Alle Details klären wir zuerst persönlich.',
 
         unitPerHour: 'Stundensatz',
         unitPerNight: 'auf Anfrage',
         priceFrom: 'ab {amount}',
-        priceFromOnRequest: 'ab {amount} (auf Anfrage)',
-        pricePlusTravelOnRequest: '{amount} + Anfahrt (auf Anfrage)',
-        priceFromExclTravelOnRequest: 'ab {amount} (zzgl. Anfahrt, auf Anfrage)',
-        onRequestSuffix: '(auf Anfrage)',
-        travelExclHint: 'zzgl. Anfahrt nach Absprache',
+        hourlyRateLabel: 'CHF {rate} / Std.',
+        overnightRateLabel: 'Preis auf Anfrage',
+        overnightRateDetail: 'Preis auf Anfrage (ab CHF {rate} / Nacht, nach Absprache)',
+        minBookingHint: 'Mindesteinsatz: 1 Stunde',
         travelIncludedValue: 'Inklusive',
         travelPerVisit: '+CHF {fee} / Besuch',
-        travelOneTime: 'einmalig pro Aufenthalt',
         travelOnRequest: 'auf Anfrage',
         perHourShort: '/Std.',
-        hourShort: 'Std.',
-        perDay: '/ Tag',
-        perDayCompact: '/Tag',
         daySingular: 'Tag',
         dayPlural: 'Tage',
         activeDaySingular: 'Einsatztag',
         activeDayPlural: 'Einsatztage',
 
-        hoursTitle: 'Gewünschte Einsatzdauer pro Tag',
-        hoursSubtitle: 'Mindesteinsatz: 1 Stunde',
-        stepMinus30: '− 30 Min.',
-        stepPlus30: '+ 30 Min.',
-        hoursLongerHint: 'Längere Einsätze (über 4 Std.) nach persönlicher Absprache.',
-        overnightTitle: 'Übernachtung vor Ort (auf Anfrage)',
-        overnightSubtitle: 'Präsenz über Nacht nach persönlichem Kennenlernen und individueller Absprache',
-        overnightPill: 'Ab CHF {rate} pro Nacht (definitiver Preis nach Absprache)',
-
         zonesHeading: 'Einsatzort & Anfahrt',
         zonesSubheading: 'Wählen Sie Ihr Gebiet – allfällige Fahrtspesen gelten pro Besuch.',
 
-        rangeHeaderTitle: 'Zeitraum im Kalender wählen (Start- & Enddatum)',
-        holidaySubtext: 'Ideal für Haus-, Tier- oder Stalldienst während den Ferien',
-        rangeHintIdle: 'Klicken Sie im Kalender auf das Startdatum und danach auf das Enddatum.',
-        rangeHintPickEnd: 'Start gewählt ({start}) — klicken Sie jetzt auf das gewünschte Enddatum (oder nochmals {start} für 1 Tag).',
+        rangeHeaderTitle: 'Zeitraum im Kalender wählen (Von – Bis)',
+        holidaySubtext: 'Ideal für Einzeltermine oder Ferien- und Alltagshilfe',
+        rangeHintIdle: 'Klicken Sie im Kalender auf ein Datum (1 Klick = Einzeltag, 2. Klick = Zeitraum).',
+        rangeHintPickEnd: 'Start gewählt ({start}) – klicken Sie für einen Zeitraum auf das Enddatum oder fahren Sie direkt für 1 Tag fort.',
         startDateLabel: 'Startdatum (Von)',
         endDateLabel: 'Enddatum (Bis)',
+        startDatePending: 'Startdatum im Kalender wählen…',
         endDatePending: 'Enddatum im Kalender wählen…',
+        dateNotSelected: 'Noch nicht gewählt',
+        dateNotSelectedHint: 'Noch kein Datum gewählt – klicken Sie im Kalender auf den gewünschten Tag.',
         singleDayBtn: 'Nur 1 Tag',
         prevMonth: 'Vorheriger',
         nextMonth: 'Nächster',
-        slotsHeading: 'Gewünschtes Zeitfenster',
-        slotsSubheading: 'Die genaue Uhrzeit vereinbaren wir persönlich.',
-        timeWindowLabel: 'Zeitfenster',
-        timeWindows: {
-          flexible: {
-            label: 'Zeitlich flexibel',
-            hint: 'Tageszeit spielt keine Rolle',
-            summary: 'Zeitlich flexibel'
-          },
-          morning: {
-            label: 'Vormittag',
-            hint: 'ca. 07:30–11:30 Uhr',
-            summary: 'Vormittag (ca. 07:30–11:30 Uhr)'
-          },
-          midday: {
-            label: 'Über Mittag',
-            hint: 'ca. 11:30–14:00 Uhr',
-            summary: 'Über Mittag (ca. 11:30–14:00 Uhr)'
-          },
-          afternoon: {
-            label: 'Nachmittag',
-            hint: 'ca. 14:00–17:30 Uhr',
-            summary: 'Nachmittag (ca. 14:00–17:30 Uhr)'
-          },
-          evening: {
-            label: 'Abend',
-            hint: 'ca. 17:30–20:30 Uhr',
-            summary: 'Abend (ca. 17:30–20:30 Uhr)'
-          }
+        frequencyHeading: 'Wie oft?',
+        frequencies: {
+          daily_1: '1× täglich',
+          daily_2: '2× täglich',
+          every_2_3_days: 'Alle 2–3 Tage',
+          weekly_1: '1× pro Woche',
+          single_or_arrange: 'Einzeltermin / nach Absprache'
         },
         blockedDayTitle: 'Gesperrter Tag (kein Einsatz)',
-        selectedSingle: 'Gewählt: {start} (1 Einsatztag)',
-        selectedRange: 'Zeitraum: {start} bis {end} ({active} {activeLabel})',
-        skippedNotice: '{count} Sperrtag im Zeitraum nicht verrechnet',
-        skippedNoticePlural: '{count} Sperrtage im Zeitraum nicht verrechnet',
-        overnightShort: 'Übernachtung vor Ort',
-        recapSingle: 'Termin: {start} · Zeitfenster: {time}',
-        recapRange: 'Zeitraum: {start} bis {end} · Zeitfenster: {time}',
+        selectedSingle: 'Gewählt: {start} (1 Tag)',
+        selectedRange: 'Zeitraum: {start} – {end} ({active} {activeLabel})',
+        skippedNotice: '{count} Sperrtag im Zeitraum',
+        skippedNoticePlural: '{count} Sperrtage im Zeitraum',
         changeBtn: 'Ändern',
 
         labelName: 'Vor- und Nachname *',
@@ -1165,35 +1144,28 @@
         phPhone: 'z.B. 079 123 45 67',
         labelEmail: 'E-Mail-Adresse *',
         phEmail: 'name@beispiel.ch',
-        labelAddress: 'Adresse & PLZ / Ort *',
-        phAddress: 'z.B. Dorfstrasse 12, 6372 Ennetmoos',
-        labelPets: 'Tierart(en) & Name(n)',
-        phPets: 'z.B. 2 Katzen (Milo & Luna), 1 Pferd',
-        labelKey: 'Schlüsselübergabe',
-        keyOptions: [
-          'Persönliche Übergabe & Kennenlernen vorab',
-          'Schlüsselbox / Zahlencode vor Ort',
-          'Schlüssel bereits hinterlegt'
-        ],
-        labelNotes: 'Ihre Angaben & individuellen Wünsche',
-        phNotes: 'Beschreiben Sie hier kurz Ihre Tiere oder Aufgaben sowie alles, was Sie zusätzlich benötigen oder was nicht aufgeführt ist (z. B. Mehrfachbesuche pro Tag, besondere Routinen, spezielle Wünsche).',
+        labelLocation: 'PLZ & Ort *',
+        phLocation: 'PLZ und Wohnort',
+        labelPets: 'Tierart(en) & Anzahl *',
+        phPets: 'z. B. 2 Katzen, 1 Hund, 2 Pferde',
+        noPetsLabel: 'Keine Tiere (nur Haus / Garten)',
+        labelNotes: 'Aufgaben & Ablauf *',
+        phNotes: 'Bitte beschreiben Sie den Einsatz kurz stichwortartig (z. B. Füttern, Ausmisten, Pflanzen giessen, Medikamente, besondere Routinen).',
         ndsgConsent: 'Ich stimme zu, dass meine Angaben gemäss Schweizer Datenschutzgesetz (nDSG) zur Terminprüfung und Kontaktaufnahme durch <strong class="text-timber">Hütedienst Gabriel</strong> verwendet werden. *',
-        nonBindingBoxTitle: 'Komplett unverbindliche Anfrage',
-        nonBindingBoxBody: 'Sie müssen noch nichts bezahlen und gehen keinerlei Verpflichtung ein. Ich prüfe meine Verfügbarkeit und melde mich bei Ihnen. Auch meine Zusage verpflichtet Sie noch zu nichts – ein Einsatz kommt erst nach Ihrer definitiven Rückbestätigung zustande.',
-        noInfo: 'Keine Angabe',
-        noNotes: 'Keine besonderen Angaben',
 
         confirmStatus: 'Status: Unverbindliche Anfrage erfasst • Prüfung durch Manuela Gabriel',
         confirmHeading: 'Herzlichen Dank für Ihre Anfrage!',
         confirmCopy: 'Ihre Angaben wurden übermittelt. Sie können die Anfrage zusätzlich per E-Mail oder WhatsApp senden und den Termin direkt in Ihren Kalender speichern.',
         receiptRef: 'Referenz-Nr.',
-        receiptService: 'Leistung & Dauer:',
+        receiptService: 'Leistung:',
         receiptPeriod: 'Zeitraum:',
-        receiptTimeWindow: 'Zeitfenster:',
-        receiptLocation: 'Einsatzort:',
+        receiptFrequency: 'Häufigkeit:',
+        receiptTravel: 'Anfahrt:',
+        receiptRate: 'Tarif / Ansatz:',
+        receiptLocation: 'PLZ & Ort:',
         receiptContact: 'Kontakt:',
-        receiptNotes: 'Ihre Angaben & individuellen Wünsche:',
-        receiptTotal: 'Unverbindlicher Richtpreis:',
+        receiptPets: 'Tierart(en) & Anzahl:',
+        receiptNotes: 'Aufgaben & Ablauf:',
         openEmailBtn: 'In E-Mail-App öffnen',
         whatsappBtn: 'Per WhatsApp senden',
         icsBtn: '.ics Kalendereintrag',
@@ -1227,7 +1199,7 @@
         adminWhatsappLabel: 'WhatsApp-Nummer (optional, +41…)',
         adminAutoMailto: 'E-Mail-Programm & Google-Formular beim Absenden automatisch auslösen (<code class="bg-tint px-1 rounded">mailto:</code> + Connector)',
         adminBlockedTitle: 'Wöchentliche Sperrtage (Negative Blockierung)',
-        adminBlockedDesc: 'Deaktivierte Wochentage erscheinen im Buchungskalender durchgestrichen und werden bei mehrtägigen Zeiträumen nicht verrechnet (standardmässig sind alle Wochentage buchbar).',
+        adminBlockedDesc: 'Deaktivierte Wochentage erscheinen im Buchungskalender durchgestrichen (standardmässig sind alle Wochentage buchbar).',
         adminRequestsTitle: 'Lokal gespeicherte Buchungsanfragen',
         adminEmptyRequests: 'Noch keine lokalen Test- oder Buchungsanfragen in diesem Browser gespeichert.',
         adminApproveBtn: 'Bestätigen',
@@ -1236,6 +1208,7 @@
         adminCopyScript: 'Script kopieren',
         adminScriptDesc: 'Mit diesem kostenlosen Google Apps Script werden neue Einträge aus Ihrem Google Formular automatisch als <code class="bg-tint px-1 rounded">[ANFRAGE]</code>-Termin in Ihren privaten Google Kalender eingetragen.',
 
+        toastSelectDateFirst: 'Bitte wählen Sie zuerst ein Datum oder einen Zeitraum im Kalender.',
         toastMailto: 'E-Mail-Programm wird geöffnet & Anfrage an Google-Formular gesendet…',
         toastSubmitted: 'Unverbindliche Anfrage erfasst!',
         toastIcs: 'Kalenderdatei (.ics) heruntergeladen!',
@@ -1299,24 +1272,19 @@
           greeting: 'Grüezi Frau Gabriel,',
           intro: 'gerne möchte ich folgenden Einsatz unverbindlich über Hütedienst Gabriel anfragen:',
           secBooking: '--- ANFRAGEDETAILS ({id}) ---',
-          category: 'Kategorie',
-          rate: 'Einsatzdauer & Tarif',
-          overnightRate: 'Ab CHF {rate} / Nacht (auf Anfrage · definitiver Preis nach Kennenlernen und Absprache)',
-          hourlyRate: '{hours} pro Tag à CHF {rate}/Std. (= CHF {daily} / Tag)',
-          zone: 'Anfahrt',
+          category: 'Leistung',
+          rate: 'Tarif / Ansatz',
           period: 'Zeitraum',
-          rangeJoin: 'bis',
-          startTime: 'Zeitfenster',
-          total: 'Unverbindlicher Richtpreis',
+          frequency: 'Häufigkeit',
+          zone: 'Anfahrt',
           secClient: '--- KUNDENDATEN ---',
-          name: 'Name',
+          name: 'Vor- und Nachname',
           phone: 'Telefon / WhatsApp',
-          email: 'E-Mail',
-          address: 'Adresse / PLZ',
-          secNotes: '--- ANGABEN & INDIVIDUELLE WÜNSCHE ---',
-          pets: 'Tierart(en) & Name(n)',
-          key: 'Schlüsselübergabe',
-          notes: 'Ihre Angaben & individuellen Wünsche',
+          email: 'E-Mail-Adresse',
+          location: 'PLZ & Ort',
+          secNotes: '--- AUFGABEN & ABLAUF ---',
+          pets: 'Tierart(en) & Anzahl',
+          notes: 'Aufgaben & Ablauf',
           icsNote: 'Hinweis: Den Kalendereintrag (.ics) habe ich auf der Buchungsseite heruntergeladen und füge ihn bei Bedarf direkt als Anhang bei.',
           closing: 'Freundliche Grüsse'
         },
@@ -1342,117 +1310,81 @@
         backAria: 'Back',
 
         stepNav1: 'Service & area',
-        stepNav2: 'Date & time',
-        stepNav3: 'Contact & notes',
+        stepNav2: 'Dates & frequency',
+        stepNav3: 'Contact & details',
         stepNav1Short: 'Service',
-        stepNav2Short: 'Date',
+        stepNav2Short: 'Dates',
         stepNav3Short: 'Contact',
 
         step1Title: 'Choose service & location',
         step1Subtitle: 'Step 1 of 3 · Non-binding booking inquiry',
-        step2Title: 'Choose date range & time',
-        step2Subtitle: 'Step 2 of 3 · Select start and end dates on the calendar',
+        step2Title: 'Choose dates & frequency',
+        step2TitleOvernight: 'Choose dates',
+        step2Subtitle: 'Step 2 of 3 · Select a single day or date range on the calendar',
         step3Title: 'Pet, home & contact details',
         step3Subtitle: 'Step 3 of 3 · Care instructions & contact',
         step4Title: 'Inquiry recorded (non-binding)',
         step4Subtitle: 'Synced to Google Form · Email, WhatsApp & calendar ready',
 
-        ctaStep1: 'Choose date & time',
+        ctaStep1: 'Choose dates',
         ctaStep2: 'Continue to details',
         ctaStep3: 'Send non-binding inquiry',
-        totalLabel: 'Total',
-        detailsToggle: 'Breakdown',
+        detailsToggle: 'Summary',
 
         dossierTitle: 'Non-binding inquiry',
-        dossierSelectedService: 'Selected service',
-        dossierBase: 'Base service / day',
+        dossierSelectedService: 'Service',
+        dossierPeriod: 'Period',
+        dossierFrequency: 'Frequency',
         dossierTravel: 'Travel',
-        dossierSubtotalDay: 'Base service × active days',
-        dossierSubtotalNight: 'Overnight × nights',
-        dossierSchedule: 'Selected period',
-        dossierNoObligation: 'No payment required yet',
+        dossierRate: 'Rate',
+        dossierPriceByArrangement: 'Total price by personal arrangement',
+        nonBindingHint: 'Your inquiry is non-binding. We will clarify all details personally first.',
 
         unitPerHour: 'hourly rate',
         unitPerNight: 'on request',
         priceFrom: 'from {amount}',
-        priceFromOnRequest: 'from {amount} (on request)',
-        pricePlusTravelOnRequest: '{amount} + travel (on request)',
-        priceFromExclTravelOnRequest: 'from {amount} (excl. travel, on request)',
-        onRequestSuffix: '(on request)',
-        travelExclHint: 'excl. travel by arrangement',
+        hourlyRateLabel: 'CHF {rate} / hr',
+        overnightRateLabel: 'Price on request',
+        overnightRateDetail: 'Price on request (from CHF {rate} / night, by arrangement)',
+        minBookingHint: 'Minimum booking: 1 hour',
         travelIncludedValue: 'Included',
         travelPerVisit: '+CHF {fee} / visit',
-        travelOneTime: 'once per stay',
         travelOnRequest: 'on request',
         perHourShort: '/hr',
-        hourShort: 'hrs',
-        perDay: '/ day',
-        perDayCompact: '/day',
         daySingular: 'day',
         dayPlural: 'days',
         activeDaySingular: 'visit day',
         activeDayPlural: 'visit days',
 
-        hoursTitle: 'Desired duration per day',
-        hoursSubtitle: 'Minimum booking: 1 hour',
-        stepMinus30: '− 30 min',
-        stepPlus30: '+ 30 min',
-        hoursLongerHint: 'Longer visits (over 4 hrs) by personal arrangement.',
-        overnightTitle: 'Overnight on-site stay (on request)',
-        overnightSubtitle: 'Overnight presence after a personal meet-and-greet and individual agreement',
-        overnightPill: 'From CHF {rate} per night (final price by agreement)',
-
         zonesHeading: 'Location & travel',
         zonesSubheading: 'Choose your area – any travel fees apply per visit.',
 
-        rangeHeaderTitle: 'Select date range on calendar (start & end date)',
-        holidaySubtext: 'Ideal for home, pet, or stable service during your holidays',
-        rangeHintIdle: 'Click your start date on the calendar, then click your end date.',
-        rangeHintPickEnd: 'Start date set ({start}) — now click your end date (or click {start} again for 1 day).',
+        rangeHeaderTitle: 'Select date range on calendar (From – Until)',
+        holidaySubtext: 'Ideal for single visits or holiday care',
+        rangeHintIdle: 'Click a date on the calendar (1 click = single day, 2nd click = date range).',
+        rangeHintPickEnd: 'Start date set ({start}) – click your end date or continue directly for 1 day.',
         startDateLabel: 'Start date (From)',
         endDateLabel: 'End date (Until)',
-        endDatePending: 'Click end date on calendar…',
+        startDatePending: 'Choose start date on calendar…',
+        endDatePending: 'Choose end date on calendar…',
+        dateNotSelected: 'Not selected yet',
+        dateNotSelectedHint: 'No date selected yet – click the desired day on the calendar.',
         singleDayBtn: 'Single day',
         prevMonth: 'Previous',
         nextMonth: 'Next',
-        slotsHeading: 'Preferred time window',
-        slotsSubheading: 'We will agree on the exact time personally.',
-        timeWindowLabel: 'Time window',
-        timeWindows: {
-          flexible: {
-            label: 'Flexible timing',
-            hint: 'Time of day does not matter',
-            summary: 'Flexible timing'
-          },
-          morning: {
-            label: 'Morning',
-            hint: 'approx. 07:30–11:30',
-            summary: 'Morning (approx. 07:30–11:30)'
-          },
-          midday: {
-            label: 'Midday',
-            hint: 'approx. 11:30–14:00',
-            summary: 'Midday (approx. 11:30–14:00)'
-          },
-          afternoon: {
-            label: 'Afternoon',
-            hint: 'approx. 14:00–17:30',
-            summary: 'Afternoon (approx. 14:00–17:30)'
-          },
-          evening: {
-            label: 'Evening',
-            hint: 'approx. 17:30–20:30',
-            summary: 'Evening (approx. 17:30–20:30)'
-          }
+        frequencyHeading: 'How often?',
+        frequencies: {
+          daily_1: '1× daily',
+          daily_2: '2× daily',
+          every_2_3_days: 'Every 2–3 days',
+          weekly_1: '1× per week',
+          single_or_arrange: 'Single visit / by arrangement'
         },
         blockedDayTitle: 'Blocked day (no visit)',
-        selectedSingle: 'Selected: {start} (1 visit day)',
-        selectedRange: 'Range: {start} to {end} ({active} {activeLabel})',
-        skippedNotice: '{count} blocked day excluded from total',
-        skippedNoticePlural: '{count} blocked days excluded from total',
-        overnightShort: 'Overnight on-site',
-        recapSingle: 'Date: {start} · Time window: {time}',
-        recapRange: 'Range: {start} to {end} · Time window: {time}',
+        selectedSingle: 'Selected: {start} (1 day)',
+        selectedRange: 'Range: {start} – {end} ({active} {activeLabel})',
+        skippedNotice: '{count} blocked day in period',
+        skippedNoticePlural: '{count} blocked days in period',
         changeBtn: 'Edit',
 
         labelName: 'Full name *',
@@ -1461,35 +1393,28 @@
         phPhone: 'e.g. 079 123 45 67',
         labelEmail: 'Email address *',
         phEmail: 'name@example.ch',
-        labelAddress: 'Street address & postal code / town *',
-        phAddress: 'e.g. Dorfstrasse 12, 6372 Ennetmoos',
-        labelPets: 'Pet species & name(s)',
-        phPets: 'e.g. 2 cats (Milo & Luna), 1 horse',
-        labelKey: 'Key handover',
-        keyOptions: [
-          'Personal handover & meet-and-greet beforehand',
-          'Key lockbox / code on site',
-          'Key already deposited'
-        ],
-        labelNotes: 'Your details & individual wishes',
-        phNotes: 'Briefly describe your pets or tasks as well as anything else you need or that is not listed (e.g. multiple visits per day, special routines, individual wishes).',
+        labelLocation: 'Postal code & town *',
+        phLocation: 'Postal code and town',
+        labelPets: 'Pet species & count *',
+        phPets: 'e.g. 2 cats, 1 dog, 2 horses',
+        noPetsLabel: 'No pets (home / garden only)',
+        labelNotes: 'Tasks & routine *',
+        phNotes: 'Please briefly describe the visit in bullet points (e.g. feeding, mucking out, watering plants, medication, special routines).',
         ndsgConsent: 'I agree that my details may be used by <strong class="text-timber">Hütedienst Gabriel</strong> in accordance with the Swiss Federal Act on Data Protection (FADP) to review availability and contact me. *',
-        nonBindingBoxTitle: 'Completely non-binding inquiry',
-        nonBindingBoxBody: 'You do not need to pay anything yet and incur no obligation whatsoever. I will check my availability and get back to you. Even my confirmation does not bind you to anything — a service only takes place after your final confirmation.',
-        noInfo: 'Not specified',
-        noNotes: 'No special notes',
 
         confirmStatus: 'Status: Non-binding inquiry recorded • Review by Manuela Gabriel',
         confirmHeading: 'Thank you for your request!',
         confirmCopy: 'Your details have been submitted. You can also send your inquiry directly via email or WhatsApp and add the dates to your calendar.',
         receiptRef: 'Reference',
-        receiptService: 'Service & duration:',
+        receiptService: 'Service:',
         receiptPeriod: 'Period:',
-        receiptTimeWindow: 'Time window:',
-        receiptLocation: 'Location:',
+        receiptFrequency: 'Frequency:',
+        receiptTravel: 'Travel:',
+        receiptRate: 'Rate:',
+        receiptLocation: 'Postal code & town:',
         receiptContact: 'Contact:',
-        receiptNotes: 'Your details & individual wishes:',
-        receiptTotal: 'Non-binding guide price:',
+        receiptPets: 'Pet species & count:',
+        receiptNotes: 'Tasks & routine:',
         openEmailBtn: 'Open in email app',
         whatsappBtn: 'Send via WhatsApp',
         icsBtn: '.ics calendar file',
@@ -1523,7 +1448,7 @@
         adminWhatsappLabel: 'WhatsApp number (optional, +41…)',
         adminAutoMailto: 'Automatically trigger email app & Google Form on submit (<code class="bg-tint px-1 rounded">mailto:</code> + Connector)',
         adminBlockedTitle: 'Weekly blocked days',
-        adminBlockedDesc: 'Disabled weekdays appear crossed out on the calendar and are automatically excluded from multi-day billing (all weekdays are open by default).',
+        adminBlockedDesc: 'Disabled weekdays appear crossed out on the calendar (all weekdays are open by default).',
         adminRequestsTitle: 'Locally saved booking inquiries',
         adminEmptyRequests: 'No local test or booking inquiries stored in this browser yet.',
         adminApproveBtn: 'Confirm',
@@ -1532,6 +1457,7 @@
         adminCopyScript: 'Copy script',
         adminScriptDesc: 'This free Google Apps Script automatically adds new Google Form submissions as <code class="bg-tint px-1 rounded">[ANFRAGE]</code> events in your private Google Calendar.',
 
+        toastSelectDateFirst: 'Please select a date or date range on the calendar first.',
         toastMailto: 'Opening email app & submitting to Google Form…',
         toastSubmitted: 'Non-binding inquiry recorded!',
         toastIcs: 'Calendar file (.ics) downloaded!',
@@ -1595,24 +1521,19 @@
           greeting: 'Hello Ms Gabriel,',
           intro: 'I would like to make a non-binding inquiry for the following service via Hütedienst Gabriel:',
           secBooking: '--- INQUIRY DETAILS ({id}) ---',
-          category: 'Category',
-          rate: 'Duration & rate',
-          overnightRate: 'From CHF {rate} / night (on request · final price after meet-and-greet and agreement)',
-          hourlyRate: '{hours} per day at CHF {rate}/hr (= CHF {daily} / day)',
-          zone: 'Travel',
+          category: 'Service',
+          rate: 'Rate',
           period: 'Period',
-          rangeJoin: 'to',
-          startTime: 'Time window',
-          total: 'Non-binding guide price',
+          frequency: 'Frequency',
+          zone: 'Travel',
           secClient: '--- CLIENT DETAILS ---',
-          name: 'Name',
+          name: 'Full name',
           phone: 'Phone / WhatsApp',
-          email: 'Email',
-          address: 'Address / Postal code',
-          secNotes: '--- DETAILS & INDIVIDUAL WISHES ---',
-          pets: 'Pet(s) & name(s)',
-          key: 'Key handover',
-          notes: 'Your details & individual wishes',
+          email: 'Email address',
+          location: 'Postal code & town',
+          secNotes: '--- TASKS & ROUTINE ---',
+          pets: 'Pet species & count',
+          notes: 'Tasks & routine',
           icsNote: 'Note: I have downloaded the calendar entry (.ics) from the booking page and can attach it directly if needed.',
           closing: 'Kind regards'
         },
@@ -1639,117 +1560,81 @@
         backAria: 'Indietro',
 
         stepNav1: 'Servizio & luogo',
-        stepNav2: 'Data & ora',
+        stepNav2: 'Periodo & frequenza',
         stepNav3: 'Contatto & note',
         stepNav1Short: 'Servizio',
-        stepNav2Short: 'Data',
+        stepNav2Short: 'Periodo',
         stepNav3Short: 'Contatto',
 
         step1Title: 'Scegli servizio e luogo',
         step1Subtitle: 'Passo 1 di 3 · Richiesta non vincolante',
-        step2Title: 'Scegli periodo e orario',
-        step2Subtitle: 'Passo 2 di 3 · Seleziona data d’inizio e fine nel calendario',
+        step2Title: 'Scegli periodo e frequenza',
+        step2TitleOvernight: 'Scegli periodo',
+        step2Subtitle: 'Passo 2 di 3 · Seleziona un giorno o un periodo nel calendario',
         step3Title: 'Dati animali, casa & contatto',
         step3Subtitle: 'Passo 3 di 3 · Indicazioni e recapiti',
         step4Title: 'Richiesta registrata (non vincolante)',
         step4Subtitle: 'Inviato a Google Form · E-mail, WhatsApp & calendario pronti',
 
-        ctaStep1: 'Scegli data e orario',
+        ctaStep1: 'Scegli periodo',
         ctaStep2: 'Continua ai dati',
         ctaStep3: 'Invia richiesta non vincolante',
-        totalLabel: 'Totale',
-        detailsToggle: 'Dettagli',
+        detailsToggle: 'Riepilogo',
 
         dossierTitle: 'Richiesta non vincolante',
-        dossierSelectedService: 'Servizio scelto',
-        dossierBase: 'Servizio base / giorno',
+        dossierSelectedService: 'Servizio',
+        dossierPeriod: 'Periodo',
+        dossierFrequency: 'Frequenza',
         dossierTravel: 'Trasferta',
-        dossierSubtotalDay: 'Servizio base × giorni attivi',
-        dossierSubtotalNight: 'Pernottamento × notti',
-        dossierSchedule: 'Periodo desiderato',
-        dossierNoObligation: 'Nessun pagamento ancora richiesto',
+        dossierRate: 'Tariffa / base',
+        dossierPriceByArrangement: 'Prezzo complessivo su accordo personale',
+        nonBindingHint: 'La vostra richiesta non è vincolante. Chiariamo prima personalmente tutti i dettagli.',
 
         unitPerHour: 'tariffa oraria',
         unitPerNight: 'su richiesta',
         priceFrom: 'da {amount}',
-        priceFromOnRequest: 'da {amount} (su richiesta)',
-        pricePlusTravelOnRequest: '{amount} + trasferta (su richiesta)',
-        priceFromExclTravelOnRequest: 'da {amount} (escl. trasferta, su richiesta)',
-        onRequestSuffix: '(su richiesta)',
-        travelExclHint: 'escl. trasferta su accordo',
+        hourlyRateLabel: 'CHF {rate} / ora',
+        overnightRateLabel: 'Prezzo su richiesta',
+        overnightRateDetail: 'Prezzo su richiesta (da CHF {rate} / notte, su accordo)',
+        minBookingHint: 'Durata minima: 1 ora',
         travelIncludedValue: 'Inclusa',
         travelPerVisit: '+CHF {fee} / visita',
-        travelOneTime: 'una tantum per soggiorno',
         travelOnRequest: 'su richiesta',
         perHourShort: '/ora',
-        hourShort: 'ore',
-        perDay: '/ giorno',
-        perDayCompact: '/giorno',
         daySingular: 'giorno',
         dayPlural: 'giorni',
         activeDaySingular: 'giorno attivo',
         activeDayPlural: 'giorni attivi',
 
-        hoursTitle: 'Durata desiderata al giorno',
-        hoursSubtitle: 'Durata minima: 1 ora',
-        stepMinus30: '− 30 min',
-        stepPlus30: '+ 30 min',
-        hoursLongerHint: 'Interventi più lunghi (oltre 4 ore) su accordo personale.',
-        overnightTitle: 'Pernottamento sul posto (su richiesta)',
-        overnightSubtitle: 'Presenza notturna dopo incontro conoscitivo personale e accordo individuale',
-        overnightPill: 'Da CHF {rate} a notte (prezzo definitivo su accordo)',
-
         zonesHeading: 'Luogo & trasferta',
         zonesSubheading: 'Scegli la tua zona – eventuali spese di trasferta valgono per visita.',
 
-        rangeHeaderTitle: 'Seleziona il periodo nel calendario (inizio & fine)',
-        holidaySubtext: 'Ideale per servizio casa, animali o stalla durante le vacanze',
-        rangeHintIdle: 'Clicca sulla data d’inizio nel calendario e poi sulla data di fine.',
-        rangeHintPickEnd: 'Inizio scelto ({start}) — ora clicca sulla data di fine (o di nuovo su {start} per 1 giorno).',
+        rangeHeaderTitle: 'Seleziona il periodo nel calendario (Dal – Al)',
+        holidaySubtext: 'Ideale per singoli interventi o servizio durante le vacanze',
+        rangeHintIdle: 'Clicca su una data nel calendario (1 clic = giorno singolo, 2° clic = periodo).',
+        rangeHintPickEnd: 'Inizio scelto ({start}) – clicca sulla data di fine o continua direttamente per 1 giorno.',
         startDateLabel: 'Data d’inizio (Dal)',
         endDateLabel: 'Data di fine (Al)',
-        endDatePending: 'Scegli la fine nel calendario…',
+        startDatePending: 'Scegli inizio nel calendario…',
+        endDatePending: 'Scegli fine nel calendario…',
+        dateNotSelected: 'Non ancora selezionato',
+        dateNotSelectedHint: 'Nessuna data selezionata – clicca nel calendario sul giorno desiderato.',
         singleDayBtn: 'Solo 1 giorno',
         prevMonth: 'Precedente',
         nextMonth: 'Successivo',
-        slotsHeading: 'Fascia oraria desiderata',
-        slotsSubheading: 'Concordiamo personalmente l’orario esatto.',
-        timeWindowLabel: 'Fascia oraria',
-        timeWindows: {
-          flexible: {
-            label: 'Orario flessibile',
-            hint: 'La fascia oraria non ha importanza',
-            summary: 'Orario flessibile'
-          },
-          morning: {
-            label: 'Mattina',
-            hint: 'ca. 07:30–11:30',
-            summary: 'Mattina (ca. 07:30–11:30)'
-          },
-          midday: {
-            label: 'Mezzogiorno',
-            hint: 'ca. 11:30–14:00',
-            summary: 'Mezzogiorno (ca. 11:30–14:00)'
-          },
-          afternoon: {
-            label: 'Pomeriggio',
-            hint: 'ca. 14:00–17:30',
-            summary: 'Pomeriggio (ca. 14:00–17:30)'
-          },
-          evening: {
-            label: 'Sera',
-            hint: 'ca. 17:30–20:30',
-            summary: 'Sera (ca. 17:30–20:30)'
-          }
+        frequencyHeading: 'Con quale frequenza?',
+        frequencies: {
+          daily_1: '1× al giorno',
+          daily_2: '2× al giorno',
+          every_2_3_days: 'Ogni 2–3 giorni',
+          weekly_1: '1× a settimana',
+          single_or_arrange: 'Visita singola / su accordo'
         },
         blockedDayTitle: 'Giorno bloccato (nessuna visita)',
-        selectedSingle: 'Selezionato: {start} (1 giorno attivo)',
-        selectedRange: 'Periodo: {start} al {end} ({active} {activeLabel})',
-        skippedNotice: '{count} giorno bloccato escluso dal totale',
-        skippedNoticePlural: '{count} giorni bloccati esclusi dal totale',
-        overnightShort: 'Pernottamento sul posto',
-        recapSingle: 'Data: {start} · Fascia oraria: {time}',
-        recapRange: 'Periodo: {start} al {end} · Fascia oraria: {time}',
+        selectedSingle: 'Selezionato: {start} (1 giorno)',
+        selectedRange: 'Periodo: {start} – {end} ({active} {activeLabel})',
+        skippedNotice: '{count} giorno bloccato nel periodo',
+        skippedNoticePlural: '{count} giorni bloccati nel periodo',
         changeBtn: 'Modifica',
 
         labelName: 'Nome e cognome *',
@@ -1758,35 +1643,28 @@
         phPhone: 'es. 079 123 45 67',
         labelEmail: 'Indirizzo e-mail *',
         phEmail: 'nome@esempio.ch',
-        labelAddress: 'Indirizzo e NPA / Località *',
-        phAddress: 'es. Dorfstrasse 12, 6372 Ennetmoos',
-        labelPets: 'Specie e nome/i degli animali',
-        phPets: 'es. 2 gatti (Milo & Luna), 1 cavallo',
-        labelKey: 'Consegna chiavi',
-        keyOptions: [
-          'Consegna di persona e incontro conoscitivo',
-          'Cassetta portachiavi / codice sul posto',
-          'Chiavi già depositate'
-        ],
-        labelNotes: 'Le sue indicazioni e richieste individuali',
-        phNotes: 'Descriva brevemente i suoi animali o compiti nonché tutto ciò di cui ha bisogno in aggiunta o che non è elencato (es. più visite al giorno, routine particolari, richieste speciali).',
+        labelLocation: 'NPA & località *',
+        phLocation: 'NPA e località',
+        labelPets: 'Specie e numero di animali *',
+        phPets: 'es. 2 gatti, 1 cane, 2 cavalli',
+        noPetsLabel: 'Nessun animale (solo casa / giardino)',
+        labelNotes: 'Compiti & svolgimento *',
+        phNotes: 'Descriva brevemente l’intervento per punti (es. pasti, pulizia stalla, annaffiare piante, farmaci, routine particolari).',
         ndsgConsent: 'Accetto che i miei dati siano trattati da <strong class="text-timber">Hütedienst Gabriel</strong> ai sensi della legge svizzera sulla protezione dei dati (LPD) per verificare la disponibilità e contattarmi. *',
-        nonBindingBoxTitle: 'Richiesta completamente non vincolante',
-        nonBindingBoxBody: 'Non deve ancora pagare nulla e non assume alcun impegno. Verifico la mia disponibilità e la ricontatto. Anche la mia conferma non la vincola a nulla – l’intervento ha luogo solo dopo la sua conferma definitiva.',
-        noInfo: 'Non indicato',
-        noNotes: 'Nessuna indicazione particolare',
 
         confirmStatus: 'Stato: Richiesta non vincolante registrata • Verifica di Manuela Gabriel',
         confirmHeading: 'Grazie mille per la tua richiesta!',
         confirmCopy: 'I tuoi dati sono stati inviati. Puoi anche inviare la richiesta via e-mail o WhatsApp e salvare le date nel calendario.',
         receiptRef: 'Riferimento',
-        receiptService: 'Servizio & durata:',
+        receiptService: 'Servizio:',
         receiptPeriod: 'Periodo:',
-        receiptTimeWindow: 'Fascia oraria:',
-        receiptLocation: 'Luogo:',
+        receiptFrequency: 'Frequenza:',
+        receiptTravel: 'Trasferta:',
+        receiptRate: 'Tariffa / base:',
+        receiptLocation: 'NPA & località:',
         receiptContact: 'Contatto:',
-        receiptNotes: 'Le sue indicazioni e richieste individuali:',
-        receiptTotal: 'Prezzo indicativo non vincolante:',
+        receiptPets: 'Specie e numero di animali:',
+        receiptNotes: 'Compiti & svolgimento:',
         openEmailBtn: 'Apri nell’app e-mail',
         whatsappBtn: 'Invia su WhatsApp',
         icsBtn: 'File calendario .ics',
@@ -1820,7 +1698,7 @@
         adminWhatsappLabel: 'Numero WhatsApp (opzionale, +41…)',
         adminAutoMailto: 'Apri automaticamente app e-mail & Google Form all’invio (<code class="bg-tint px-1 rounded">mailto:</code> + Connettore)',
         adminBlockedTitle: 'Giorni settimanali bloccati',
-        adminBlockedDesc: 'I giorni disattivati appaiono barrati nel calendario e vengono esclusi dal totale nei periodi di più giorni (di default tutti i giorni sono disponibili).',
+        adminBlockedDesc: 'I giorni disattivati appaiono barrati nel calendario (di default tutti i giorni sono disponibili).',
         adminRequestsTitle: 'Richieste salvate localmente',
         adminEmptyRequests: 'Nessuna richiesta salvata localmente in questo browser.',
         adminApproveBtn: 'Conferma',
@@ -1829,6 +1707,7 @@
         adminCopyScript: 'Copia script',
         adminScriptDesc: 'Questo script Google Apps Script gratuito inserisce automaticamente le nuove richieste del modulo come evento <code class="bg-tint px-1 rounded">[ANFRAGE]</code> nel tuo Google Calendar privato.',
 
+        toastSelectDateFirst: 'Seleziona prima una data o un periodo nel calendario.',
         toastMailto: 'Apertura app e-mail e invio a Google Form…',
         toastSubmitted: 'Richiesta non vincolante registrata!',
         toastIcs: 'File calendario (.ics) scaricato!',
@@ -1892,24 +1771,19 @@
           greeting: 'Gentile Signora Gabriel,',
           intro: 'desidero inviare una richiesta non vincolante per il seguente servizio tramite Hütedienst Gabriel:',
           secBooking: '--- DETTAGLI RICHIESTA ({id}) ---',
-          category: 'Categoria',
-          rate: 'Durata & tariffa',
-          overnightRate: 'Da CHF {rate} / notte (su richiesta · prezzo definitivo dopo incontro conoscitivo e accordo)',
-          hourlyRate: '{hours} al giorno a CHF {rate}/ora (= CHF {daily} / giorno)',
-          zone: 'Trasferta',
+          category: 'Servizio',
+          rate: 'Tariffa / base',
           period: 'Periodo',
-          rangeJoin: 'al',
-          startTime: 'Fascia oraria',
-          total: 'Prezzo indicativo non vincolante',
+          frequency: 'Frequenza',
+          zone: 'Trasferta',
           secClient: '--- DATI CLIENTE ---',
-          name: 'Nome',
+          name: 'Nome e cognome',
           phone: 'Telefono / WhatsApp',
-          email: 'E-mail',
-          address: 'Indirizzo / NPA',
-          secNotes: '--- INDICAZIONI & RICHIESTE INDIVIDUALI ---',
-          pets: 'Animale/i & nome/i',
-          key: 'Consegna chiavi',
-          notes: 'Le sue indicazioni e richieste individuali',
+          email: 'Indirizzo e-mail',
+          location: 'NPA & località',
+          secNotes: '--- COMPITI & SVOLGIMENTO ---',
+          pets: 'Specie e numero di animali',
+          notes: 'Compiti & svolgimento',
           icsNote: 'Nota: ho scaricato il file calendario (.ics) dalla pagina di prenotazione e posso allegarlo se necessario.',
           closing: 'Cordiali saluti'
         },
@@ -1930,28 +1804,18 @@
         id: 'group_a',
         hourlyRate: 50,
         billingType: 'hourly',
-        defaultHours: 1,
-        minHours: 1,
-        maxHours: 4,
         image: 'assets/service-haus-garten.webp?v=2'
       },
       {
         id: 'group_b',
         hourlyRate: 65,
         billingType: 'hourly',
-        defaultHours: 1,
-        minHours: 1,
-        maxHours: 4,
         image: 'assets/service-stall-weide.webp?v=2'
       },
       {
         id: 'overnight',
         flatNightRate: 150,
         billingType: 'overnight',
-        defaultHours: 12,
-        minHours: 10,
-        maxHours: 14,
-        presets: [12],
         image: 'assets/uebernachtung.png'
       }
     ];
@@ -1962,12 +1826,12 @@
       { id: 'other', fee: 0, isOnRequest: true }
     ];
 
-    const TIME_WINDOWS = [
-      { id: 'flexible', googleFormFallback: '09:00' },
-      { id: 'morning', googleFormFallback: '09:00' },
-      { id: 'midday', googleFormFallback: '12:00' },
-      { id: 'afternoon', googleFormFallback: '15:00' },
-      { id: 'evening', googleFormFallback: '18:30' }
+    const FREQUENCIES = [
+      { id: 'daily_1' },
+      { id: 'daily_2' },
+      { id: 'every_2_3_days' },
+      { id: 'weekly_1' },
+      { id: 'single_or_arrange' }
     ];
 
     const DEFAULT_HOST_EMAIL = 'manoualady@gmail.com';
@@ -2065,16 +1929,16 @@
       maxReachedStep: 1,
       mobileDrawerOpen: false,
       selectedServiceId: 'group_a',
-      hoursPerDay: 1,
       selectedZoneId: 'included',
-      visitDays: 1,
+      selectedFrequency: 'daily_1',
+      noPets: false,
+      visitDays: 0,
       calendarYear: new Date().getFullYear(),
       calendarMonth: new Date().getMonth(),
       selectedDateStr: '',
       endDateStr: '',
       hoverDateStr: '',
       rangeStep: 'pick_start',
-      selectedTime: 'flexible',
       hostEmail: resolveInitialHostEmail(),
       hostWhatsapp: safeGetStorage('hg_host_whatsapp', DEFAULT_HOST_WHATSAPP),
       autoOpenMailto: safeGetStorage('hg_auto_mailto', 'true') !== 'false',
@@ -2105,9 +1969,13 @@
       return dict().zones[zoneId] || I18N.de.zones[zoneId];
     }
 
-    function getTimeWindowText(windowId, langDict = dict()) {
-      const id = windowId && TIME_WINDOWS.some(w => w.id === windowId) ? windowId : TIME_WINDOWS[0].id;
-      return (langDict.timeWindows && langDict.timeWindows[id]) || I18N.de.timeWindows[id];
+    function getFrequencyLabel(freqId, langDict = dict()) {
+      const id = freqId && FREQUENCIES.some(f => f.id === freqId) ? freqId : FREQUENCIES[0].id;
+      return (langDict.frequencies && langDict.frequencies[id]) || I18N.de.frequencies[id];
+    }
+
+    function getFrequencyLabelDE(freqId) {
+      return getFrequencyLabel(freqId, I18N.de);
     }
 
     function formatDayCount(n) {
@@ -2116,16 +1984,6 @@
 
     function formatActiveDayCount(n) {
       return `${n} ${n === 1 ? t('activeDaySingular') : t('activeDayPlural')}`;
-    }
-
-    function formatTimeLabel(windowId) {
-      const wCopy = getTimeWindowText(windowId);
-      return wCopy ? wCopy.summary : String(windowId || '');
-    }
-
-    function formatTimeLabelDE(windowId) {
-      const wCopy = getTimeWindowText(windowId, I18N.de);
-      return wCopy ? wCopy.summary : String(windowId || '');
     }
 
     const CARD_INFO_HOVER_MS = 350;
@@ -2378,11 +2236,6 @@
         el.setAttribute('placeholder', t(key));
       });
 
-      const keySelect = document.getElementById('keyHandover');
-      const prevIdx = Math.max(0, keySelect.selectedIndex);
-      keySelect.innerHTML = d.keyOptions.map(opt => `<option value="${opt}">${opt}</option>`).join('');
-      keySelect.selectedIndex = Math.min(prevIdx, d.keyOptions.length - 1);
-
       const orderedDays = [1, 2, 3, 4, 5, 6, 0];
       document.getElementById('calendarWeekdayHeaders').innerHTML = orderedDays
         .map(idx => `<span class="text-xs font-semibold text-slateMoss py-1">${d.weekdays[idx]}</span>`)
@@ -2399,10 +2252,13 @@
       updateStepHeader();
       renderStep1();
       renderMonthCalendar();
-      renderTimeSlots();
+      renderFrequencySelector();
       updateBottomBarAndDossier();
       renderAdminPanel();
-      if (state.step === 3) populateStep3Recap();
+      if (state.step === 3) {
+        populateStep3Recap();
+        toggleNoPetsMode();
+      }
       if (state.lastBooking) {
         renderConfirmation(state.lastBooking);
       }
@@ -2433,14 +2289,13 @@
         adminBtn.classList.toggle('hidden', !state.isAdminMode);
       }
 
-      const firstAvail = findFirstAvailableTomorrow();
-      state.selectedDateStr = toISODate(firstAvail);
-      state.endDateStr = state.selectedDateStr;
-      state.calendarYear = firstAvail.getFullYear();
-      state.calendarMonth = firstAvail.getMonth();
+      const today = new Date();
+      state.selectedDateStr = '';
+      state.endDateStr = '';
+      state.calendarYear = today.getFullYear();
+      state.calendarMonth = today.getMonth();
+      state.selectedFrequency = FREQUENCIES[0].id;
       syncVisitDaysFromRange();
-
-      state.selectedTime = TIME_WINDOWS[0].id;
 
       document.getElementById('adminHostEmail').value = state.hostEmail;
       document.getElementById('adminHostWhatsapp').value = state.hostWhatsapp;
@@ -2472,6 +2327,7 @@
         }
       }, { passive: true });
 
+      toggleNoPetsMode();
       applyTranslations();
       loadPublicAvailability();
     }
@@ -2488,16 +2344,13 @@
           if (Array.isArray(data.blockedDates)) {
             state.blockedDates = data.blockedDates.filter(s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s));
           }
-          if (isDateBlocked(parseISODate(state.selectedDateStr), state.selectedDateStr)) {
-            const next = findFirstAvailableTomorrow();
-            state.selectedDateStr = toISODate(next);
-            state.endDateStr = state.selectedDateStr;
-            state.calendarYear = next.getFullYear();
-            state.calendarMonth = next.getMonth();
+          if (state.selectedDateStr && isDateBlocked(parseISODate(state.selectedDateStr), state.selectedDateStr)) {
+            state.selectedDateStr = '';
+            state.endDateStr = '';
           }
           syncVisitDaysFromRange();
           renderMonthCalendar();
-          renderTimeSlots();
+          renderFrequencySelector();
           updateBottomBarAndDossier();
           renderAdminPanel();
         })
@@ -2521,7 +2374,7 @@
     }
 
     // =========================================================================
-    // DATE, RANGE & PRICING CALCULATIONS
+    // DATE, RANGE & TRANSPARENT RATE HELPERS (NO TOTAL CALCULATOR)
     // =========================================================================
     function toISODate(d) {
       const pad = n => String(n).padStart(2, '0');
@@ -2538,18 +2391,21 @@
       return `${dict().weekdays[d.getDay()]}, ${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}`;
     }
 
-    function formatHours(h) {
-      const num = Number.isInteger(h) ? `${h}` : h.toFixed(1);
-      return `${num} ${t('hourShort')}`;
+    function formatSwissDateNumeric(d) {
+      const pad = n => String(n).padStart(2, '0');
+      return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}`;
     }
 
-    function formatCHF(val) {
-      return Number.isInteger(val) ? `CHF ${val}` : `CHF ${val.toFixed(2)}`;
+    function formatPeriodDisplay(startISO, endISO) {
+      if (!startISO) return '';
+      const startStr = formatSwissDateNumeric(parseISODate(startISO));
+      if (!endISO || endISO <= startISO) return startStr;
+      return `${startStr} – ${formatSwissDateNumeric(parseISODate(endISO))}`;
     }
 
     function getRangeStats(startISO = state.selectedDateStr, endISO = state.endDateStr || state.selectedDateStr) {
       if (!startISO) {
-        return { startISO: '', endISO: '', calendarDays: 1, activeDates: [], skippedDates: [], activeCount: 1 };
+        return { startISO: '', endISO: '', calendarDays: 0, activeDates: [], skippedDates: [], activeCount: 0 };
       }
       const safeEndISO = endISO && endISO >= startISO ? endISO : startISO;
       const startObj = parseISODate(startISO);
@@ -2587,7 +2443,7 @@
       state.visitDays = stats.activeCount;
       const labelEl = document.getElementById('visitDaysLabel');
       if (labelEl) {
-        labelEl.textContent = formatDayCount(state.visitDays);
+        labelEl.textContent = stats.activeCount > 0 ? formatDayCount(stats.activeCount) : '–';
       }
       return stats;
     }
@@ -2600,96 +2456,46 @@
       return ZONES.find(z => z.id === state.selectedZoneId) || ZONES[0];
     }
 
-    function formatServiceAmount(amount, service) {
-      return service && service.billingType === 'overnight'
-        ? t('priceFrom', { amount: formatCHF(amount) })
-        : formatCHF(amount);
+    function getServiceRateShortText(service) {
+      if (!service) return '';
+      if (service.billingType === 'overnight') {
+        return t('overnightRateLabel', { rate: service.flatNightRate });
+      }
+      return t('hourlyRateLabel', { rate: service.hourlyRate });
     }
 
-    function formatBookingPrice(amount, service, zone = getSelectedZone()) {
-      const isOvernight = Boolean(service && service.billingType === 'overnight');
-      const isTravelOnRequest = Boolean(zone && zone.isOnRequest);
-      const formatted = formatCHF(amount);
-      if (isOvernight && isTravelOnRequest) {
-        return t('priceFromExclTravelOnRequest', { amount: formatted });
+    function getServiceRateDetailText(service) {
+      if (!service) return '';
+      if (service.billingType === 'overnight') {
+        return t('overnightRateDetail', { rate: service.flatNightRate });
       }
-      if (isOvernight) {
-        return t('priceFromOnRequest', { amount: formatted });
-      }
-      if (isTravelOnRequest) {
-        return t('pricePlusTravelOnRequest', { amount: formatted });
-      }
-      return formatted;
+      return `${t('hourlyRateLabel', { rate: service.hourlyRate })} (${t('minBookingHint')})`;
     }
 
-    function formatCompactPriceParts(amount, service, zone = getSelectedZone()) {
-      const isOvernight = Boolean(service && service.billingType === 'overnight');
-      const isTravelOnRequest = Boolean(zone && zone.isOnRequest);
-      const formatted = formatCHF(amount);
-      if (isOvernight || isTravelOnRequest) {
-        return {
-          main: t('priceFrom', { amount: formatted }),
-          suffix: t('onRequestSuffix'),
-          note: isTravelOnRequest ? t('travelExclHint') : ''
-        };
+    function getServiceRateDetailTextDE(service) {
+      if (!service) return '';
+      if (service.billingType === 'overnight') {
+        return I18N.de.overnightRateDetail.replace('{rate}', service.flatNightRate);
       }
-      return {
-        main: formatted,
-        suffix: '',
-        note: ''
-      };
+      return `${I18N.de.hourlyRateLabel.replace('{rate}', service.hourlyRate)} (${I18N.de.minBookingHint})`;
     }
 
-    function getTravelRowLabel(zone) {
-      if (zone && zone.id === 'extended') {
-        return `${t('dossierTravel')} (${getZoneText(zone.id).name})`;
-      }
-      return t('dossierTravel');
-    }
-
-    function getTravelRowValue(zone, travelTotal) {
+    function getZoneRateText(zone) {
       if (!zone) return t('travelIncludedValue');
       if (zone.isOnRequest) return t('travelOnRequest');
       if (zone.fee === 0) return t('travelIncludedValue');
-      const amount = travelTotal !== undefined ? travelTotal : zone.fee;
-      return `+CHF ${amount}`;
+      return t('travelPerVisit', { fee: zone.fee });
     }
 
-    function getBaseDailyServiceCost(service = getSelectedService(), hours = state.hoursPerDay) {
-      if (service.billingType === 'overnight') {
-        return service.flatNightRate;
-      }
-      return Math.round(service.hourlyRate * hours * 100) / 100;
-    }
-
-    function getPricingBreakdown() {
-      const service = getSelectedService();
-      const zone = getSelectedZone();
-      const isOvernight = service.billingType === 'overnight';
-      const baseDaily = getBaseDailyServiceCost(service, state.hoursPerDay);
-      const rangeStats = getRangeStats();
-      const travelTotal = isOvernight
-        ? zone.fee
-        : Math.round(zone.fee * rangeStats.activeCount * 100) / 100;
-      const grandTotal = Math.round((baseDaily * rangeStats.activeCount + travelTotal) * 100) / 100;
-
-      return {
-        service,
-        zone,
-        isOvernight,
-        baseDaily,
-        travelTotal,
-        rangeStats,
-        grandTotal
-      };
-    }
-
-    function calculateTotal() {
-      return getPricingBreakdown().grandTotal;
+    function getZoneRateTextDE(zone) {
+      if (!zone) return I18N.de.travelIncludedValue;
+      if (zone.isOnRequest) return I18N.de.travelOnRequest;
+      if (zone.fee === 0) return I18N.de.travelIncludedValue;
+      return I18N.de.travelPerVisit.replace('{fee}', zone.fee);
     }
 
     // =========================================================================
-    // STEP 1: RENDER SERVICES, HOURS & ZONES
+    // STEP 1: RENDER SERVICES & ZONES (NO HOURS STEPPER)
     // =========================================================================
     function renderStep1() {
       const serviceList = document.getElementById('serviceList');
@@ -2742,17 +2548,11 @@
         `;
       }).join('');
 
-      renderHoursSelector();
-
       const zoneList = document.getElementById('zoneList');
       zoneList.innerHTML = ZONES.map(z => {
         const active = state.selectedZoneId === z.id;
         const zCopy = getZoneText(z.id);
-        const priceRight = z.isOnRequest
-          ? t('travelOnRequest')
-          : z.fee === 0
-            ? t('travelIncludedValue')
-            : t('travelPerVisit', { fee: z.fee });
+        const priceRight = getZoneRateText(z);
         return `
           <button type="button" data-info-key="${z.id}" onclick="selectZone('${z.id}')" aria-pressed="${active}" class="rounded-lg text-left transition bg-sheet ${
             active ? 'border-2 border-pine p-[15px]' : 'border border-stoneRule p-4 hover:bg-tint/40'
@@ -2772,70 +2572,12 @@
       bindOptionHoverListeners();
     }
 
-    function renderHoursSelector() {
-      const service = getSelectedService();
-      const titleEl = document.getElementById('hoursPanelTitle');
-      const subtitleEl = document.getElementById('hoursPanelSubtitle');
-      const stepperEl = document.getElementById('hoursStepperControls');
-      const presetsEl = document.getElementById('hourPresetPills');
-      const longerHintEl = document.getElementById('hoursLongerHint');
-      const labelEl = document.getElementById('hoursLabel');
-      const decBtn = document.getElementById('hoursDecBtn');
-      const incBtn = document.getElementById('hoursIncBtn');
-
-      if (service.billingType === 'overnight') {
-        titleEl.textContent = t('overnightTitle');
-        subtitleEl.textContent = t('overnightSubtitle');
-        stepperEl.classList.add('hidden');
-        if (longerHintEl) longerHintEl.classList.add('hidden');
-        presetsEl.classList.remove('hidden');
-        presetsEl.innerHTML = `
-          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-ochreSoft border border-ochre/30 text-timber text-xs sm:text-sm font-semibold tabular">
-            ${t('overnightPill', { rate: service.flatNightRate })}
-          </span>
-        `;
-      } else {
-        titleEl.textContent = t('hoursTitle');
-        subtitleEl.textContent = t('hoursSubtitle');
-        stepperEl.classList.remove('hidden');
-        if (longerHintEl) {
-          longerHintEl.textContent = t('hoursLongerHint');
-          longerHintEl.classList.remove('hidden');
-        }
-        presetsEl.innerHTML = '';
-        presetsEl.classList.add('hidden');
-        labelEl.textContent = `${formatHours(state.hoursPerDay)} ${t('perDay')}`;
-
-        if (decBtn) {
-          decBtn.disabled = state.hoursPerDay <= service.minHours + 0.001;
-        }
-        if (incBtn) {
-          incBtn.disabled = state.hoursPerDay >= service.maxHours - 0.001;
-        }
-      }
-    }
-
-    function setHours(hrs) {
-      const service = getSelectedService();
-      const clamped = Math.max(service.minHours, Math.min(service.maxHours, hrs));
-      state.hoursPerDay = Math.round(clamped * 2) / 2;
-      renderHoursSelector();
-      renderTimeSlots();
-      updateBottomBarAndDossier();
-    }
-
-    function changeHours(delta) {
-      setHours(state.hoursPerDay + delta);
-    }
-
     function selectService(id) {
       hideOptionInfoPopup();
       state.selectedServiceId = id;
-      const service = getSelectedService();
-      state.hoursPerDay = service.defaultHours;
       renderStep1();
-      renderTimeSlots();
-      renderMonthCalendar();
+      renderFrequencySelector();
+      updateStepHeader();
       updateBottomBarAndDossier();
     }
 
@@ -2843,13 +2585,11 @@
       hideOptionInfoPopup();
       state.selectedZoneId = id;
       renderStep1();
-      renderTimeSlots();
-      renderMonthCalendar();
       updateBottomBarAndDossier();
     }
 
     // =========================================================================
-    // STEP 2: INTERACTIVE START/END DATE RANGE CALENDAR & TIME SLOTS
+    // STEP 2: INTERACTIVE START/END DATE RANGE CALENDAR & FREQUENCY ("WIE OFT?")
     // =========================================================================
     function startFreshRangePick() {
       state.rangeStep = 'pick_start';
@@ -2858,22 +2598,41 @@
     }
 
     function armEndDatePick() {
-      state.rangeStep = 'pick_end';
+      if (!state.selectedDateStr) {
+        state.rangeStep = 'pick_start';
+      } else {
+        state.rangeStep = 'pick_end';
+      }
       state.hoverDateStr = '';
       renderMonthCalendar();
     }
 
     function resetToSingleDay() {
+      if (!state.selectedDateStr) return;
       state.endDateStr = state.selectedDateStr;
       state.rangeStep = 'pick_start';
       state.hoverDateStr = '';
       syncVisitDaysFromRange();
       renderMonthCalendar();
-      renderTimeSlots();
       updateBottomBarAndDossier();
     }
 
     function changeVisitDays(delta) {
+      if (!state.selectedDateStr) {
+        if (delta <= 0) return;
+        const firstAvail = findFirstAvailableTomorrow();
+        state.selectedDateStr = toISODate(firstAvail);
+        state.endDateStr = state.selectedDateStr;
+        state.calendarYear = firstAvail.getFullYear();
+        state.calendarMonth = firstAvail.getMonth();
+        state.rangeStep = 'pick_start';
+        state.hoverDateStr = '';
+        syncVisitDaysFromRange();
+        renderMonthCalendar();
+        updateBottomBarAndDossier();
+        return;
+      }
+
       const targetActive = Math.max(1, Math.min(21, state.visitDays + delta));
       const startObj = parseISODate(state.selectedDateStr);
       const cursor = new Date(startObj);
@@ -2895,12 +2654,11 @@
       state.hoverDateStr = '';
       syncVisitDaysFromRange();
       renderMonthCalendar();
-      renderTimeSlots();
       updateBottomBarAndDossier();
     }
 
     function previewRangeEnd(iso) {
-      if (state.rangeStep !== 'pick_end') return;
+      if (state.rangeStep !== 'pick_end' || !state.selectedDateStr) return;
       if (iso < state.selectedDateStr) {
         if (state.hoverDateStr !== '') {
           state.hoverDateStr = '';
@@ -2922,7 +2680,7 @@
     }
 
     function selectDate(iso) {
-      if (state.rangeStep === 'pick_start') {
+      if (!state.selectedDateStr || state.rangeStep === 'pick_start') {
         state.selectedDateStr = iso;
         state.endDateStr = iso;
         state.rangeStep = 'pick_end';
@@ -2934,7 +2692,6 @@
           state.rangeStep = 'pick_end';
           state.hoverDateStr = '';
         } else {
-          // Cap range at 30 calendar days max
           const startObj = parseISODate(state.selectedDateStr);
           const candidateEnd = parseISODate(iso);
           const diffDays = Math.round((candidateEnd - startObj) / 86400000);
@@ -2959,7 +2716,6 @@
 
       syncVisitDaysFromRange();
       renderMonthCalendar();
-      renderTimeSlots();
       updateBottomBarAndDossier();
     }
 
@@ -2988,18 +2744,20 @@
         prevBtn.disabled = year === today.getFullYear() && month === today.getMonth();
       }
 
-      const effectiveEndISO =
-        state.rangeStep === 'pick_end' && state.hoverDateStr && state.hoverDateStr >= state.selectedDateStr
-          ? state.hoverDateStr
-          : (state.endDateStr || state.selectedDateStr);
+      const hasSelection = Boolean(state.selectedDateStr);
+      const effectiveEndISO = hasSelection
+        ? (state.rangeStep === 'pick_end' && state.hoverDateStr && state.hoverDateStr >= state.selectedDateStr
+            ? state.hoverDateStr
+            : (state.endDateStr || state.selectedDateStr))
+        : '';
       const isHoverPreview =
+        hasSelection &&
         state.rangeStep === 'pick_end' &&
         Boolean(state.hoverDateStr) &&
         state.hoverDateStr > state.selectedDateStr;
 
-      // Update Start & End readout cards above calendar
-      const selStartObj = parseISODate(state.selectedDateStr);
-      const selEndObj = parseISODate(state.endDateStr || state.selectedDateStr);
+      const selStartObj = hasSelection ? parseISODate(state.selectedDateStr) : null;
+      const selEndObj = hasSelection ? parseISODate(state.endDateStr || state.selectedDateStr) : null;
       const startBoxBtn = document.getElementById('startBoxBtn');
       const endBoxBtn = document.getElementById('endBoxBtn');
       const startBoxVal = document.getElementById('startBoxValue');
@@ -3007,9 +2765,20 @@
       const rangeInstr = document.getElementById('rangeInstructionText');
       const resetBtn = document.getElementById('singleDayResetBtn');
 
-      if (startBoxVal) startBoxVal.textContent = formatSwissDate(selStartObj);
+      if (startBoxVal) {
+        if (!hasSelection) {
+          startBoxVal.textContent = t('startDatePending');
+          startBoxVal.className = 'text-xs sm:text-sm font-semibold text-slateMoss mt-0.5';
+        } else {
+          startBoxVal.textContent = formatSwissDate(selStartObj);
+          startBoxVal.className = 'text-xs sm:text-sm font-bold text-timber mt-0.5';
+        }
+      }
       if (endBoxVal) {
-        if (state.rangeStep === 'pick_end' && state.endDateStr === state.selectedDateStr && !isHoverPreview) {
+        if (!hasSelection) {
+          endBoxVal.textContent = t('endDatePending');
+          endBoxVal.className = 'text-xs sm:text-sm font-semibold text-slateMoss mt-0.5';
+        } else if (state.rangeStep === 'pick_end' && state.endDateStr === state.selectedDateStr && !isHoverPreview) {
           endBoxVal.textContent = t('endDatePending');
           endBoxVal.className = 'text-xs sm:text-sm font-semibold text-pine mt-0.5';
         } else {
@@ -3019,29 +2788,29 @@
         }
       }
       if (startBoxBtn) {
-        startBoxBtn.className = state.rangeStep === 'pick_start'
+        startBoxBtn.className = (!hasSelection || state.rangeStep === 'pick_start')
           ? 'p-2.5 sm:p-3 rounded-lg border-2 border-pine bg-sheet text-left transition'
           : 'p-2.5 sm:p-3 rounded-lg border border-stoneRule bg-sheet hover:bg-tint/40 text-left transition';
       }
       if (endBoxBtn) {
-        endBoxBtn.className = state.rangeStep === 'pick_end'
+        endBoxBtn.className = (hasSelection && state.rangeStep === 'pick_end')
           ? 'p-2.5 sm:p-3 rounded-lg border-2 border-pine bg-pineSoft/35 text-left transition'
           : 'p-2.5 sm:p-3 rounded-lg border border-stoneRule bg-sheet hover:bg-tint/40 text-left transition';
       }
       if (rangeInstr) {
-        rangeInstr.textContent = state.rangeStep === 'pick_end'
+        rangeInstr.textContent = (hasSelection && state.rangeStep === 'pick_end')
           ? t('rangeHintPickEnd', { start: formatSwissDate(selStartObj) })
           : t('rangeHintIdle');
       }
       if (resetBtn) {
-        resetBtn.classList.toggle('hidden', state.selectedDateStr === state.endDateStr && state.rangeStep === 'pick_start');
+        resetBtn.classList.toggle('hidden', !hasSelection || (state.selectedDateStr === state.endDateStr && state.rangeStep === 'pick_start'));
       }
 
       const firstOfMonth = new Date(year, month, 1);
       const daysInMonth = new Date(year, month + 1, 0).getDate();
       const startOffset = (firstOfMonth.getDay() + 6) % 7;
 
-      const hasMultiSpan = effectiveEndISO > state.selectedDateStr;
+      const hasMultiSpan = hasSelection && effectiveEndISO > state.selectedDateStr;
       const cells = [];
 
       for (let i = 0; i < startOffset; i++) {
@@ -3056,12 +2825,11 @@
         const isBlocked = isDateBlocked(d, iso);
         const isDisabled = isPast || isBlocked;
 
-        const isStart = iso === state.selectedDateStr;
-        const isEnd = iso === effectiveEndISO;
+        const isStart = hasSelection && iso === state.selectedDateStr;
+        const isEnd = hasSelection && iso === effectiveEndISO;
         const isBetween = hasMultiSpan && iso > state.selectedDateStr && iso < effectiveEndISO;
         const isToday = iso === todayISO;
 
-        // Continuous range ribbon track across grid columns
         let trackClass = '';
         if (hasMultiSpan) {
           if (isStart) {
@@ -3122,20 +2890,22 @@
       document.getElementById('monthCalendar').innerHTML = cells.join('');
 
       const stats = getRangeStats();
-      const dateSummary = stats.endISO > stats.startISO
-        ? t('selectedRange', {
-            start: formatSwissDate(selStartObj),
-            end: formatSwissDate(selEndObj),
-            active: stats.activeCount,
-            activeLabel: stats.activeCount === 1 ? t('activeDaySingular') : t('activeDayPlural')
-          })
-        : t('selectedSingle', { start: formatSwissDate(selStartObj) });
+      const dateSummary = !hasSelection
+        ? t('dateNotSelectedHint')
+        : stats.endISO > stats.startISO
+          ? t('selectedRange', {
+              start: formatSwissDateNumeric(selStartObj),
+              end: formatSwissDateNumeric(selEndObj),
+              active: stats.activeCount,
+              activeLabel: stats.activeCount === 1 ? t('activeDaySingular') : t('activeDayPlural')
+            })
+          : t('selectedSingle', { start: formatSwissDateNumeric(selStartObj) });
 
       document.getElementById('selectedDateFull').textContent = dateSummary;
 
       const skippedEl = document.getElementById('skippedDaysNotice');
       if (skippedEl) {
-        if (stats.skippedDates.length > 0) {
+        if (hasSelection && stats.skippedDates.length > 0) {
           skippedEl.textContent = stats.skippedDates.length === 1
             ? t('skippedNotice', { count: 1 })
             : t('skippedNoticePlural', { count: stats.skippedDates.length });
@@ -3152,47 +2922,58 @@
       }
     }
 
-    function getAvailableSlotsForDate() {
-      return TIME_WINDOWS.map(w => w.id);
-    }
+    function renderFrequencySelector() {
+      const service = getSelectedService();
+      const isOvernight = service.billingType === 'overnight';
+      const panel = document.getElementById('frequencyPanel');
+      const grid = document.getElementById('step2Grid');
+      const list = document.getElementById('frequencyList');
 
-    function renderTimeSlots() {
-      const slots = getAvailableSlotsForDate();
-      if (!state.selectedTime || !slots.includes(state.selectedTime)) {
-        state.selectedTime = slots[0];
+      if (!FREQUENCIES.some(f => f.id === state.selectedFrequency)) {
+        state.selectedFrequency = FREQUENCIES[0].id;
       }
 
-      const slotsHeadingEl = document.getElementById('slotsHeadingEl');
-      const slotsSubEl = document.getElementById('slotsSubheadingEl');
-      if (slotsHeadingEl && slotsSubEl) {
-        slotsHeadingEl.textContent = t('slotsHeading');
-        slotsSubEl.textContent = t('slotsSubheading');
+      if (panel) {
+        panel.classList.toggle('hidden', isOvernight);
+      }
+      if (grid) {
+        grid.className = isOvernight
+          ? 'grid grid-cols-1'
+          : 'grid grid-cols-1 md:grid-cols-[1.14fr_0.86fr] divide-y md:divide-y-0 md:divide-x divide-stoneRule';
       }
 
-      const list = document.getElementById('timeSlotList');
-      list.innerHTML = slots.map(windowId => {
-        const active = windowId === state.selectedTime;
-        const wCopy = getTimeWindowText(windowId);
+      if (!list) return;
+      list.innerHTML = FREQUENCIES.map(freq => {
+        const active = freq.id === state.selectedFrequency;
+        const label = getFrequencyLabel(freq.id);
         return `
-          <button type="button" role="radio" aria-checked="${active}" onclick="selectTime('${windowId}')" class="w-full rounded-lg flex items-center gap-3 text-left transition tabular bg-sheet ${
-            active
-              ? 'border-2 border-pine px-[13px] py-[11px] shadow-sm'
-              : 'border border-stoneRule px-3.5 py-3 hover:bg-tint/55'
-          }">
+          <button type="button" role="radio" aria-checked="${active}" onclick="selectFrequency('${freq.id}')" class="freq-btn ${active ? 'is-active' : ''}">
             <span class="slot-radio ${active ? 'active' : ''}"></span>
-            <div class="min-w-0">
-              <div class="text-sm sm:text-base font-bold ${active ? 'text-pine' : 'text-timber'} leading-snug">${wCopy.label}</div>
-              <div class="text-xs text-slateMoss mt-0.5 leading-snug">${wCopy.hint}</div>
-            </div>
+            <span class="freq-label ${active ? 'text-pine' : 'text-timber'}">${escapeHTML(label)}</span>
           </button>
         `;
       }).join('');
     }
 
-    function selectTime(windowId) {
-      state.selectedTime = windowId;
-      renderTimeSlots();
+    function selectFrequency(freqId) {
+      if (!FREQUENCIES.some(f => f.id === freqId)) return;
+      state.selectedFrequency = freqId;
+      renderFrequencySelector();
       updateBottomBarAndDossier();
+    }
+
+    function toggleNoPetsMode() {
+      const cb = document.getElementById('noPetsCheckbox');
+      const input = document.getElementById('petDetails');
+      if (!cb || !input) return;
+      const checked = Boolean(cb.checked);
+      state.noPets = checked;
+      input.disabled = checked;
+      input.required = !checked;
+      input.classList.toggle('input-disabled', checked);
+      if (checked) {
+        input.value = '';
+      }
     }
 
     // =========================================================================
@@ -3200,6 +2981,10 @@
     // =========================================================================
     function jumpToCompletedStep(targetStep) {
       if (state.step === 4) return;
+      if (targetStep === 3 && !state.selectedDateStr) {
+        showToast(t('toastSelectDateFirst'));
+        return;
+      }
       if (targetStep <= state.maxReachedStep && targetStep >= 1 && targetStep <= 3) {
         goToStep(targetStep);
       }
@@ -3213,6 +2998,7 @@
       const stepRail = document.getElementById('stepRail');
       const desktopDossier = document.getElementById('desktopDossier');
       const workspaceGrid = document.getElementById('workspaceGrid');
+      const isOvernight = getSelectedService().billingType === 'overnight';
 
       [1, 2, 3].forEach(n => {
         const btn = document.getElementById(`railBtn${n}`);
@@ -3259,7 +3045,7 @@
         stepRail.classList.remove('hidden');
         desktopDossier.classList.remove('lg:hidden');
         workspaceGrid.className = 'grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-6 lg:gap-8 items-start';
-        stepTitle.textContent = t('step2Title');
+        stepTitle.textContent = isOvernight ? t('step2TitleOvernight') : t('step2Title');
         stepSubtitle.textContent = t('step2Subtitle');
       } else if (state.step === 3) {
         backBtn.classList.remove('hidden');
@@ -3297,9 +3083,10 @@
 
       if (stepNum === 2) {
         renderMonthCalendar();
-        renderTimeSlots();
+        renderFrequencySelector();
       } else if (stepNum === 3) {
         populateStep3Recap();
+        toggleNoPetsMode();
       }
 
       updateBottomBarAndDossier();
@@ -3310,6 +3097,10 @@
       if (state.step === 1) {
         goToStep(2);
       } else if (state.step === 2) {
+        if (!state.selectedDateStr) {
+          showToast(t('toastSelectDateFirst'));
+          return;
+        }
         goToStep(3);
       } else if (state.step === 3) {
         const form = document.getElementById('bookingForm');
@@ -3334,10 +3125,11 @@
     }
 
     function updateBottomBarAndDossier() {
-      const b = getPricingBreakdown();
-      const sCopy = getServiceText(b.service.id);
-      const zCopy = getZoneText(b.zone.id);
-      const stats = b.rangeStats;
+      const service = getSelectedService();
+      const zone = getSelectedZone();
+      const sCopy = getServiceText(service.id);
+      const zCopy = getZoneText(zone.id);
+      const isOvernight = service.billingType === 'overnight';
 
       const ctaLabel = state.step === 1
         ? t('ctaStep1')
@@ -3345,145 +3137,128 @@
           ? t('ctaStep2')
           : t('ctaStep3');
 
-      const isOvernight = b.isOvernight;
-      const priceParts = formatCompactPriceParts(b.grandTotal, b.service, b.zone);
+      const periodText = state.selectedDateStr
+        ? formatPeriodDisplay(state.selectedDateStr, state.endDateStr)
+        : t('dateNotSelected');
+      const hasDate = Boolean(state.selectedDateStr);
+      const freqText = getFrequencyLabel(state.selectedFrequency);
+      const zoneSummary = `${zCopy.name} · ${getZoneRateText(zone)}`;
+      const rateMain = getServiceRateShortText(service);
+      const rateSub = isOvernight ? '' : t('minBookingHint');
 
-      const totalEl = document.getElementById('totalPriceDisplay');
-      if (totalEl) {
-        if (priceParts.suffix) {
-          const noteHtml = priceParts.note
-            ? `<span class="block text-[11px] font-medium text-slateMoss leading-snug">${priceParts.note}</span>`
-            : '';
-          totalEl.innerHTML = `${priceParts.main} <span class="text-xs font-semibold text-slateMoss">${priceParts.suffix}</span>${noteHtml}`;
-        } else {
-          totalEl.textContent = priceParts.main;
-        }
+      // Mobile sticky bottom bar (no calculated grand total)
+      const mobileSummaryEl = document.getElementById('mobileSummaryDisplay');
+      if (mobileSummaryEl) {
+        mobileSummaryEl.textContent = rateMain;
       }
-      document.getElementById('primaryCtaBtn').textContent = ctaLabel;
+      const mobileServiceLabel = document.getElementById('mobileServiceNameDisplay');
+      if (mobileServiceLabel) {
+        mobileServiceLabel.textContent = sCopy.name;
+      }
+      const primaryCtaBtn = document.getElementById('primaryCtaBtn');
+      if (primaryCtaBtn) primaryCtaBtn.textContent = ctaLabel;
 
-      const desktopTotal = document.getElementById('desktopTotalPriceDisplay');
+      // Desktop sticky green overview box
       const desktopCtaText = document.getElementById('desktopPrimaryCtaText');
       const stepBadge = document.getElementById('dossierStepBadge');
-      if (desktopTotal) {
-        if (priceParts.suffix) {
-          const noteHtml = priceParts.note
-            ? `<span class="block text-[11px] font-medium text-[#C9D6CA] text-right mt-0.5">${priceParts.note}</span>`
-            : '';
-          desktopTotal.innerHTML = `<span class="block text-right">${priceParts.main}</span><span class="block text-xs font-semibold text-[#C9D6CA] text-right">${priceParts.suffix}</span>${noteHtml}`;
-        } else {
-          desktopTotal.textContent = priceParts.main;
-        }
-      }
       if (desktopCtaText) desktopCtaText.textContent = ctaLabel;
       if (stepBadge) stepBadge.textContent = `${Math.min(state.step, 3)} / 3`;
 
-      const durationLabel = isOvernight
-        ? t('overnightShort')
-        : `${formatHours(state.hoursPerDay)} × CHF ${b.service.hourlyRate}`;
-
       const dossierService = document.getElementById('dossierServiceTitle');
-      const dossierZone = document.getElementById('dossierZoneLine');
-      const dossierScheduleVal = document.getElementById('dossierScheduleValue');
-      const dossierTimeWindowVal = document.getElementById('dossierTimeWindowValue');
-
       if (dossierService) dossierService.textContent = sCopy.name;
-      if (dossierZone) dossierZone.textContent = zCopy.name;
 
-      if (dossierScheduleVal && stats.startISO) {
-        const selStart = parseISODate(stats.startISO);
-        const selEnd = parseISODate(stats.endISO);
-        const datePart = stats.endISO > stats.startISO
-          ? `${formatSwissDate(selStart)} – ${formatSwissDate(selEnd)} (${formatActiveDayCount(stats.activeCount)})`
-          : formatSwissDate(selStart);
-        dossierScheduleVal.textContent = datePart;
-      }
-      if (dossierTimeWindowVal) {
-        dossierTimeWindowVal.innerHTML = `<span class="text-[#C9D6CA]">${escapeHTML(t('timeWindowLabel'))}:</span> <span class="font-semibold text-white">${escapeHTML(formatTimeLabel(state.selectedTime))}</span>`;
-      }
-
-      const lineRows = [];
-      lineRows.push({
-        label: `${t('dossierBase')} (${durationLabel})`,
-        value: formatServiceAmount(b.baseDaily, b.service)
-      });
-
-      if (stats.activeCount > 1 || stats.skippedDates.length > 0) {
-        lineRows.push({
-          label: isOvernight ? t('dossierSubtotalNight') : t('dossierSubtotalDay'),
-          value: `${formatServiceAmount(b.baseDaily, b.service)} × ${stats.activeCount}`
+      const rows = [
+        {
+          label: t('dossierPeriod'),
+          value: periodText,
+          muted: !hasDate
+        }
+      ];
+      if (!isOvernight) {
+        rows.push({
+          label: t('dossierFrequency'),
+          value: freqText
         });
       }
-
-      lineRows.push({
-        label: getTravelRowLabel(b.zone),
-        value: getTravelRowValue(b.zone, b.travelTotal)
+      rows.push({
+        label: t('dossierTravel'),
+        value: zoneSummary
+      });
+      rows.push({
+        label: t('dossierRate'),
+        value: rateMain,
+        sub: rateSub
       });
 
       const dossierLinesEl = document.getElementById('dossierLines');
       if (dossierLinesEl) {
-        dossierLinesEl.innerHTML = lineRows.map(r => `
+        dossierLinesEl.innerHTML = rows.map(r => `
           <div class="flex items-start justify-between gap-3">
-            <span class="text-[#C9D6CA] leading-snug">${r.label}</span>
-            <span class="font-semibold text-white flex-shrink-0">${r.value}</span>
+            <span class="text-[#C9D6CA] leading-snug flex-shrink-0">${escapeHTML(r.label)}</span>
+            <div class="text-right leading-snug">
+              <div class="${r.muted ? 'text-[#BDCCBE] font-medium' : 'font-semibold text-white'}">${escapeHTML(r.value)}</div>
+              ${r.sub ? `<div class="text-[11px] text-[#C9D6CA] mt-0.5">${escapeHTML(r.sub)}</div>` : ''}
+            </div>
           </div>
         `).join('');
       }
 
       const mobileDrawer = document.getElementById('mobileBreakdownDrawer');
       if (mobileDrawer) {
-        mobileDrawer.innerHTML = lineRows.map(r => `
-          <div class="flex items-start justify-between gap-3">
-            <span class="text-slateMoss">${r.label}</span>
-            <span class="font-semibold text-timber flex-shrink-0">${r.value}</span>
-          </div>
-        `).join('');
+        mobileDrawer.innerHTML =
+          `
+            <div class="flex items-start justify-between gap-3">
+              <span class="text-slateMoss">${escapeHTML(t('dossierSelectedService'))}</span>
+              <span class="font-semibold text-timber text-right">${escapeHTML(sCopy.name)}</span>
+            </div>
+          ` +
+          rows.map(r => `
+            <div class="flex items-start justify-between gap-3">
+              <span class="text-slateMoss flex-shrink-0">${escapeHTML(r.label)}</span>
+              <div class="text-right">
+                <div class="${r.muted ? 'text-slateMoss font-medium' : 'font-semibold text-timber'}">${escapeHTML(r.value)}</div>
+                ${r.sub ? `<div class="text-[11px] text-slateMoss">${escapeHTML(r.sub)}</div>` : ''}
+              </div>
+            </div>
+          `).join('') +
+          `
+            <div class="pt-2 border-t border-stoneRule/80 font-semibold text-pine">
+              ${escapeHTML(t('dossierPriceByArrangement'))}
+            </div>
+          `;
       }
     }
 
     function populateStep3Recap() {
-      const b = getPricingBreakdown();
-      const service = b.service;
+      const service = getSelectedService();
+      const zone = getSelectedZone();
       const sCopy = getServiceText(service.id);
-      const zCopy = getZoneText(b.zone.id);
-      const stats = b.rangeStats;
-      const selStart = parseISODate(stats.startISO);
-      const selEnd = parseISODate(stats.endISO);
+      const zCopy = getZoneText(zone.id);
+      const isOvernight = service.billingType === 'overnight';
+      const periodDisplay = state.selectedDateStr
+        ? formatPeriodDisplay(state.selectedDateStr, state.endDateStr)
+        : t('dateNotSelected');
 
-      const durationText = service.billingType === 'overnight'
-        ? t('overnightShort')
-        : `${formatHours(state.hoursPerDay)}${t('perDayCompact')}`;
-      const daysText = stats.activeCount > 1 ? `, ${formatActiveDayCount(stats.activeCount)}` : '';
-
-      document.getElementById('recapService').textContent = `${sCopy.name} (${durationText}${daysText}) · ${zCopy.name}`;
-      document.getElementById('recapDateTime').textContent = stats.endISO > stats.startISO
-        ? t('recapRange', { start: formatSwissDate(selStart), end: formatSwissDate(selEnd), time: formatTimeLabel(state.selectedTime) })
-        : t('recapSingle', { start: formatSwissDate(selStart), time: formatTimeLabel(state.selectedTime) });
+      document.getElementById('recapService').textContent = `${sCopy.name} · ${zCopy.name} (${getZoneRateText(zone)})`;
+      document.getElementById('recapDateTime').textContent = !isOvernight
+        ? `${t('dossierPeriod')}: ${periodDisplay} · ${t('dossierFrequency')}: ${getFrequencyLabel(state.selectedFrequency)}`
+        : `${t('dossierPeriod')}: ${periodDisplay}`;
       const recapPriceEl = document.getElementById('recapPrice');
       if (recapPriceEl) {
-        recapPriceEl.textContent = `${t('totalLabel')}: ${formatBookingPrice(b.grandTotal, b.service, b.zone)}`;
+        recapPriceEl.textContent = `${getServiceRateDetailText(service)} · ${t('dossierPriceByArrangement')}`;
       }
     }
 
     // =========================================================================
     // GOOGLE FORM LIVE CONNECTOR (Fires simultaneously with mailto: / WhatsApp)
     // =========================================================================
-    function formatBookingPriceDE(amount, service, zone) {
-      const isOvernight = Boolean(service && service.billingType === 'overnight');
-      const isTravelOnRequest = Boolean(zone && zone.isOnRequest);
-      const formatted = formatCHF(amount);
-      if (isOvernight && isTravelOnRequest) return `ab ${formatted} (zzgl. Anfahrt, auf Anfrage)`;
-      if (isOvernight) return `ab ${formatted} (auf Anfrage)`;
-      if (isTravelOnRequest) return `${formatted} + Anfahrt (auf Anfrage)`;
-      return formatted;
-    }
-
     function mapBookingToGoogleForm(booking) {
-      const isSarnenAddress = /sarnen/i.test(booking.clientAddress || '');
-      const zoneOption = isSarnenAddress
+      const isSarnenLocation = /sarnen/i.test(booking.clientLocation || '');
+      const zoneOption = isSarnenLocation
         ? 'Zone A: Sarnen (OW) — Werktags ab 17:00'
         : 'Zone B: Ennetmoos & Umgebung (NW) — Werktags ab 17:30';
 
-      const searchText = `${booking.petDetails} ${booking.careNotes}`;
+      const searchText = `${booking.petDetailsDE || booking.petDetails} ${booking.careNotes}`;
       const serviceChecks = new Set();
 
       if (
@@ -3498,10 +3273,10 @@
         serviceChecks.add('Hunde füttern');
       } else if (booking.service.id === 'group_a') {
         serviceChecks.add('Hausbesuch / Hauskontrolle');
-        if (/(katz|kater|büsi|miez|cat|kitten|chat|gatt)/i.test(searchText)) {
+        if (!booking.noPets && /(katz|kater|büsi|miez|cat|kitten|chat|gatt)/i.test(searchText)) {
           serviceChecks.add('Katzen füttern');
         }
-        if (/(hund|welpe|gassi|dog|puppy|chien|can[ei])/i.test(searchText)) {
+        if (!booking.noPets && /(hund|welpe|gassi|dog|puppy|chien|can[ei])/i.test(searchText)) {
           serviceChecks.add('Hunde füttern');
         }
       }
@@ -3524,10 +3299,8 @@
         : 'Einzelbesuch / Kurzbetreuung';
 
       const [startYear, startMonth, startDay] = booking.dateStr.split('-');
-      const winDef = TIME_WINDOWS.find(w => w.id === (booking.timeWindow || booking.time)) || TIME_WINDOWS[0];
-      const fallbackClock = winDef.googleFormFallback || '09:00';
+      const fallbackClock = '09:00';
       const [startHour, startMinute] = fallbackClock.split(':');
-      const deTimeWindow = formatTimeLabelDE(booking.timeWindow || booking.time);
 
       let endParts = null;
       if (hasMultiOrOvernight) {
@@ -3542,39 +3315,27 @@
       }
 
       const deService = I18N.de.services[booking.service.id] || getServiceText(booking.service.id);
-      const deDuration = booking.service.billingType === 'overnight'
-        ? 'Übernachtung vor Ort'
-        : `${Number.isInteger(booking.hoursPerDay) ? booking.hoursPerDay : booking.hoursPerDay.toFixed(1)} Std./Tag`;
+      const deZone = I18N.de.zones[booking.zone.id] || getZoneText(booking.zone.id);
+      const periodText = formatPeriodDisplay(booking.dateStr, booking.endDateStr);
+      const deRate = getServiceRateDetailTextDE(booking.service);
+      const deTravelRate = getZoneRateTextDE(booking.zone);
+      const dePets = booking.noPets ? I18N.de.noPetsLabel : (booking.petDetailsDE || booking.petDetails);
 
-      const rangeText = booking.endDateStr > booking.dateStr
-        ? `${booking.dateStr} bis ${booking.endDateStr} (${booking.visitDays} Einsatztage)`
-        : `${booking.dateStr} (1 Einsatztag)`;
-
-      const deTravelLabel = booking.zone.id === 'extended'
-        ? 'Anfahrt (Erweitertes Gebiet)'
-        : 'Anfahrt';
-      const travelAmt = booking.travelTotal !== undefined
-        ? booking.travelTotal
-        : (booking.service.billingType === 'overnight' ? booking.zone.fee : booking.zone.fee * booking.visitDays);
-      const deTravelVal = booking.zone.isOnRequest
-        ? 'auf Anfrage'
-        : booking.zone.fee === 0
-          ? 'Inklusive'
-          : `+CHF ${travelAmt}`;
-
-      const deTotalText = formatBookingPriceDE(booking.total, booking.service, booking.zone);
-
-      const structuredNotes = [
-        `[${booking.id} · Unverbindlicher Richtpreis: ${deTotalText}]`,
-        `Zeitraum: ${rangeText}`,
-        `Zeitfenster: ${deTimeWindow}`,
-        `Adresse: ${booking.clientAddress}`,
-        `${deTravelLabel}: ${deTravelVal}`,
-        `Leistung: ${deService.name} (${deDuration} × ${booking.visitDays} ${booking.visitDays === 1 ? 'Tag' : 'Tage'})`,
-        `Tiere: ${booking.petDetails}`,
-        `Schlüsselübergabe: ${booking.keyHandover}`,
-        `Ihre Angaben & individuellen Wünsche: ${booking.careNotes}`
-      ].join('\n');
+      const noteLines = [
+        `[${booking.id} · Gesamtpreis nach persönlicher Absprache]`,
+        `Leistung: ${deService.name} (${deRate})`,
+        `Zeitraum: ${periodText}`
+      ];
+      if (!booking.isOvernight && booking.frequencyId) {
+        noteLines.push(`Häufigkeit: ${getFrequencyLabelDE(booking.frequencyId)}`);
+      }
+      noteLines.push(
+        `Anfahrt: ${deZone.name} (${deTravelRate})`,
+        `PLZ & Ort: ${booking.clientLocation}`,
+        `Tierart(en) & Anzahl: ${dePets}`,
+        `Aufgaben & Ablauf: ${booking.careNotes}`
+      );
+      const structuredNotes = noteLines.join('\n');
 
       return {
         zoneOption,
@@ -3746,55 +3507,52 @@
     // STEP 4: BOOKING SUBMISSION, WHATSAPP, .ICS & GOOGLE CALENDAR
     // =========================================================================
     function submitBooking() {
-      const breakdown = getPricingBreakdown();
-      const stats = breakdown.rangeStats;
+      const service = getSelectedService();
+      const zone = getSelectedZone();
+      const stats = getRangeStats();
+      const isOvernight = service.billingType === 'overnight';
+
+      const noPetsChecked = Boolean(document.getElementById('noPetsCheckbox') && document.getElementById('noPetsCheckbox').checked);
+      const rawPets = document.getElementById('petDetails').value.trim();
+      const petValue = noPetsChecked ? t('noPetsLabel') : rawPets;
+      const petValueDE = noPetsChecked ? I18N.de.noPetsLabel : rawPets;
 
       const booking = {
         id: `HG-${Math.floor(1000 + Math.random() * 9000)}`,
-        service: breakdown.service,
-        hoursPerDay: state.hoursPerDay,
-        zone: breakdown.zone,
-        travelTotal: breakdown.travelTotal,
+        service,
+        isOvernight,
+        zone,
+        frequencyId: isOvernight ? null : state.selectedFrequency,
         visitDays: stats.activeCount,
         calendarDays: stats.calendarDays,
         skippedDates: stats.skippedDates,
         dateStr: stats.startISO,
         endDateStr: stats.endISO,
-        time: state.selectedTime,
-        timeWindow: state.selectedTime,
-        timeWindowLabel: formatTimeLabel(state.selectedTime),
-        total: breakdown.grandTotal,
         gformStatus: 'pending',
         clientName: document.getElementById('clientName').value.trim(),
         clientPhone: document.getElementById('clientPhone').value.trim(),
         clientEmail: document.getElementById('clientEmail').value.trim(),
-        clientAddress: document.getElementById('clientAddress').value.trim(),
-        petDetails: document.getElementById('petDetails').value.trim() || t('noInfo'),
-        keyHandover: document.getElementById('keyHandover').value,
-        careNotes: document.getElementById('careNotes').value.trim() || t('noNotes')
+        clientLocation: document.getElementById('clientLocation').value.trim(),
+        noPets: noPetsChecked,
+        petDetails: petValue,
+        petDetailsDE: petValueDE,
+        careNotes: document.getElementById('careNotes').value.trim()
       };
 
       state.lastBooking = booking;
 
       const sCopy = getServiceText(booking.service.id);
-      const durationSummary = booking.service.billingType === 'overnight'
-        ? t('overnightShort')
-        : `${formatHours(booking.hoursPerDay)}${t('perDayCompact')}`;
-
-      const startDateObj = parseISODate(booking.dateStr);
-      const endDateObj = parseISODate(booking.endDateStr);
-      const rangeDisplay = booking.endDateStr > booking.dateStr
-        ? `${formatSwissDate(startDateObj)} – ${formatSwissDate(endDateObj)}`
-        : formatSwissDate(startDateObj);
+      const periodDisplay = formatPeriodDisplay(booking.dateStr, booking.endDateStr);
+      const freqPart = !booking.isOvernight && booking.frequencyId
+        ? ` · ${getFrequencyLabel(booking.frequencyId)}`
+        : '';
 
       state.pendingRequests.unshift({
         id: booking.id,
-        client: `${booking.clientName}, ${booking.clientAddress}`,
-        service: `${sCopy.name} (${durationSummary} × ${formatDayCount(booking.visitDays)})`,
-        dateTime: `${rangeDisplay} · ${t('timeWindowLabel')}: ${formatTimeLabel(booking.timeWindow)}`,
-        total: booking.total,
-        isOnRequest: booking.service.billingType === 'overnight',
-        zoneIsOnRequest: Boolean(booking.zone && booking.zone.isOnRequest),
+        client: `${booking.clientName}, ${booking.clientLocation}`,
+        service: sCopy.name,
+        dateTime: `${periodDisplay}${freqPart}`,
+        rateSummary: getServiceRateShortText(booking.service),
         status: 'pending'
       });
       try {
@@ -3818,17 +3576,18 @@
 
     function renderConfirmation(booking) {
       const sCopy = getServiceText(booking.service.id);
-      const durationSummary = booking.service.billingType === 'overnight'
-        ? t('overnightShort')
-        : `${formatHours(booking.hoursPerDay)}${t('perDayCompact')}`;
-      const startDateObj = parseISODate(booking.dateStr);
-      const endDateObj = parseISODate(booking.endDateStr || booking.dateStr);
-      const periodFormatted = booking.endDateStr > booking.dateStr
-        ? `${formatSwissDate(startDateObj)} – ${formatSwissDate(endDateObj)}`
-        : formatSwissDate(startDateObj);
-      const timeWindowFormatted = formatTimeLabel(booking.timeWindow || booking.time);
-      const travelLabel = getTravelRowLabel(booking.zone);
-      const travelVal = getTravelRowValue(booking.zone, booking.travelTotal);
+      const zCopy = getZoneText(booking.zone.id);
+      const periodFormatted = formatPeriodDisplay(booking.dateStr, booking.endDateStr);
+      const freqRowHtml = !booking.isOvernight && booking.frequencyId
+        ? `
+        <div class="flex justify-between gap-3">
+          <span class="text-slateMoss">${t('receiptFrequency')}</span>
+          <span class="font-semibold text-timber text-right">${escapeHTML(getFrequencyLabel(booking.frequencyId))}</span>
+        </div>`
+        : '';
+      const travelSummary = `${zCopy.name} · ${getZoneRateText(booking.zone)}`;
+      const rateSummary = getServiceRateDetailText(booking.service);
+      const petDisplay = booking.noPets ? t('noPetsLabel') : booking.petDetails;
       const notesHtml = escapeHTML(booking.careNotes).replace(/\r?\n/g, '<br>');
 
       document.getElementById('confirmationCard').innerHTML = `
@@ -3838,35 +3597,39 @@
         </div>
         <div class="flex justify-between gap-3">
           <span class="text-slateMoss">${t('receiptService')}</span>
-          <span class="font-semibold text-timber text-right">${escapeHTML(sCopy.name)} (${durationSummary} × ${formatActiveDayCount(booking.visitDays)})</span>
+          <span class="font-semibold text-timber text-right">${escapeHTML(sCopy.name)}</span>
         </div>
         <div class="flex justify-between gap-3">
           <span class="text-slateMoss">${t('receiptPeriod')}</span>
           <span class="font-semibold text-timber text-right">${escapeHTML(periodFormatted)}</span>
         </div>
+        ${freqRowHtml}
         <div class="flex justify-between gap-3">
-          <span class="text-slateMoss">${t('receiptTimeWindow')}</span>
-          <span class="font-semibold text-timber text-right">${escapeHTML(timeWindowFormatted)}</span>
+          <span class="text-slateMoss">${t('receiptTravel')}</span>
+          <span class="font-medium text-timber text-right">${escapeHTML(travelSummary)}</span>
+        </div>
+        <div class="flex justify-between gap-3">
+          <span class="text-slateMoss">${t('receiptRate')}</span>
+          <span class="font-medium text-timber text-right">${escapeHTML(rateSummary)}</span>
         </div>
         <div class="flex justify-between gap-3">
           <span class="text-slateMoss">${t('receiptLocation')}</span>
-          <span class="font-medium text-timber text-right">${escapeHTML(booking.clientAddress)}</span>
-        </div>
-        <div class="flex justify-between gap-3">
-          <span class="text-slateMoss">${escapeHTML(travelLabel)}:</span>
-          <span class="font-medium text-timber text-right">${escapeHTML(travelVal)}</span>
+          <span class="font-medium text-timber text-right">${escapeHTML(booking.clientLocation)}</span>
         </div>
         <div class="flex justify-between gap-3">
           <span class="text-slateMoss">${t('receiptContact')}</span>
           <span class="font-medium text-timber text-right">${escapeHTML(booking.clientName)} (${escapeHTML(booking.clientPhone)})</span>
         </div>
+        <div class="flex justify-between gap-3">
+          <span class="text-slateMoss">${t('receiptPets')}</span>
+          <span class="font-medium text-timber text-right">${escapeHTML(petDisplay)}</span>
+        </div>
         <div class="border-t border-stoneRule/70 pt-2.5 space-y-1">
           <div class="text-slateMoss text-xs font-semibold">${t('receiptNotes')}</div>
           <div class="font-medium text-timber leading-relaxed">${notesHtml}</div>
         </div>
-        <div class="flex justify-between gap-3 border-t border-stoneRule pt-2.5 text-base">
-          <span class="font-bold text-timber">${t('receiptTotal')}</span>
-          <span class="font-bold text-pine text-right">${formatBookingPrice(booking.total, booking.service, booking.zone)}</span>
+        <div class="border-t border-stoneRule pt-2.5 text-xs sm:text-sm font-semibold text-pine">
+          ${t('dossierPriceByArrangement')}
         </div>
       `;
 
@@ -3881,29 +3644,32 @@
 
     function buildSummaryPlainText(booking) {
       const sCopy = getServiceText(booking.service.id);
+      const zCopy = getZoneText(booking.zone.id);
       const m = dict().mail;
-      const startFormatted = formatSwissDate(parseISODate(booking.dateStr));
-      const endFormatted = formatSwissDate(parseISODate(booking.endDateStr || booking.dateStr));
-      const periodLine = booking.endDateStr > booking.dateStr
-        ? `${startFormatted} ${m.rangeJoin} ${endFormatted} (${formatActiveDayCount(booking.visitDays)})`
-        : `${startFormatted} (1 ${t('daySingular')})`;
-      const travelLabel = getTravelRowLabel(booking.zone);
-      const travelVal = getTravelRowValue(booking.zone, booking.travelTotal);
+      const periodLine = formatPeriodDisplay(booking.dateStr, booking.endDateStr);
+      const travelSummary = `${zCopy.name} (${getZoneRateText(booking.zone)})`;
+      const rateSummary = getServiceRateDetailText(booking.service);
+      const petDisplay = booking.noPets ? t('noPetsLabel') : booking.petDetails;
 
-      return (
-        `HÜTEDIENST GABRIEL (${booking.id})\n` +
-        `• ${m.category}: ${sCopy.name}\n` +
-        `• ${m.period}: ${periodLine}\n` +
-        `• ${m.startTime}: ${formatTimeLabel(booking.time)}\n` +
-        `• ${m.address}: ${booking.clientAddress}\n` +
-        `• ${travelLabel}: ${travelVal}\n` +
-        `• ${m.name}: ${booking.clientName}\n` +
-        `• ${m.phone}: ${booking.clientPhone} | ${m.email}: ${booking.clientEmail}\n` +
-        `• ${m.pets}: ${booking.petDetails}\n` +
-        `• ${m.key}: ${booking.keyHandover}\n` +
-        `• ${m.notes}: ${booking.careNotes}\n` +
-        `• ${m.total}: ${formatBookingPrice(booking.total, booking.service, booking.zone)}`
+      const lines = [
+        `HÜTEDIENST GABRIEL (${booking.id})`,
+        `• ${m.category}: ${sCopy.name}`,
+        `• ${m.rate}: ${rateSummary}`,
+        `• ${m.period}: ${periodLine}`
+      ];
+      if (!booking.isOvernight && booking.frequencyId) {
+        lines.push(`• ${m.frequency}: ${getFrequencyLabel(booking.frequencyId)}`);
+      }
+      lines.push(
+        `• ${m.zone}: ${travelSummary}`,
+        `• ${m.name}: ${booking.clientName}`,
+        `• ${m.phone}: ${booking.clientPhone} | ${m.email}: ${booking.clientEmail}`,
+        `• ${m.location}: ${booking.clientLocation}`,
+        `• ${m.pets}: ${petDisplay}`,
+        `• ${m.notes}: ${booking.careNotes}`,
+        `• ${t('dossierPriceByArrangement')}`
       );
+      return lines.join('\n');
     }
 
     function buildWhatsAppURL(booking) {
@@ -3918,62 +3684,52 @@
     function buildMailtoURL(booking) {
       const m = dict().mail;
       const sCopy = getServiceText(booking.service.id);
-      const startDateObj = parseISODate(booking.dateStr);
-      const endDateObj = parseISODate(booking.endDateStr || booking.dateStr);
-
-      const startFormatted = formatSwissDate(startDateObj);
-      const endFormatted = formatSwissDate(endDateObj);
-      const dateRangeSubject = booking.endDateStr > booking.dateStr
-        ? `${startFormatted} ${m.rangeJoin} ${endFormatted}`
-        : startFormatted;
-
-      const rateDetail = booking.service.billingType === 'overnight'
-        ? m.overnightRate.replace('{rate}', booking.service.flatNightRate)
-        : m.hourlyRate
-            .replace('{hours}', formatHours(booking.hoursPerDay))
-            .replace('{rate}', booking.service.hourlyRate)
-            .replace('{daily}', getBaseDailyServiceCost(booking.service, booking.hoursPerDay));
-
-      const travelLabel = getTravelRowLabel(booking.zone);
-      const travelVal = getTravelRowValue(booking.zone, booking.travelTotal);
+      const zCopy = getZoneText(booking.zone.id);
+      const periodDisplay = formatPeriodDisplay(booking.dateStr, booking.endDateStr);
+      const travelSummary = `${zCopy.name} (${getZoneRateText(booking.zone)})`;
+      const rateSummary = getServiceRateDetailText(booking.service);
+      const petDisplay = booking.noPets ? t('noPetsLabel') : booking.petDetails;
 
       const subject = m.subject
         .replace('{service}', sCopy.name)
-        .replace('{range}', dateRangeSubject)
+        .replace('{range}', periodDisplay)
         .replace('{client}', booking.clientName);
 
-      const body = [
+      const bookingLines = [
         m.greeting,
         '',
         m.intro,
         '',
         m.secBooking.replace('{id}', booking.id),
         `${m.category}: ${sCopy.name}`,
-        `${m.rate}: ${rateDetail}`,
-        `${travelLabel}: ${travelVal}`,
-        `${m.period}: ${dateRangeSubject} (${formatActiveDayCount(booking.visitDays)})`,
-        `${m.startTime}: ${formatTimeLabel(booking.time)}`,
-        `${m.total}: ${formatBookingPrice(booking.total, booking.service, booking.zone)}`,
+        `${m.rate}: ${rateSummary}`,
+        `${m.period}: ${periodDisplay}`
+      ];
+      if (!booking.isOvernight && booking.frequencyId) {
+        bookingLines.push(`${m.frequency}: ${getFrequencyLabel(booking.frequencyId)}`);
+      }
+      bookingLines.push(
+        `${m.zone}: ${travelSummary}`,
+        `${t('dossierPriceByArrangement')}`,
         '',
         m.secClient,
         `${m.name}: ${booking.clientName}`,
         `${m.phone}: ${booking.clientPhone}`,
         `${m.email}: ${booking.clientEmail}`,
-        `${m.address}: ${booking.clientAddress}`,
+        `${m.location}: ${booking.clientLocation}`,
         '',
         m.secNotes,
-        `${m.pets}: ${booking.petDetails}`,
-        `${m.key}: ${booking.keyHandover}`,
+        `${m.pets}: ${petDisplay}`,
         `${m.notes}: ${booking.careNotes}`,
         '',
         m.icsNote,
         '',
         m.closing,
         booking.clientName
-      ].join('\n');
+      );
 
       const recipient = encodeURIComponent(state.hostEmail || DEFAULT_HOST_EMAIL);
-      return `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      return `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bookingLines.join('\n'))}`;
     }
 
     function updateMailtoControls(booking) {
@@ -4008,27 +3764,36 @@
     function buildGoogleCalendarURL(booking) {
       const { start, endExclusive } = getAllDayEventBounds(booking);
       const sCopy = getServiceText(booking.service.id);
+      const zCopy = getZoneText(booking.zone.id);
       const m = dict().mail;
-      const timeWindowDisplay = formatTimeLabel(booking.timeWindow || booking.time);
+      const petDisplay = booking.noPets ? t('noPetsLabel') : booking.petDetails;
       const title = encodeURIComponent(`Hütedienst Gabriel: ${sCopy.name}`);
-      const details = encodeURIComponent(
-        `${t('receiptRef')}: ${booking.id}\n` +
-        `${m.startTime}: ${timeWindowDisplay}\n` +
-        `${m.name}: ${booking.clientName} (${booking.clientPhone})\n` +
-        `${m.pets}: ${booking.petDetails}\n` +
-        `${m.key}: ${booking.keyHandover}\n` +
-        `${m.notes}: ${booking.careNotes}\n` +
-        `${m.total}: ${formatBookingPrice(booking.total, booking.service, booking.zone)} (${formatActiveDayCount(booking.visitDays)})`
+      const detailLines = [
+        `${t('receiptRef')}: ${booking.id}`,
+        `${m.category}: ${sCopy.name}`
+      ];
+      if (!booking.isOvernight && booking.frequencyId) {
+        detailLines.push(`${m.frequency}: ${getFrequencyLabel(booking.frequencyId)}`);
+      }
+      detailLines.push(
+        `${m.zone}: ${zCopy.name} (${getZoneRateText(booking.zone)})`,
+        `${m.name}: ${booking.clientName} (${booking.clientPhone})`,
+        `${m.location}: ${booking.clientLocation}`,
+        `${m.pets}: ${petDisplay}`,
+        `${m.notes}: ${booking.careNotes}`,
+        t('dossierPriceByArrangement')
       );
-      const location = encodeURIComponent(booking.clientAddress);
+      const details = encodeURIComponent(detailLines.join('\n'));
+      const location = encodeURIComponent(booking.clientLocation);
       return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${formatICSDateOnly(start)}/${formatICSDateOnly(endExclusive)}&details=${details}&location=${location}`;
     }
 
     function buildICSContent(b) {
       const { start, endExclusive, nextDay } = getAllDayEventBounds(b);
       const sCopy = getServiceText(b.service.id);
+      const zCopy = getZoneText(b.zone.id);
       const m = dict().mail;
-      const timeWindowDisplay = formatTimeLabel(b.timeWindow || b.time);
+      const petDisplay = b.noPets ? t('noPetsLabel') : b.petDetails;
       const skipped = Array.isArray(b.skippedDates) ? b.skippedDates : [];
       const calSpan = b.calendarDays || b.visitDays;
 
@@ -4048,20 +3813,23 @@
           `DTEND;VALUE=DATE:${formatICSDateOnly(endExclusive)}\r\n`;
       }
 
-      const travelLabel = getTravelRowLabel(b.zone);
-      const travelVal = getTravelRowValue(b.zone, b.travelTotal);
-
-      const desc = escapeICSValue([
+      const descLines = [
         `${t('receiptRef')}: ${b.id}`,
         `${m.category}: ${sCopy.name}`,
-        `${m.startTime}: ${timeWindowDisplay}`,
-        `${travelLabel}: ${travelVal}`,
+        `${m.rate}: ${getServiceRateDetailText(b.service)}`
+      ];
+      if (!b.isOvernight && b.frequencyId) {
+        descLines.push(`${m.frequency}: ${getFrequencyLabel(b.frequencyId)}`);
+      }
+      descLines.push(
+        `${m.zone}: ${zCopy.name} (${getZoneRateText(b.zone)})`,
         `${m.name}: ${b.clientName} (${b.clientPhone}, ${b.clientEmail})`,
-        `${m.pets}: ${b.petDetails}`,
-        `${m.key}: ${b.keyHandover}`,
+        `${m.location}: ${b.clientLocation}`,
+        `${m.pets}: ${petDisplay}`,
         `${m.notes}: ${b.careNotes}`,
-        `${m.total}: ${formatBookingPrice(b.total, b.service, b.zone)}`
-      ].join('\n'));
+        t('dossierPriceByArrangement')
+      );
+      const desc = escapeICSValue(descLines.join('\n'));
 
       return (
         'BEGIN:VCALENDAR\r\n' +
@@ -4073,7 +3841,7 @@
         `DTSTAMP:${formatICSDate(new Date())}\r\n` +
         dateLines +
         `SUMMARY:${escapeICSValue(`Hütedienst Gabriel – ${sCopy.name}`)}\r\n` +
-        `LOCATION:${escapeICSValue(b.clientAddress)}\r\n` +
+        `LOCATION:${escapeICSValue(b.clientLocation)}\r\n` +
         `DESCRIPTION:${desc}\r\n` +
         'END:VEVENT\r\n' +
         'END:VCALENDAR'
@@ -4105,7 +3873,8 @@
     }
 
     function resetBooking() {
-      state.endDateStr = state.selectedDateStr;
+      state.selectedDateStr = '';
+      state.endDateStr = '';
       state.rangeStep = 'pick_start';
       state.hoverDateStr = '';
       state.maxReachedStep = 1;
@@ -4184,16 +3953,14 @@
         `;
       } else {
         reqList.innerHTML = state.pendingRequests.map(r => {
-          const reqPrice = formatBookingPrice(
-            r.total,
-            { billingType: r.isOnRequest ? 'overnight' : 'hourly' },
-            { isOnRequest: Boolean(r.zoneIsOnRequest) }
-          );
+          const metaLine = r.rateSummary
+            ? `${escapeHTML(r.service)} · ${escapeHTML(r.dateTime)} · <strong>${escapeHTML(r.rateSummary)}</strong>`
+            : `${escapeHTML(r.service)} · ${escapeHTML(r.dateTime)}`;
           return `
           <div class="p-3 rounded-lg bg-ground border border-stoneRule flex items-center justify-between gap-2">
             <div>
-              <div class="font-bold text-timber">${r.client}</div>
-              <div class="text-slateMoss">${r.service} · ${r.dateTime} · <strong>${reqPrice}</strong></div>
+              <div class="font-bold text-timber">${escapeHTML(r.client)}</div>
+              <div class="text-slateMoss">${metaLine}</div>
             </div>
             ${r.status === 'pending'
               ? `<button type="button" onclick="approveRequest('${r.id}')" class="px-3 py-1.5 rounded-md bg-pine text-white font-bold hover:bg-pineHover flex-shrink-0">${t('adminApproveBtn')}</button>`
