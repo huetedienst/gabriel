@@ -348,6 +348,107 @@
     .hero-desktop-br {
       display: none;
     }
+    .about-trigger-wrap {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+    }
+    .about-trigger-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 8px 22px;
+      border-radius: 8px;
+      border: 1px solid rgba(30, 55, 41, 0.34);
+      background-color: transparent;
+      color: var(--pine);
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+    .about-trigger-btn:hover {
+      background-color: rgba(220, 232, 221, 0.55);
+      border-color: var(--pine);
+      color: var(--pine-hover);
+    }
+    .about-modal-card {
+      background-color: var(--sheet);
+      width: 100%;
+      max-width: 36rem;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      border-radius: 12px;
+      border: 1px solid var(--rule);
+      box-shadow: 0 20px 45px rgba(35, 30, 24, 0.18);
+      overflow: hidden;
+    }
+    .about-modal-header {
+      padding: 22px 22px 0;
+      flex-shrink: 0;
+    }
+    .about-modal-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .about-modal-title {
+      font-family: 'Vollkorn', Georgia, serif;
+      font-weight: 600;
+      font-size: 23px;
+      line-height: 1.2;
+      color: var(--timber);
+    }
+    .about-modal-rule {
+      width: 44px;
+      height: 1px;
+      background-color: rgba(216, 183, 116, 0.72);
+      margin-top: 12px;
+    }
+    .about-modal-body {
+      padding: 20px 22px 24px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      font-size: 15px;
+      line-height: 1.72;
+      color: var(--slate);
+    }
+    .about-modal-body p + p {
+      margin-top: 16px;
+    }
+    .about-modal-signature {
+      margin-top: 22px;
+      font-family: 'Vollkorn', Georgia, serif;
+      font-style: italic;
+      font-size: 16.5px;
+      color: var(--timber);
+    }
+    .about-modal-footer {
+      padding: 14px 22px;
+      border-top: 1px solid rgba(207, 214, 200, 0.75);
+      background-color: rgba(242, 243, 237, 0.55);
+      display: flex;
+      justify-content: flex-end;
+      flex-shrink: 0;
+    }
+    .about-modal-close-btn {
+      min-height: 36px;
+      padding: 6px 18px;
+      border-radius: 8px;
+      border: 1px solid var(--rule);
+      background-color: var(--sheet);
+      color: var(--timber);
+      font-size: 13px;
+      font-weight: 600;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .about-modal-close-btn:hover {
+      background-color: var(--tint);
+      border-color: rgba(30, 55, 41, 0.35);
+    }
     .step2-freq-panel {
       padding: 20px 16px;
     }
@@ -376,6 +477,19 @@
       }
       .hero-subline {
         font-size: 15.5px;
+      }
+      .about-modal-header {
+        padding: 28px 32px 0;
+      }
+      .about-modal-title {
+        font-size: 25px;
+      }
+      .about-modal-body {
+        padding: 22px 32px 28px;
+        font-size: 15.5px;
+      }
+      .about-modal-footer {
+        padding: 14px 32px;
       }
       .step2-freq-panel {
         padding: 24px 20px;
@@ -529,6 +643,17 @@
         <p data-i18n-html="heroSubline" class="hero-subline">
           Ich kümmere mich liebevoll um Ihr Zuhause, Ihren Garten sowie Ihre Haus- und Hoftiere <br class="hero-desktop-br" />– zuverlässig, diskret, mit viel Erfahrung und nach Ihren Vorgaben.
         </p>
+        <div class="about-trigger-wrap">
+          <button
+            id="aboutTriggerBtn"
+            type="button"
+            onclick="toggleAboutModal(true)"
+            aria-haspopup="dialog"
+            aria-controls="aboutModal"
+            data-i18n="aboutBtn"
+            class="about-trigger-btn"
+          >Über mich</button>
+        </div>
       </div>
     </div>
   </header>
@@ -973,6 +1098,35 @@
   <!-- TOAST MESSAGE BOX -->
   <div id="toastBox" role="status" aria-live="polite" class="fixed top-4 right-4 z-50 hidden max-w-xs bg-pine text-white px-4 py-3 rounded-lg shadow-lg text-xs sm:text-sm font-medium transition-opacity"></div>
 
+  <!-- ABOUT ME ("ÜBER MICH") MODAL -->
+  <div id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle" onclick="if (event.target === this) toggleAboutModal(false);" class="fixed inset-0 z-50 hidden bg-timber/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="about-modal-card">
+      <div class="about-modal-header">
+        <div class="about-modal-title-row">
+          <h3 id="aboutModalTitle" data-i18n="aboutTitle" class="about-modal-title">Über mich</h3>
+          <button id="aboutModalCloseX" type="button" onclick="toggleAboutModal(false)" class="p-2 -mr-2 rounded-lg hover:bg-tint text-timber transition" aria-label="Schliessen">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div class="about-modal-rule" aria-hidden="true"></div>
+      </div>
+      <div class="about-modal-body">
+        <p data-i18n="aboutPara1">
+          Ich bin in der Region verwurzelt. Schon als Kind habe ich im Stall bei den Kühen mitgeholfen und hatte später ein eigenes Pferd. In verschiedenen Einrichtungen war ich zudem für Enten, Hühner, Schafe, Ziegen sowie traumatisierte Hunde da. Gerade für scheue, eigenwillige oder schwierige Tiere bringe ich die nötige Geduld und das Verständnis mit. Mein persönliches Highlight war ein Einsatz in einer Rettungsstation im Ausland, wo ich mich um Geparden, Erdmännchen und Löwen kümmern durfte.
+        </p>
+        <p data-i18n="aboutPara2">
+          Ich habe selbst einen Garten und viele Topfpflanzen. Schon oft war ich froh, alles in guten Händen zu wissen. Jedes Zuhause und jedes Wesen hat seine Eigenheiten – ich freue mich darauf, diese kennenzulernen. Referenzen gebe ich auf Anfrage gerne weiter.
+        </p>
+        <div class="about-modal-signature">Manuela Gabriel</div>
+      </div>
+      <div class="about-modal-footer">
+        <button id="aboutModalCloseBtn" type="button" onclick="toggleAboutModal(false)" data-i18n="aboutCloseBtn" class="about-modal-close-btn">Schliessen</button>
+      </div>
+    </div>
+  </div>
+
   <!-- SWISS IMPRESSUM & PRIVACY MODAL -->
   <div id="impressumModal" class="fixed inset-0 z-50 hidden bg-timber/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-sheet w-full max-w-lg rounded-t-xl sm:rounded-xl border border-stoneRule shadow-xl overflow-hidden">
@@ -1068,6 +1222,11 @@
         heroHeadline: 'Geplante Abwesenheit oder überraschender Ausfall?',
         bannerRegion: 'Obwalden & Nidwalden',
         heroSubline: 'Ich kümmere mich liebevoll um Ihr Zuhause, Ihren Garten sowie Ihre Haus- und Hoftiere <br class="hero-desktop-br" />– zuverlässig, diskret, mit viel Erfahrung und nach Ihren Vorgaben.',
+        aboutBtn: 'Über mich',
+        aboutTitle: 'Über mich',
+        aboutPara1: 'Ich bin in der Region verwurzelt. Schon als Kind habe ich im Stall bei den Kühen mitgeholfen und hatte später ein eigenes Pferd. In verschiedenen Einrichtungen war ich zudem für Enten, Hühner, Schafe, Ziegen sowie traumatisierte Hunde da. Gerade für scheue, eigenwillige oder schwierige Tiere bringe ich die nötige Geduld und das Verständnis mit. Mein persönliches Highlight war ein Einsatz in einer Rettungsstation im Ausland, wo ich mich um Geparden, Erdmännchen und Löwen kümmern durfte.',
+        aboutPara2: 'Ich habe selbst einen Garten und viele Topfpflanzen. Schon oft war ich froh, alles in guten Händen zu wissen. Jedes Zuhause und jedes Wesen hat seine Eigenheiten – ich freue mich darauf, diese kennenzulernen. Referenzen gebe ich auf Anfrage gerne weiter.',
+        aboutCloseBtn: 'Schliessen',
         regionBadge: 'Ennetmoos, Sarnen & Umgebung (NW/OW)',
         regionBadgeShort: 'Ennetmoos & Sarnen (NW/OW)',
         adminButton: 'Kalender-Admin',
@@ -1317,6 +1476,11 @@
         heroHeadline: 'Planned absence or unexpected shortfall?',
         bannerRegion: 'Obwalden & Nidwalden',
         heroSubline: 'I care lovingly for your home, garden, pets, and farm animals <br class="hero-desktop-br" />– reliably, discreetly, with plenty of experience and according to your instructions.',
+        aboutBtn: 'About me',
+        aboutTitle: 'About me',
+        aboutPara1: 'I am deeply rooted in the region. Even as a child, I helped out in the barn with the cows and later had a horse of my own. Across different places, I have also cared for ducks, chickens, sheep, goats, and traumatised dogs. Especially with shy, strong-willed, or challenging animals, I bring the patience and understanding they need. A personal highlight was volunteering at a wildlife rescue sanctuary abroad, where I had the privilege of caring for cheetahs, meerkats, and lions.',
+        aboutPara2: 'I have a garden and many houseplants myself, and I have often been grateful to know everything is in good hands. Every home and every animal has its own character – I look forward to getting to know yours. I am happy to provide references upon request.',
+        aboutCloseBtn: 'Close',
         regionBadge: 'Ennetmoos, Sarnen & surroundings (NW/OW)',
         regionBadgeShort: 'Ennetmoos & Sarnen (NW/OW)',
         adminButton: 'Calendar Admin',
@@ -1567,6 +1731,11 @@
         heroHeadline: 'Assenza pianificata o impedimento imprevisto?',
         bannerRegion: 'Obvaldo & Nidvaldo',
         heroSubline: 'Mi occupo con cura della vostra casa, del giardino e dei vostri animali domestici e da cortile <br class="hero-desktop-br" />– in modo affidabile, discreto, con grande esperienza e secondo le vostre indicazioni.',
+        aboutBtn: 'Chi sono',
+        aboutTitle: 'Chi sono',
+        aboutPara1: 'Sono radicata nella regione. Già da bambina davo una mano in stalla con le mucche e più tardi ho avuto un cavallo tutto mio. In diverse strutture mi sono inoltre occupata di anatre, galline, pecore, capre e cani traumatizzati. Soprattutto con gli animali timidi, testardi o difficili porto con me la pazienza e la comprensione necessarie. Un momento speciale per me è stato un periodo in un centro di recupero all’estero, dove ho potuto prendermi cura di ghepardi, suricati e leoni.',
+        aboutPara2: 'Anch’io ho un giardino e molte piante in vaso, e spesso sono stata felice di sapere tutto in buone mani. Ogni casa e ogni essere ha le proprie abitudini – non vedo l’ora di conoscerle. Su richiesta fornisco volentieri referenze.',
+        aboutCloseBtn: 'Chiudi',
         regionBadge: 'Ennetmoos, Sarnen & dintorni (NW/OW)',
         regionBadgeShort: 'Ennetmoos & Sarnen (NW/OW)',
         adminButton: 'Admin calendario',
@@ -2228,6 +2397,8 @@
       document.documentElement.lang = d.htmlLang;
       document.title = d.pageTitle;
       document.getElementById('backBtn').setAttribute('aria-label', d.backAria);
+      const aboutCloseX = document.getElementById('aboutModalCloseX');
+      if (aboutCloseX) aboutCloseX.setAttribute('aria-label', d.aboutCloseBtn);
       if (hoverInfoState.activeKey && hoverInfoState.anchorEl) {
         showOptionInfoPopup(hoverInfoState.activeKey, hoverInfoState.anchorEl);
       }
@@ -2330,6 +2501,7 @@
 
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
+          toggleAboutModal(false);
           toggleHostModal(false);
           toggleImpressumModal(false);
           hideOptionInfoPopup();
@@ -3898,8 +4070,29 @@
     }
 
     // =========================================================================
-    // IMPRESSUM & HOST ADMIN MODALS
+    // ABOUT, IMPRESSUM & HOST ADMIN MODALS
     // =========================================================================
+    function toggleAboutModal(open) {
+      const modal = document.getElementById('aboutModal');
+      if (!modal) return;
+      const isCurrentlyOpen = !modal.classList.contains('hidden');
+      if (open) {
+        if (isCurrentlyOpen) return;
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        const bodyEl = modal.querySelector('.about-modal-body');
+        if (bodyEl) bodyEl.scrollTop = 0;
+        const closeX = document.getElementById('aboutModalCloseX');
+        if (closeX) closeX.focus();
+      } else {
+        if (!isCurrentlyOpen) return;
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
+        const trigger = document.getElementById('aboutTriggerBtn');
+        if (trigger) trigger.focus();
+      }
+    }
+
     function toggleImpressumModal(open) {
       document.getElementById('impressumModal').classList.toggle('hidden', !open);
     }
