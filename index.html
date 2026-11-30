@@ -524,7 +524,7 @@
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h3 class="text-base font-bold text-timber" id="hoursPanelTitle">Gewünschte Einsatzdauer pro Tag</h3>
-                <p class="text-xs sm:text-sm text-slateMoss mt-0.5" id="hoursPanelSubtitle">Wählen Sie die Stunden pro Tag</p>
+                <p class="text-xs sm:text-sm text-slateMoss mt-0.5" id="hoursPanelSubtitle">Mindesteinsatz: 1 Stunde</p>
               </div>
               <div class="flex items-center gap-2" id="hoursStepperControls">
                 <button id="hoursDecBtn" type="button" onclick="changeHours(-0.5)" data-i18n="stepMinus30" class="hours-step-btn px-3 py-2 rounded-lg border border-stoneRule bg-sheet hover:bg-tint disabled:opacity-35 disabled:cursor-not-allowed text-xs sm:text-sm font-bold text-timber transition tabular">− 30 Min.</button>
@@ -1084,7 +1084,7 @@
         activeDayPlural: 'Einsatztage',
 
         hoursTitle: 'Gewünschte Einsatzdauer pro Tag',
-        hoursSubtitle: 'Mindesteinsatz 1 Stunde (reine Einsatzzeit vor Ort) – CHF {rate} / Stunde',
+        hoursSubtitle: 'Mindesteinsatz: 1 Stunde',
         stepMinus30: '− 30 Min.',
         stepPlus30: '+ 30 Min.',
         hoursLongerHint: 'Längere Einsätze (über 4 Std.) nach persönlicher Absprache.',
@@ -1379,7 +1379,7 @@
         activeDayPlural: 'visit days',
 
         hoursTitle: 'Desired duration per day',
-        hoursSubtitle: 'Minimum 1 hour (actual on-site time) – CHF {rate} / hour',
+        hoursSubtitle: 'Minimum booking: 1 hour',
         stepMinus30: '− 30 min',
         stepPlus30: '+ 30 min',
         hoursLongerHint: 'Longer visits (over 4 hrs) by personal arrangement.',
@@ -1675,7 +1675,7 @@
         activeDayPlural: 'giorni attivi',
 
         hoursTitle: 'Durata desiderata al giorno',
-        hoursSubtitle: 'Minimo 1 ora (tempo effettivo sul posto) – CHF {rate} / ora',
+        hoursSubtitle: 'Durata minima: 1 ora',
         stepMinus30: '− 30 min',
         stepPlus30: '+ 30 min',
         hoursLongerHint: 'Interventi più lunghi (oltre 4 ore) su accordo personale.',
@@ -2780,7 +2780,7 @@
         `;
       } else {
         titleEl.textContent = t('hoursTitle');
-        subtitleEl.textContent = t('hoursSubtitle', { rate: service.hourlyRate });
+        subtitleEl.textContent = t('hoursSubtitle');
         stepperEl.classList.remove('hidden');
         if (longerHintEl) {
           longerHintEl.textContent = t('hoursLongerHint');
