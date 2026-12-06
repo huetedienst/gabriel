@@ -2,8 +2,8 @@
 
 Online-Buchungs- und Terminanfrage-Seite für **Manuela Gabriel** — persönliche Ferien- und Alltagshilfe in **Ennetmoos, Stans, Sarnen & Umgebung (NW/OW)**.
 
-- **Live-Seite (`main`):** https://huetedienst.github.io/gabriel/
-- **PR-Vorschau (`/preview/`):** https://huetedienst.github.io/gabriel/preview/
+- **Live-Seite (`main`):** https://huetedienst-gabriel.ch/
+- **PR-Vorschau (`/preview/`):** https://huetedienst-gabriel.ch/preview/
 
 ## Funktionen
 
@@ -18,7 +18,7 @@ Online-Buchungs- und Terminanfrage-Seite für **Manuela Gabriel** — persönlic
   - `.ics`-Kalenderexport (inkl. `RRULE` & `EXDATE`) sowie direkter Google-Kalender-Link.
 - **Verfügbarkeit & Host-Ansicht:**
   - Globale Sperrwochentage und Ferientage über [`availability.json`](availability.json) steuerbar.
-  - Lokale Host-Ansicht für Manuela Gabriel über `?admin=1` erreichbar (`https://huetedienst.github.io/gabriel/?admin=1`).
+  - Lokale Host-Ansicht für Manuela Gabriel über `?admin=1` erreichbar (`https://huetedienst-gabriel.ch/?admin=1`).
 
 ## Entwicklung & Vorschau-Workflow
 

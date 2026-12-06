@@ -49,7 +49,7 @@ jobs:
           mkdir -p _site
           cp main-src/index.html _site/
           cp -r main-src/assets _site/
-          for f in availability.json robots.txt sitemap.xml; do
+          for f in CNAME availability.json robots.txt sitemap.xml; do
             [ -f "main-src/$f" ] && cp "main-src/$f" _site/ || true
           done
           touch _site/.nojekyll

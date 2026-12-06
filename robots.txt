@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /preview/
 
-Sitemap: https://huetedienst.github.io/gabriel/sitemap.xml
+Sitemap: https://huetedienst-gabriel.ch/sitemap.xml
