@@ -778,6 +778,121 @@
         text-align: right;
       }
     }
+    .service-card-footer {
+      padding-top: 12px;
+      margin-top: 4px;
+      border-top: 1px solid rgba(207, 214, 200, 0.8);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+    }
+    .service-card-footer.is-single {
+      justify-content: flex-end;
+      align-items: center;
+      min-height: 44px;
+    }
+    .visit-stepper {
+      display: inline-flex;
+      align-items: stretch;
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      background-color: var(--sheet);
+      overflow: hidden;
+    }
+    .visit-stepper-btn {
+      width: 44px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--timber);
+      background-color: var(--ground);
+      transition: background-color 0.15s ease, color 0.15s ease;
+      cursor: pointer;
+    }
+    .visit-stepper-btn:hover:not(:disabled) {
+      background-color: var(--tint);
+      color: var(--pine);
+    }
+    .visit-stepper-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+    .visit-stepper-input {
+      width: 72px;
+      min-height: 44px;
+      text-align: center;
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--timber);
+      background-color: var(--sheet);
+      border-left: 1px solid var(--rule);
+      border-right: 1px solid var(--rule);
+      font-variant-numeric: tabular-nums;
+      -moz-appearance: textfield;
+    }
+    .visit-stepper-input::-webkit-outer-spin-button,
+    .visit-stepper-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    .visit-preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .visit-preset-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--rule);
+      background-color: var(--sheet);
+      color: var(--timber);
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1.25;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+      cursor: pointer;
+    }
+    .visit-preset-btn:hover {
+      border-color: rgba(30, 55, 41, 0.55);
+      background-color: var(--tint);
+    }
+    .visit-preset-btn.is-active {
+      border-color: var(--pine);
+      background-color: var(--pine);
+      color: #FAF9F5;
+      box-shadow: 0 2px 6px rgba(30, 55, 41, 0.14);
+    }
+    .visit-summary-wrap {
+      padding: 16px 20px;
+      background-color: rgba(242, 243, 237, 0.45);
+    }
+    .visit-summary-box {
+      padding: 14px 16px;
+      border-radius: 10px;
+      background-color: var(--pine-soft);
+      border: 1px solid rgba(30, 55, 41, 0.28);
+      color: var(--pine);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      line-height: 1.45;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .visit-summary-wrap {
+        padding: 16px 24px;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between pb-28 lg:pb-12 overflow-x-hidden">
@@ -842,7 +957,7 @@
             <button type="button" id="railBtn2" onclick="jumpToCompletedStep(2)" class="px-2.5 sm:px-5 py-2.5 flex items-center gap-1.5 sm:gap-2 text-left font-semibold transition border-r border-stoneRule/80">
               <span id="railNum2" class="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold tabular flex-shrink-0">2</span>
               <span data-i18n="stepNav2Short" class="sm:hidden">Zeitraum</span>
-              <span data-i18n="stepNav2" class="hidden sm:inline">Zeitraum &amp; Häufigkeit</span>
+              <span data-i18n="stepNav2" class="hidden sm:inline">Zeitraum &amp; Besuche</span>
             </button>
             <button type="button" id="railBtn3" onclick="jumpToCompletedStep(3)" class="px-2.5 sm:px-5 py-2.5 flex items-center gap-1.5 sm:gap-2 text-left font-semibold transition">
               <span id="railNum3" class="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold tabular flex-shrink-0">3</span>
@@ -853,7 +968,7 @@
 
           <div class="px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
             <div class="min-w-0">
-              <h2 id="stepTitle" class="font-display font-bold text-xl sm:text-2xl text-timber leading-snug">Leistung &amp; Einsatzort wählen</h2>
+              <h2 id="stepTitle" class="font-display font-bold text-xl sm:text-2xl text-timber leading-snug">Welche Betreuung benötigen Sie?</h2>
               <p id="stepSubtitle" class="text-sm text-slateMoss mt-0.5">Schritt 1 von 3</p>
             </div>
           </div>
@@ -876,7 +991,7 @@
                 />
               </div>
               <div>
-                <h3 data-i18n="zonesHeading" class="text-base font-bold text-timber">Einsatzort &amp; Anfahrt</h3>
+                <h3 data-i18n="zonesHeading" class="text-base font-bold text-timber">Wo findet der Einsatz statt?</h3>
                 <p data-i18n="zonesSubheading" class="text-sm text-slateMoss mt-1 leading-relaxed max-w-[60ch]">Wählen Sie Ihr Gebiet – allfällige Fahrtspesen gelten pro Besuch.</p>
               </div>
             </div>
@@ -893,14 +1008,14 @@
           </div>
         </section>
 
-        <!-- STEP 2: VISIBLE START/END DATE RANGE PICKER, SWISS CALENDAR & FREQUENCY ("WIE OFT?") -->
+        <!-- STEP 2: VISIBLE START/END DATE RANGE PICKER, SWISS CALENDAR & VISIT COUNT -->
         <section id="step2" class="step-panel hidden divide-y divide-stoneRule">
           <!-- Explicit Start & End Date Range Readout -->
           <div class="p-5 sm:px-6 bg-ground/45 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2.5">
               <div>
                 <h3 data-i18n="rangeHeaderTitle" class="text-base font-bold text-timber">Zeitraum im Kalender wählen (Von – Bis)</h3>
-                <p id="rangeInstructionText" class="text-sm text-slateMoss mt-1">1 Klick = Einzeltag · 2. Klick = Zeitraum</p>
+                <p id="rangeInstructionText" class="text-sm text-slateMoss mt-1">Für einen einzelnen Tag dasselbe Datum wählen.</p>
               </div>
               <button id="singleDayResetBtn" type="button" onclick="resetToSingleDay()" data-i18n="singleDayBtn" class="hidden px-3 py-1.5 rounded-lg border border-stoneRule bg-sheet hover:bg-tint text-sm font-semibold text-timber transition">Nur 1 Tag</button>
             </div>
@@ -918,12 +1033,12 @@
             </div>
           </div>
 
-          <!-- Side-by-Side Calendar + Visit Frequency ("Wie oft?") -->
+          <!-- Side-by-Side Calendar + Visit Count ("Wie viele Besuche wünschen Sie insgesamt in diesem Zeitraum?") -->
           <div id="step2Grid" class="grid grid-cols-1 md:grid-cols-[1.14fr_0.86fr] divide-y md:divide-y-0 md:divide-x divide-stoneRule">
             <!-- Left: Full-Month Swiss Calendar with Connected Range Ribbon -->
             <div class="p-5 sm:p-6 bg-sheet" onmouseleave="clearRangeHover()">
               <div class="flex items-center justify-between gap-2 mb-4">
-                <span id="monthLabel" class="font-display font-bold text-lg text-timber cal-month-label">November 2026</span>
+                <span id="monthLabel" class="font-display font-bold text-lg text-timber cal-month-label">Dezember 2026</span>
                 <div class="flex items-center gap-1.5 flex-shrink-0">
                   <button id="prevMonthBtn" type="button" onclick="shiftMonth(-1)" aria-label="Vorheriger Monat" class="cal-nav-btn rounded-lg border border-stoneRule hover:bg-tint disabled:opacity-35 disabled:cursor-not-allowed text-sm font-semibold text-timber transition">
                     <span class="cal-nav-mobile-arrow" aria-hidden="true">‹</span>
@@ -954,15 +1069,53 @@
               </div>
             </div>
 
-            <!-- Right: Visit Frequency ("Wie oft?") – hidden for Overnight Card 3 -->
-            <div id="frequencyPanel" class="step2-freq-panel bg-ground/25 flex flex-col">
-              <div class="mb-3.5">
-                <h3 id="frequencyHeadingEl" data-i18n="frequencyHeading" class="text-base font-bold text-timber">Wie oft?</h3>
+            <!-- Right: Visit Count Stepper & Quick Select – hidden for Overnight Card 3 -->
+            <div id="visitsPanel" class="step2-freq-panel bg-ground/25 flex flex-col space-y-4">
+              <div>
+                <h3 id="visitsHeadingEl" data-i18n="visitsHeading" class="text-base font-bold text-timber leading-snug">
+                  Wie viele Besuche wünschen Sie insgesamt in diesem Zeitraum?
+                </h3>
               </div>
-              <div id="frequencyList" role="radiogroup" aria-labelledby="frequencyHeadingEl" class="space-y-2"></div>
-              <p id="frequencyTimesHintEl" data-i18n="frequencyTimesHint" class="mt-3.5 text-sm text-slateMoss leading-relaxed">
-                Gewünschte Tages- oder Fixzeiten bitte im nächsten Schritt bei «Aufgaben &amp; Ablauf» angeben.
+
+              <div class="space-y-2">
+                <label for="visitCountInput" data-i18n="visitsStepperLabel" class="block text-sm font-semibold text-timber">
+                  Besuche im Zeitraum
+                </label>
+                <div class="visit-stepper">
+                  <button id="visitMinusBtn" type="button" onclick="adjustVisitCount(-1)" aria-label="Weniger Besuche" class="visit-stepper-btn">−</button>
+                  <input
+                    id="visitCountInput"
+                    type="number"
+                    min="1"
+                    step="1"
+                    inputmode="numeric"
+                    value="1"
+                    oninput="onVisitCountInput(this.value)"
+                    onblur="onVisitCountBlur()"
+                    class="visit-stepper-input"
+                  />
+                  <button id="visitPlusBtn" type="button" onclick="adjustVisitCount(1)" aria-label="Mehr Besuche" class="visit-stepper-btn">+</button>
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <div data-i18n="quickSelectLabel" class="text-sm font-semibold text-slateMoss">Schnellauswahl:</div>
+                <div id="visitPresetList" class="visit-preset-row" role="group" aria-labelledby="visitsHeadingEl"></div>
+              </div>
+
+              <p id="visitsTimesHintEl" data-i18n="visitsTimesHint" class="text-sm text-slateMoss leading-relaxed">
+                Die genauen Besuchstage und Zeiten besprechen wir persönlich.
               </p>
+            </div>
+          </div>
+
+          <!-- Highlighted Live Plaintext Summary Box (shown once period is selected) -->
+          <div id="visitSummaryWrap" class="visit-summary-wrap hidden">
+            <div id="visitSummaryBox" class="visit-summary-box tabular" aria-live="polite">
+              <svg class="w-5 h-5 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <span id="visitSummaryText"></span>
             </div>
           </div>
 
@@ -1100,9 +1253,7 @@
 
             <div class="h-px ledger-perforation my-1"></div>
 
-            <p data-i18n="dossierPriceByArrangement" class="text-sm font-semibold text-[#FAF9F5] leading-snug">
-              Gesamtpreis nach persönlicher Absprache
-            </p>
+            <div id="dossierPriceBlock" class="space-y-1.5 tabular"></div>
 
             <button id="desktopPrimaryCtaBtn" type="button" onclick="nextStep()" class="w-full py-3 px-4 rounded-lg bg-[#FAF9F5] hover:bg-[#E8EDE2] active:scale-[0.99] text-pine font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
               <span id="desktopPrimaryCtaText">Weiter zum Zeitraum</span>
@@ -1340,18 +1491,18 @@
         backBtn: '← Zurück',
 
         stepNav1: 'Leistung & Ort',
-        stepNav2: 'Zeitraum & Häufigkeit',
+        stepNav2: 'Zeitraum & Besuche',
         stepNav3: 'Kontakt & Infos',
         stepNav1Short: 'Leistung',
         stepNav2Short: 'Zeitraum',
         stepNav3Short: 'Kontakt',
 
-        step1Title: 'Leistung & Einsatzort wählen',
+        step1Title: 'Welche Betreuung benötigen Sie?',
         step1Subtitle: 'Schritt 1 von 3',
-        step2Title: 'Zeitraum & Häufigkeit wählen',
-        step2TitleOvernight: 'Zeitraum wählen',
+        step2Title: 'In welchem Zeitraum benötigen Sie Unterstützung?',
+        step2TitleOvernight: 'In welchem Zeitraum benötigen Sie Unterstützung?',
         step2Subtitle: 'Schritt 2 von 3',
-        step3Title: 'Angaben zu Tier, Haus & Kontakt',
+        step3Title: 'Wie erreiche ich Sie?',
         step3Subtitle: 'Schritt 3 von 3',
         step4Title: 'Anfrage gesendet',
 
@@ -1364,32 +1515,37 @@
         dossierTitle: 'Unverbindliche Anfrage',
         dossierSelectedService: 'Leistung',
         dossierPeriod: 'Zeitraum',
-        dossierFrequency: 'Häufigkeit',
+        dossierVisits: 'Anzahl Besuche',
         dossierTravel: 'Anfahrt',
-        dossierRate: 'Ansatz',
-        dossierPriceByArrangement: 'Gesamtpreis nach persönlicher Absprache',
+        dossierBasePrice: 'Grundpreis',
+        totalBasePriceLabel: 'Gesamt-Grundpreis: {total}',
+        priceAfterPeriod: 'Gesamtpreis nach Auswahl des Zeitraums',
+        priceOnRequest: 'Preis auf Anfrage',
+        bindingBasePriceHint: 'Verbindlicher Grundpreis für Besuche bis max. 60 Min. Allfälliger Mehraufwand nach persönlicher Absprache.',
         nonBindingHint: 'Ihre Anfrage ist unverbindlich. Alle Details klären wir zuerst persönlich.',
 
-        unitPerHour: 'Stundensatz',
-        unitPerNight: 'nach Absprache',
-        hourlyRateLabel: 'CHF {rate} / Std.',
+        cardBasePriceLabel: 'Grundpreis / Besuch',
+        cardBasePriceSub: 'bis max. 60 Min.',
+        basePricePerVisit: '{price} / Besuch',
+        basePriceSubline: 'bis max. 60\u00A0Min. · danach CHF\u00A025 / 30\u00A0Min.',
         overnightRateLabel: 'Preis auf Anfrage',
-        minBookingHint: 'Mindesteinsatz: 1 Stunde',
         travelIncludedValue: 'Inklusive',
         travelPerVisit: '+CHF {fee} / Besuch',
         travelOnRequest: 'auf Anfrage',
-        perHourShort: ' / Std.',
+        travelBreakdownWord: 'Anfahrt',
         daySingular: 'Tag',
         dayPlural: 'Tage',
         activeDaySingular: 'Einsatztag',
         activeDayPlural: 'Einsatztage',
+        visitSingular: 'Besuch',
+        visitPlural: 'Besuche',
 
-        zonesHeading: 'Einsatzort & Anfahrt',
+        zonesHeading: 'Wo findet der Einsatz statt?',
         zonesSubheading: 'Wählen Sie Ihr Gebiet – allfällige Fahrtspesen gelten pro Besuch.',
 
         rangeHeaderTitle: 'Zeitraum im Kalender wählen (Von – Bis)',
-        rangeHintIdle: '1 Klick = Einzeltag · 2. Klick = Zeitraum',
-        rangeHintPickEnd: 'Start: {start} · 2. Klick = Enddatum (oder weiter für 1 Tag)',
+        rangeHintIdle: 'Für einen einzelnen Tag dasselbe Datum wählen.',
+        rangeHintPickEnd: 'Start: {start} · Enddatum wählen (für 1 Tag dasselbe Datum wählen).',
         startDateLabel: 'Startdatum (Von)',
         endDateLabel: 'Enddatum (Bis)',
         startDatePending: 'Startdatum im Kalender wählen…',
@@ -1401,15 +1557,19 @@
         nextMonth: 'Nächster',
         prevMonthAria: 'Vorheriger Monat',
         nextMonthAria: 'Nächster Monat',
-        frequencyHeading: 'Wie oft?',
-        frequencyTimesHint: 'Gewünschte Tages- oder Fixzeiten bitte im nächsten Schritt bei «Aufgaben & Ablauf» angeben.',
-        frequencies: {
-          daily_1: '1× täglich',
-          daily_2: '2× täglich',
-          every_2_3_days: 'Alle 2–3 Tage',
-          weekly_1: '1× pro Woche',
-          single_or_arrange: 'Einzeltermin / nach Absprache'
-        },
+        visitsHeading: 'Wie viele Besuche wünschen Sie insgesamt in diesem Zeitraum?',
+        visitsStepperLabel: 'Besuche im Zeitraum',
+        visitsMinusAria: 'Weniger Besuche',
+        visitsPlusAria: 'Mehr Besuche',
+        quickSelectLabel: 'Schnellauswahl:',
+        preset1xDaily: '1× täglich ({count})',
+        preset2xDaily: '2× täglich ({count})',
+        preset1xIdle: '1× täglich',
+        preset2xIdle: '2× täglich',
+        preset1Visit: '1 Besuch',
+        preset2Visits: '2 Besuche',
+        presetCustom: 'Individuell',
+        visitsTimesHint: 'Die genauen Besuchstage und Zeiten besprechen wir persönlich.',
         blockedDayTitle: 'Gesperrter Tag (kein Einsatz)',
         selectedSingle: 'Gewählt: {start} (1 Tag)',
         selectedRange: 'Zeitraum: {start} – {end} ({active} {activeLabel})',
@@ -1437,10 +1597,11 @@
 
         confirmHeading: 'Herzlichen Dank, Ihre Anfrage ist eingegangen. Ich melde mich baldmöglichst bei Ihnen.',
         receiptService: 'Leistung',
-        receiptRate: 'Ansatz',
         receiptPeriod: 'Zeitraum',
-        receiptFrequency: 'Häufigkeit',
-        receiptTravel: 'Anfahrt',
+        receiptVisits: 'Anzahl Besuche',
+        receiptTravel: 'Gebiet & Anfahrt',
+        receiptBasePrice: 'Grundpreis',
+        receiptTotalPrice: 'Gesamt-Grundpreis',
         receiptName: 'Name',
         receiptPhone: 'Telefon / WhatsApp',
         receiptEmail: 'E-Mail-Adresse',
@@ -1484,10 +1645,9 @@
             imageAlt: 'Katze im Garten, Hund und Meerschweinchen – Haus-, Garten- und Haustierbetreuung',
             subtitle: 'Füttern, Kistchen/Käfige reinigen, Spaziergänge, Beschäftigung und Zuwendung, Fellpflege, einfache Medikamentengabe. Topf- und Gartenpflanzen giessen, Briefkasten leeren, Pakete versorgen, Lüften und Kontrollgänge.',
             infoPoints: [
-              'Gilt für Tiere im Haus sowie Spaziergänge (Aussenställe und Aussengehege fallen unter «Stall · Weide · Hoftiere»).',
-              'Einfache Medikamentengabe (z. B. Tabletten, Tropfen) ausschliesslich nach Ihrer klaren Instruktion.',
-              'Pflanzendienst umfasst Giessen sowie bei Bedarf reifes Gemüse abnehmen (kein Rasenmähen, Jäten oder Heckenschneiden).',
-              'Auf Wunsch inkl. Sichtkontrolle von Aquarien, Storen bedienen, Kehricht bereitstellen sowie tägliches Foto-Update.'
+              'Grundpreis: CHF 50 pro Besuch bis max. 60 Minuten (gilt auch bei kürzeren Einsätzen).',
+              'Mehraufwand: CHF 25 pro weitere angebrochene halbe Stunde.',
+              'Ablauf: Wählen Sie Zeitraum und Anzahl Besuche. Tage, Zeiten und Details besprechen wir persönlich.'
             ]
           },
           group_b: {
@@ -1495,9 +1655,9 @@
             imageAlt: 'Ziege im Stall, Manuela Gabriel mit Eseln auf der Weide und mit einem Schwein im Stroh',
             subtitle: 'Ausmisten, Einstreuen, Heu-/Wasserversorgung, Weidegang, Kontrollgänge, Fellpflege, Beschäftigung und Zuwendung sowie einfache Medikamentengabe in Stall und Aussengehege.',
             infoPoints: [
-              'Gilt für Privat- und Kleinställe sowie Aussenställe und Aussengehege.',
-              'Umfasst nach Bedarf auch Zaun- und Stallkontrolle, Decken-/Fliegenmaskenwechsel nach Wetter sowie Führen an der Hand.',
-              'Stallroutine und einfache Medikamentengabe erfolgen strikt nach Ihrer Einführung und Instruktion.'
+              'Grundpreis: CHF 65 pro Besuch bis max. 60 Minuten (gilt auch bei kürzeren Einsätzen).',
+              'Mehraufwand: CHF 25 pro weitere angebrochene halbe Stunde.',
+              'Ablauf: Wählen Sie Zeitraum und Anzahl Besuche. Tage, Zeiten und Details besprechen wir persönlich.'
             ]
           },
           overnight: {
@@ -1505,9 +1665,7 @@
             imageAlt: 'Minimalistische Nachtgrafik eines beleuchteten Hauses unter Mondsichel und Sternen – Übernachtung vor Ort',
             subtitle: 'Präsenz über Nacht in Ihrem Zuhause inkl. Abend-/Morgenversorgung und Kontrollgänge. Ausschliesslich nach vorgängigem Kennenlernen und individueller Absprache.',
             infoPoints: [
-              'Buchung und definitiver Preis ausschliesslich nach persönlichem Kennenlernen vor Ort (Schlüsselübergabe, Ablauf, Notfallkontakte) und individueller Absprache.',
-              'Der Preis richtet sich nach Tierbestand, Aufwand und Dauer.',
-              'Präsenzzeiten tagsüber und über Nacht werden individuell vereinbart.'
+              'Ablauf: Wählen Sie den Zeitraum. Details besprechen wir persönlich.'
             ]
           }
         },
@@ -1522,14 +1680,14 @@
           },
           other: {
             name: 'Übrige Gebiete',
-            detail: 'Engelberg, Lungern sowie Ortschaften ausserhalb der erwähnten Gebiete und abgelegene Berglagen – Fahrtspesen und Machbarkeit nach Absprache.'
+            detail: 'Ortschaften ausserhalb der erwähnten Gebiete sowie abgelegene Berglagen.'
           }
         },
         moreInfoLabel: 'Gut zu wissen',
         optionInfo: {
           included: 'Für Einsätze in Alpnach, Buochs, Dallenwil, Ennetbürgen, Ennetmoos, Hergiswil, Kerns (Dorf), Oberdorf, Sarnen, Stans und Stansstad ist die Anfahrt kostenlos inklusive.',
-          extended: 'Für Beckenried, Emmetten, Giswil (Tal), Sachseln, Wolfenschiessen (Tal) sowie höher gelegene Höfe und Berggebiete in OW/NW gelten +CHF 15 Fahrtspesen pro Besuch (bei Übernachtungen einmalig pro Aufenthalt).',
-          other: 'Für Engelberg, Lungern sowie Ortschaften ausserhalb der erwähnten Gebiete und abgelegene Berglagen klären wir Fahrtspesen und Machbarkeit gerne persönlich nach Absprache.'
+          extended: 'Für Beckenried, Emmetten, Giswil (Tal), Sachseln, Wolfenschiessen (Tal) sowie höher gelegene Höfe und Berggebiete in OW/NW gelten +CHF 15 Fahrtspesen pro Besuch.',
+          other: 'Für Ortschaften ausserhalb der erwähnten Gebiete sowie abgelegene Berglagen klären wir Fahrtspesen und Machbarkeit persönlich.'
         }
       },
 
@@ -1550,18 +1708,18 @@
         backBtn: '← Back',
 
         stepNav1: 'Service & area',
-        stepNav2: 'Dates & frequency',
+        stepNav2: 'Dates & visits',
         stepNav3: 'Contact & details',
         stepNav1Short: 'Service',
         stepNav2Short: 'Dates',
         stepNav3Short: 'Contact',
 
-        step1Title: 'Choose service & location',
+        step1Title: 'What kind of care do you need?',
         step1Subtitle: 'Step 1 of 3',
-        step2Title: 'Choose dates & frequency',
-        step2TitleOvernight: 'Choose dates',
+        step2Title: 'During which period do you need support?',
+        step2TitleOvernight: 'During which period do you need support?',
         step2Subtitle: 'Step 2 of 3',
-        step3Title: 'Pet, home & contact details',
+        step3Title: 'How can I reach you?',
         step3Subtitle: 'Step 3 of 3',
         step4Title: 'Inquiry sent',
 
@@ -1574,32 +1732,37 @@
         dossierTitle: 'Non-binding inquiry',
         dossierSelectedService: 'Service',
         dossierPeriod: 'Period',
-        dossierFrequency: 'Frequency',
+        dossierVisits: 'Number of visits',
         dossierTravel: 'Travel',
-        dossierRate: 'Rate',
-        dossierPriceByArrangement: 'Total price by personal arrangement',
+        dossierBasePrice: 'Base price',
+        totalBasePriceLabel: 'Total base price: {total}',
+        priceAfterPeriod: 'Total price after selecting dates',
+        priceOnRequest: 'Price on request',
+        bindingBasePriceHint: 'Binding base price for visits up to 60 min. Any additional time by personal arrangement.',
         nonBindingHint: 'Your inquiry is non-binding. We will clarify all details personally first.',
 
-        unitPerHour: 'hourly rate',
-        unitPerNight: 'by arrangement',
-        hourlyRateLabel: 'CHF {rate} / hr',
+        cardBasePriceLabel: 'Base price / visit',
+        cardBasePriceSub: 'up to 60 min.',
+        basePricePerVisit: '{price} / visit',
+        basePriceSubline: 'up to 60\u00A0min. · then CHF\u00A025 / 30\u00A0min.',
         overnightRateLabel: 'Price on request',
-        minBookingHint: 'Minimum booking: 1 hour',
         travelIncludedValue: 'Included',
         travelPerVisit: '+CHF {fee} / visit',
         travelOnRequest: 'on request',
-        perHourShort: ' / hr',
+        travelBreakdownWord: 'travel',
         daySingular: 'day',
         dayPlural: 'days',
         activeDaySingular: 'visit day',
         activeDayPlural: 'visit days',
+        visitSingular: 'visit',
+        visitPlural: 'visits',
 
-        zonesHeading: 'Location & travel',
+        zonesHeading: 'Where will the service take place?',
         zonesSubheading: 'Choose your area – any travel fees apply per visit.',
 
         rangeHeaderTitle: 'Select date range on calendar (From – Until)',
-        rangeHintIdle: '1 click = single day · 2nd click = date range',
-        rangeHintPickEnd: 'Start: {start} · 2nd click = end date (or continue for 1 day)',
+        rangeHintIdle: 'Select the same date for a single day.',
+        rangeHintPickEnd: 'Start: {start} · Choose end date (select the same date for 1 day).',
         startDateLabel: 'Start date (From)',
         endDateLabel: 'End date (Until)',
         startDatePending: 'Choose start date on calendar…',
@@ -1611,15 +1774,19 @@
         nextMonth: 'Next',
         prevMonthAria: 'Previous month',
         nextMonthAria: 'Next month',
-        frequencyHeading: 'How often?',
-        frequencyTimesHint: 'Please enter preferred times of day or fixed times in the next step under “Tasks & routine”.',
-        frequencies: {
-          daily_1: '1× daily',
-          daily_2: '2× daily',
-          every_2_3_days: 'Every 2–3 days',
-          weekly_1: '1× per week',
-          single_or_arrange: 'Single visit / by arrangement'
-        },
+        visitsHeading: 'How many visits in total would you like during this period?',
+        visitsStepperLabel: 'Visits in this period',
+        visitsMinusAria: 'Fewer visits',
+        visitsPlusAria: 'More visits',
+        quickSelectLabel: 'Quick select:',
+        preset1xDaily: '1× daily ({count})',
+        preset2xDaily: '2× daily ({count})',
+        preset1xIdle: '1× daily',
+        preset2xIdle: '2× daily',
+        preset1Visit: '1 visit',
+        preset2Visits: '2 visits',
+        presetCustom: 'Custom',
+        visitsTimesHint: 'We will discuss the exact visit days and times personally.',
         blockedDayTitle: 'Blocked day (no visit)',
         selectedSingle: 'Selected: {start} (1 day)',
         selectedRange: 'Range: {start} – {end} ({active} {activeLabel})',
@@ -1647,10 +1814,11 @@
 
         confirmHeading: 'Thank you very much, your inquiry has been received. I will get back to you as soon as possible.',
         receiptService: 'Service',
-        receiptRate: 'Rate',
         receiptPeriod: 'Period',
-        receiptFrequency: 'Frequency',
-        receiptTravel: 'Travel',
+        receiptVisits: 'Number of visits',
+        receiptTravel: 'Area & travel',
+        receiptBasePrice: 'Base price',
+        receiptTotalPrice: 'Total base price',
         receiptName: 'Name',
         receiptPhone: 'Phone / WhatsApp',
         receiptEmail: 'Email address',
@@ -1694,10 +1862,9 @@
             imageAlt: 'Cat in the garden, dog, and guinea pig – home, garden, and pet care',
             subtitle: 'Feeding, cleaning litter boxes/cages, walks, play and attention, coat grooming, simple medication. Watering potted and garden plants, emptying mail, storing parcels, airing rooms, and checks.',
             infoPoints: [
-              'Applies to indoor pets and walks (outdoor stables and enclosures fall under "Stable · Pasture · Farm Animals").',
-              'Simple medication (e.g. tablets, drops) strictly according to your clear instructions.',
-              'Plant service covers watering and harvesting ripe vegetables if needed (no lawn mowing, weeding, or hedge trimming).',
-              'Optional visual check of aquariums, blinds, setting out waste, and daily photo updates.'
+              'Base price: CHF 50 per visit up to 60 minutes (also applies to shorter visits).',
+              'Additional time: CHF 25 per additional started half hour.',
+              'Process: Choose your period and number of visits. We will clarify exact days, times, and details personally.'
             ]
           },
           group_b: {
@@ -1705,9 +1872,9 @@
             imageAlt: 'Goat in the stable, Manuela Gabriel with donkeys on the pasture and with a pig in the straw',
             subtitle: 'Mucking out, fresh bedding, hay/water supply, pasture turnout, routine checks, coat grooming, attention, and simple medication in stables and outdoor enclosures.',
             infoPoints: [
-              'Applies to private and small stables as well as outdoor stables and enclosures.',
-              'Includes fence and stable checks, blanket/fly-mask changes depending on weather, and hand-leading as needed.',
-              'Stable routine and simple medication follow your introduction and instructions strictly.'
+              'Base price: CHF 65 per visit up to 60 minutes (also applies to shorter visits).',
+              'Additional time: CHF 25 per additional started half hour.',
+              'Process: Choose your period and number of visits. We will clarify exact days, times, and details personally.'
             ]
           },
           overnight: {
@@ -1715,9 +1882,7 @@
             imageAlt: 'Minimalist night illustration of a lit house under a crescent moon and stars – overnight on-site stay',
             subtitle: 'Overnight presence in your home incl. evening/morning feeding and checks. Strictly after a prior meet-and-greet and individual agreement.',
             infoPoints: [
-              'Booking and final price strictly after a personal on-site meet-and-greet (key handover, routines, emergency contacts) and individual agreement.',
-              'The price depends on the number of animals, workload, and duration.',
-              'Daytime and overnight presence times are agreed individually.'
+              'Process: Choose your period. We will clarify all details personally.'
             ]
           }
         },
@@ -1732,14 +1897,14 @@
           },
           other: {
             name: 'Other areas',
-            detail: 'Engelberg, Lungern and locations outside the listed areas or remote mountain sites – travel fees and feasibility by arrangement.'
+            detail: 'Locations outside the listed areas as well as remote mountain sites.'
           }
         },
         moreInfoLabel: 'Good to know',
         optionInfo: {
           included: 'For visits in Alpnach, Buochs, Dallenwil, Ennetbürgen, Ennetmoos, Hergiswil, Kerns (village), Oberdorf, Sarnen, Stans, and Stansstad, travel is included free of charge.',
-          extended: 'For Beckenried, Emmetten, Giswil (valley), Sachseln, Wolfenschiessen (valley) and elevated farms/mountain areas in OW/NW, a +CHF 15 travel fee applies per visit (once per stay for overnight bookings).',
-          other: 'For Engelberg, Lungern, and locations outside the listed areas or remote mountain sites, we clarify travel fees and feasibility individually.'
+          extended: 'For Beckenried, Emmetten, Giswil (valley), Sachseln, Wolfenschiessen (valley) and elevated farms/mountain areas in OW/NW, a +CHF 15 travel fee applies per visit.',
+          other: 'For locations outside the listed areas as well as remote mountain sites, we clarify travel fees and feasibility individually.'
         }
       }
     };
@@ -1750,14 +1915,16 @@
     const SERVICES = [
       {
         id: 'group_a',
-        hourlyRate: 50,
-        billingType: 'hourly',
+        basePrice: 50,
+        extraHalfHour: 25,
+        billingType: 'visit',
         image: 'assets/service-haus-garten.webp?v=2'
       },
       {
         id: 'group_b',
-        hourlyRate: 65,
-        billingType: 'hourly',
+        basePrice: 65,
+        extraHalfHour: 25,
+        billingType: 'visit',
         image: 'assets/service-stall-weide.webp?v=2'
       },
       {
@@ -1773,20 +1940,17 @@
       { id: 'other', fee: 0, isOnRequest: true }
     ];
 
-    const FREQUENCIES = [
-      { id: 'daily_1' },
-      { id: 'daily_2' },
-      { id: 'every_2_3_days' },
-      { id: 'weekly_1' },
-      { id: 'single_or_arrange' }
-    ];
-
     const DEFAULT_HOST_EMAIL = 'info@huetedienst-gabriel.ch';
     const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
     const WEB3FORMS_ACCESS_KEY = '8c61b29c-f7f5-4f33-9e1c-25b293f1c07e';
 
     const CHECK_SVG = '<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>';
     const INFO_ICON_SVG = '<svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 16v-4m0-4h.01"/></svg>';
+
+    function formatCHF(amount) {
+      const n = Math.round(Number(amount) || 0);
+      return 'CHF ' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "'");
+    }
 
     function escapeHTML(str) {
       return String(str || '')
@@ -1846,7 +2010,8 @@
       submitErrorVisible: false,
       selectedServiceId: 'group_a',
       selectedZoneId: 'included',
-      selectedFrequency: 'daily_1',
+      visitCount: 1,
+      visitPreset: '1x',
       noPets: false,
       visitDays: 0,
       calendarYear: new Date().getFullYear(),
@@ -1881,15 +2046,6 @@
 
     function getZoneText(zoneId) {
       return dict().zones[zoneId] || I18N.de.zones[zoneId];
-    }
-
-    function getFrequencyLabel(freqId, langDict = dict()) {
-      const id = freqId && FREQUENCIES.some(f => f.id === freqId) ? freqId : FREQUENCIES[0].id;
-      return (langDict.frequencies && langDict.frequencies[id]) || I18N.de.frequencies[id];
-    }
-
-    function getFrequencyLabelDE(freqId) {
-      return getFrequencyLabel(freqId, I18N.de);
     }
 
     function formatDayCount(n) {
@@ -2134,6 +2290,10 @@
       if (prevMonthBtn) prevMonthBtn.setAttribute('aria-label', d.prevMonthAria);
       const nextMonthBtn = document.getElementById('nextMonthBtn');
       if (nextMonthBtn) nextMonthBtn.setAttribute('aria-label', d.nextMonthAria);
+      const visitMinusBtn = document.getElementById('visitMinusBtn');
+      if (visitMinusBtn) visitMinusBtn.setAttribute('aria-label', d.visitsMinusAria);
+      const visitPlusBtn = document.getElementById('visitPlusBtn');
+      if (visitPlusBtn) visitPlusBtn.setAttribute('aria-label', d.visitsPlusAria);
       if (hoverInfoState.activeKey && hoverInfoState.anchorEl) {
         showOptionInfoPopup(hoverInfoState.activeKey, hoverInfoState.anchorEl);
       }
@@ -2175,7 +2335,7 @@
       updateStepHeader();
       renderStep1();
       renderMonthCalendar();
-      renderFrequencySelector();
+      renderVisitCountPanel();
       updateBottomBarAndDossier();
       renderAdminPanel();
       if (state.step === 3) {
@@ -2205,7 +2365,8 @@
       state.endDateStr = '';
       state.calendarYear = today.getFullYear();
       state.calendarMonth = today.getMonth();
-      state.selectedFrequency = FREQUENCIES[0].id;
+      state.visitCount = 1;
+      state.visitPreset = '1x';
       syncVisitDaysFromRange();
 
       document.addEventListener('click', (e) => {
@@ -2257,8 +2418,9 @@
             state.endDateStr = '';
           }
           syncVisitDaysFromRange();
+          syncVisitCountWithRange();
           renderMonthCalendar();
-          renderFrequencySelector();
+          renderVisitCountPanel();
           updateBottomBarAndDossier();
           renderAdminPanel();
         })
@@ -2344,28 +2506,110 @@
       return ZONES.find(z => z.id === state.selectedZoneId) || ZONES[0];
     }
 
-    function getServiceRateShortText(service) {
+    function getBasePriceShortText(service, langDict = dict()) {
       if (!service) return '';
       if (service.billingType === 'overnight') {
-        return t('overnightRateLabel');
+        return langDict.overnightRateLabel;
       }
-      return t('hourlyRateLabel', { rate: service.hourlyRate });
+      return langDict.basePricePerVisit.replace('{price}', formatCHF(service.basePrice));
     }
 
-    function getServiceRateDetailText(service) {
+    function getBasePriceDetailText(service, langDict = dict()) {
       if (!service) return '';
       if (service.billingType === 'overnight') {
-        return t('overnightRateLabel');
+        return langDict.overnightRateLabel;
       }
-      return `${t('hourlyRateLabel', { rate: service.hourlyRate })} (${t('minBookingHint')})`;
+      return `${getBasePriceShortText(service, langDict)} (${langDict.basePriceSubline})`;
     }
 
-    function getServiceRateDetailTextDE(service) {
-      if (!service) return '';
-      if (service.billingType === 'overnight') {
-        return I18N.de.overnightRateLabel;
+    function getPeriodWithDaysText(startISO, endISO, daysCount, langOverride = null) {
+      const lang = langOverride || state.lang;
+      const d = I18N[lang] || I18N.de;
+      const period = formatPeriodDisplay(startISO, endISO);
+      const count = Math.max(1, daysCount || 1);
+      const label = count === 1 ? d.daySingular : d.dayPlural;
+      return `${period} (${count} ${label})`;
+    }
+
+    function getVisitPlaintext(visitCount, daysCount, startISO, endISO, includeDates = false, langOverride = null) {
+      const lang = langOverride || state.lang;
+      const n = Math.max(1, parseInt(visitCount, 10) || 1);
+      const tDays = Math.max(1, parseInt(daysCount, 10) || 1);
+      const datePart = includeDates && startISO
+        ? ` (${formatPeriodDisplay(startISO, endISO || startISO)})`
+        : '';
+
+      if (lang === 'en') {
+        if (tDays === 1) {
+          return `${n} ${n === 1 ? 'visit' : 'visits'} on 1 day${datePart}`;
+        }
+        if (n >= tDays) {
+          return `${n} visits within ${tDays} days${datePart}`;
+        }
+        return `${n} ${n === 1 ? 'visit' : 'visits'} in total within ${tDays} days${datePart}`;
       }
-      return `${I18N.de.hourlyRateLabel.replace('{rate}', service.hourlyRate)} (${I18N.de.minBookingHint})`;
+
+      if (tDays === 1) {
+        return `${n} ${n === 1 ? 'Besuch' : 'Besuche'} an 1 Tag${datePart}`;
+      }
+      if (n >= tDays) {
+        return `${n} Besuche innert ${tDays} Tagen${datePart}`;
+      }
+      return `${n} ${n === 1 ? 'Besuch' : 'Besuche'} insgesamt innert ${tDays} Tagen${datePart}`;
+    }
+
+    function getOvernightSummaryText(startISO, endISO, langOverride = null) {
+      const lang = langOverride || state.lang;
+      const d = I18N[lang] || I18N.de;
+      const period = formatPeriodDisplay(startISO, endISO || startISO);
+      return `${d.services.overnight.name} (${period}) · ${d.priceOnRequest}`;
+    }
+
+    function computePriceInfo(service, zone, visitCount, hasDate, langOverride = null) {
+      const lang = langOverride || state.lang;
+      const d = I18N[lang] || I18N.de;
+      const isOvernight = !service || service.billingType === 'overnight';
+      const isOtherZone = Boolean(zone && zone.isOnRequest);
+
+      if (isOvernight || isOtherZone) {
+        return {
+          mode: 'on_request',
+          headline: d.priceOnRequest,
+          breakdown: '',
+          totalAmount: null,
+          totalFormatted: d.priceOnRequest,
+          payloadValue: d.priceOnRequest
+        };
+      }
+
+      if (!hasDate) {
+        return {
+          mode: 'pending_date',
+          headline: d.priceAfterPeriod,
+          breakdown: '',
+          totalAmount: null,
+          totalFormatted: '',
+          payloadValue: d.priceOnRequest
+        };
+      }
+
+      const n = Math.max(1, parseInt(visitCount, 10) || 1);
+      const base = service.basePrice || 0;
+      const travelFee = zone ? (zone.fee || 0) : 0;
+      const total = n * (base + travelFee);
+      const totalStr = formatCHF(total);
+      const breakdown = travelFee > 0
+        ? `${n} × ${formatCHF(base)} + ${n} × ${formatCHF(travelFee)} ${d.travelBreakdownWord}`
+        : `${n} × ${formatCHF(base)}`;
+
+      return {
+        mode: 'calculated',
+        headline: d.totalBasePriceLabel.replace('{total}', totalStr),
+        breakdown,
+        totalAmount: total,
+        totalFormatted: totalStr,
+        payloadValue: `${totalStr} (${breakdown})`
+      };
     }
 
     function getZoneRateText(zone) {
@@ -2383,19 +2627,29 @@
     }
 
     // =========================================================================
-    // STEP 1: RENDER SERVICES & ZONES (NO HOURS STEPPER)
+    // STEP 1: RENDER SERVICES & ZONES (VISIT BASE-PRICE MODEL)
     // =========================================================================
     function renderStep1() {
       const serviceList = document.getElementById('serviceList');
       serviceList.innerHTML = SERVICES.map(s => {
         const active = s.id === state.selectedServiceId;
         const copy = getServiceText(s.id);
-        const priceDisplay = s.billingType === 'overnight'
-          ? t('overnightRateLabel')
-          : `CHF ${s.hourlyRate}${t('perHourShort')}`;
-        const unitDisplay = s.billingType === 'overnight'
-          ? t('unitPerNight')
-          : t('unitPerHour');
+        const isOvernight = s.billingType === 'overnight';
+        const footerHTML = isOvernight
+          ? `
+              <div class="service-card-footer is-single tabular">
+                <span class="font-bold text-base text-timber">${escapeHTML(t('overnightRateLabel'))}</span>
+              </div>
+            `
+          : `
+              <div class="service-card-footer tabular">
+                <div class="leading-tight">
+                  <div class="text-xs font-semibold text-timber">${escapeHTML(t('cardBasePriceLabel'))}</div>
+                  <div class="text-xs text-slateMoss mt-0.5">${escapeHTML(t('cardBasePriceSub'))}</div>
+                </div>
+                <span class="font-bold text-base text-timber flex-shrink-0">${escapeHTML(formatCHF(s.basePrice))}</span>
+              </div>
+            `;
 
         return `
           <div role="button" tabindex="0" onclick="selectService('${s.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectService('${s.id}');}" aria-pressed="${active}" class="service-card group rounded-xl text-left transition bg-sheet cursor-pointer ${
@@ -2426,10 +2680,7 @@
                 </div>
               </div>
 
-              <div class="pt-3 mt-1 border-t border-stoneRule/80 flex items-baseline justify-between gap-2 w-full tabular">
-                <span class="text-xs text-slateMoss">${unitDisplay}</span>
-                <span class="font-bold text-base text-timber">${priceDisplay}</span>
-              </div>
+              ${footerHTML}
             </div>
           </div>
         `;
@@ -2463,7 +2714,7 @@
       hideOptionInfoPopup();
       state.selectedServiceId = id;
       renderStep1();
-      renderFrequencySelector();
+      renderVisitCountPanel();
       updateStepHeader();
       updateBottomBarAndDossier();
     }
@@ -2476,8 +2727,20 @@
     }
 
     // =========================================================================
-    // STEP 2: INTERACTIVE START/END DATE RANGE CALENDAR & FREQUENCY ("WIE OFT?")
+    // STEP 2: INTERACTIVE START/END DATE RANGE CALENDAR & VISIT COUNT
     // =========================================================================
+    function syncVisitCountWithRange() {
+      if (!state.selectedDateStr) return;
+      const days = Math.max(1, state.visitDays || 1);
+      if (state.visitPreset === '1x') {
+        state.visitCount = days;
+      } else if (state.visitPreset === '2x') {
+        state.visitCount = days * 2;
+      } else {
+        state.visitCount = Math.max(1, parseInt(state.visitCount, 10) || 1);
+      }
+    }
+
     function startFreshRangePick() {
       state.rangeStep = 'pick_start';
       state.hoverDateStr = '';
@@ -2500,7 +2763,9 @@
       state.rangeStep = 'pick_start';
       state.hoverDateStr = '';
       syncVisitDaysFromRange();
+      syncVisitCountWithRange();
       renderMonthCalendar();
+      renderVisitCountPanel();
       updateBottomBarAndDossier();
     }
 
@@ -2542,9 +2807,9 @@
           const startObj = parseISODate(state.selectedDateStr);
           const candidateEnd = parseISODate(iso);
           const diffDays = Math.round((candidateEnd - startObj) / 86400000);
-          if (diffDays > 30) {
+          if (diffDays > 90) {
             const capped = new Date(startObj);
-            capped.setDate(startObj.getDate() + 30);
+            capped.setDate(startObj.getDate() + 90);
             while (isDateBlocked(capped) && capped > startObj) {
               capped.setDate(capped.getDate() - 1);
             }
@@ -2562,7 +2827,9 @@
       state.calendarMonth = focusDate.getMonth();
 
       syncVisitDaysFromRange();
+      syncVisitCountWithRange();
       renderMonthCalendar();
+      renderVisitCountPanel();
       updateBottomBarAndDossier();
     }
 
@@ -2744,7 +3011,7 @@
               start: formatSwissDateNumeric(selStartObj),
               end: formatSwissDateNumeric(selEndObj),
               active: stats.activeCount,
-              activeLabel: stats.activeCount === 1 ? t('activeDaySingular') : t('activeDayPlural')
+              activeLabel: stats.activeCount === 1 ? t('daySingular') : t('dayPlural')
             })
           : t('selectedSingle', { start: formatSwissDateNumeric(selStartObj) });
 
@@ -2769,16 +3036,39 @@
       }
     }
 
-    function renderFrequencySelector() {
+    function renderVisitSummaryBox() {
+      const wrap = document.getElementById('visitSummaryWrap');
+      const textEl = document.getElementById('visitSummaryText');
+      if (!wrap || !textEl) return;
+
+      const hasDate = Boolean(state.selectedDateStr);
+      if (!hasDate) {
+        wrap.classList.add('hidden');
+        textEl.textContent = '';
+        return;
+      }
+
       const service = getSelectedService();
       const isOvernight = service.billingType === 'overnight';
-      const panel = document.getElementById('frequencyPanel');
-      const grid = document.getElementById('step2Grid');
-      const list = document.getElementById('frequencyList');
+      const stats = getRangeStats();
+      const daysCount = Math.max(1, stats.activeCount || stats.calendarDays || 1);
 
-      if (!FREQUENCIES.some(f => f.id === state.selectedFrequency)) {
-        state.selectedFrequency = FREQUENCIES[0].id;
+      if (isOvernight) {
+        textEl.textContent = getOvernightSummaryText(stats.startISO, stats.endISO);
+      } else {
+        textEl.textContent = getVisitPlaintext(state.visitCount, daysCount, stats.startISO, stats.endISO, true);
       }
+      wrap.classList.remove('hidden');
+    }
+
+    function renderVisitCountPanel() {
+      const service = getSelectedService();
+      const isOvernight = service.billingType === 'overnight';
+      const panel = document.getElementById('visitsPanel');
+      const grid = document.getElementById('step2Grid');
+      const input = document.getElementById('visitCountInput');
+      const minusBtn = document.getElementById('visitMinusBtn');
+      const presetList = document.getElementById('visitPresetList');
 
       if (panel) {
         panel.classList.toggle('hidden', isOvernight);
@@ -2789,24 +3079,121 @@
           : 'grid grid-cols-1 md:grid-cols-[1.14fr_0.86fr] divide-y md:divide-y-0 md:divide-x divide-stoneRule';
       }
 
-      if (!list) return;
-      list.innerHTML = FREQUENCIES.map(freq => {
-        const active = freq.id === state.selectedFrequency;
-        const label = getFrequencyLabel(freq.id);
-        return `
-          <button type="button" role="radio" aria-checked="${active}" onclick="selectFrequency('${freq.id}')" class="freq-btn ${active ? 'is-active' : ''}">
-            <span class="slot-radio ${active ? 'active' : ''}"></span>
-            <span class="freq-label ${active ? 'text-pine' : 'text-timber'}">${escapeHTML(label)}</span>
-          </button>
-        `;
-      }).join('');
+      const count = Math.max(1, parseInt(state.visitCount, 10) || 1);
+      state.visitCount = count;
+
+      if (input && document.activeElement !== input) {
+        input.value = String(count);
+      }
+      if (minusBtn) {
+        minusBtn.disabled = count <= 1;
+      }
+
+      if (presetList && !isOvernight) {
+        const hasDate = Boolean(state.selectedDateStr);
+        const days = hasDate ? Math.max(1, state.visitDays || 1) : 0;
+        const label1x = !hasDate
+          ? t('preset1xIdle')
+          : days === 1
+            ? t('preset1Visit')
+            : t('preset1xDaily', { count: days });
+        const label2x = !hasDate
+          ? t('preset2xIdle')
+          : days === 1
+            ? t('preset2Visits')
+            : t('preset2xDaily', { count: days * 2 });
+        const labelCustom = t('presetCustom');
+
+        const presets = [
+          { id: '1x', label: label1x },
+          { id: '2x', label: label2x },
+          { id: 'custom', label: labelCustom }
+        ];
+
+        presetList.innerHTML = presets.map(p => {
+          const active = state.visitPreset === p.id;
+          return `
+            <button
+              type="button"
+              data-visit-preset="${p.id}"
+              aria-pressed="${active}"
+              onclick="selectVisitPreset('${p.id}')"
+              class="visit-preset-btn tabular ${active ? 'is-active' : ''}"
+            >${escapeHTML(p.label)}</button>
+          `;
+        }).join('');
+      }
+
+      renderVisitSummaryBox();
     }
 
-    function selectFrequency(freqId) {
-      if (!FREQUENCIES.some(f => f.id === freqId)) return;
-      state.selectedFrequency = freqId;
-      renderFrequencySelector();
+    function applyManualVisitCount(rawVal, syncInputEl = true) {
+      const parsed = Math.max(1, parseInt(rawVal, 10) || 1);
+      state.visitCount = parsed;
+
+      const hasDate = Boolean(state.selectedDateStr);
+      const baseDays = hasDate ? Math.max(1, state.visitDays || 1) : 1;
+      if (state.visitPreset === '1x' && parsed !== baseDays) {
+        state.visitPreset = 'custom';
+      } else if (state.visitPreset === '2x' && parsed !== baseDays * 2) {
+        state.visitPreset = 'custom';
+      }
+
+      const input = document.getElementById('visitCountInput');
+      if (syncInputEl && input) {
+        input.value = String(parsed);
+      }
+      renderVisitCountPanel();
       updateBottomBarAndDossier();
+    }
+
+    function adjustVisitCount(delta) {
+      const nextVal = Math.max(1, (parseInt(state.visitCount, 10) || 1) + delta);
+      applyManualVisitCount(nextVal, true);
+    }
+
+    function onVisitCountInput(rawVal) {
+      const trimmed = String(rawVal || '').trim();
+      if (trimmed === '') return;
+      const num = parseInt(trimmed, 10);
+      if (Number.isNaN(num) || num < 1) return;
+      applyManualVisitCount(num, false);
+    }
+
+    function onVisitCountBlur() {
+      const input = document.getElementById('visitCountInput');
+      if (!input) return;
+      const num = parseInt(input.value, 10);
+      const safe = Number.isNaN(num) || num < 1 ? 1 : num;
+      applyManualVisitCount(safe, true);
+    }
+
+    function selectVisitPreset(presetId) {
+      const hasDate = Boolean(state.selectedDateStr);
+      const days = hasDate ? Math.max(1, state.visitDays || 1) : 1;
+
+      if (presetId === '1x') {
+        state.visitPreset = '1x';
+        state.visitCount = days;
+      } else if (presetId === '2x') {
+        state.visitPreset = '2x';
+        state.visitCount = days * 2;
+      } else {
+        state.visitPreset = 'custom';
+      }
+
+      const input = document.getElementById('visitCountInput');
+      if (input) {
+        input.value = String(state.visitCount);
+      }
+
+      renderVisitCountPanel();
+      updateBottomBarAndDossier();
+
+      if (presetId === 'custom' && input) {
+        input.focus();
+        input.select();
+      }
     }
 
     function toggleNoPetsMode() {
@@ -2932,7 +3319,7 @@
 
       if (stepNum === 2) {
         renderMonthCalendar();
-        renderFrequencySelector();
+        renderVisitCountPanel();
       } else if (stepNum === 3) {
         populateStep3Recap();
         toggleNoPetsMode();
@@ -2981,6 +3368,10 @@
       const sCopy = getServiceText(service.id);
       const zCopy = getZoneText(zone.id);
       const isOvernight = service.billingType === 'overnight';
+      const hasDate = Boolean(state.selectedDateStr);
+      const stats = getRangeStats();
+      const daysCount = hasDate ? Math.max(1, stats.activeCount || stats.calendarDays || 1) : 0;
+      const priceInfo = computePriceInfo(service, zone, state.visitCount, hasDate);
 
       const ctaLabel = state.isSubmitting
         ? t('sendingBtn')
@@ -2990,19 +3381,26 @@
             ? t('ctaStep2')
             : t('ctaStep3');
 
-      const periodText = state.selectedDateStr
+      const periodText = hasDate
         ? formatPeriodDisplay(state.selectedDateStr, state.endDateStr)
         : t('dateNotSelected');
-      const hasDate = Boolean(state.selectedDateStr);
-      const freqText = getFrequencyLabel(state.selectedFrequency);
+      const visitsText = hasDate
+        ? getVisitPlaintext(state.visitCount, daysCount, stats.startISO, stats.endISO, false)
+        : t('dateNotSelected');
       const zoneSummary = `${zCopy.name} · ${getZoneRateText(zone)}`;
-      const rateMain = getServiceRateShortText(service);
-      const rateSub = isOvernight ? '' : t('minBookingHint');
+      const basePriceMain = getBasePriceShortText(service);
+      const basePriceSub = isOvernight ? '' : t('basePriceSubline');
 
       // Mobile sticky overview bar (summary only – no duplicate Weiter button)
       const mobileSummaryEl = document.getElementById('mobileSummaryDisplay');
       if (mobileSummaryEl) {
-        mobileSummaryEl.textContent = rateMain;
+        if (priceInfo.mode === 'calculated') {
+          mobileSummaryEl.textContent = priceInfo.headline;
+        } else if (priceInfo.mode === 'on_request') {
+          mobileSummaryEl.textContent = priceInfo.headline;
+        } else {
+          mobileSummaryEl.textContent = basePriceMain;
+        }
       }
       const mobileServiceLabel = document.getElementById('mobileServiceNameDisplay');
       if (mobileServiceLabel) {
@@ -3033,19 +3431,22 @@
       ];
       if (!isOvernight) {
         rows.push({
-          label: t('dossierFrequency'),
-          value: freqText
+          label: t('dossierVisits'),
+          value: visitsText,
+          muted: !hasDate
         });
       }
       rows.push({
         label: t('dossierTravel'),
         value: zoneSummary
       });
-      rows.push({
-        label: t('dossierRate'),
-        value: rateMain,
-        sub: rateSub
-      });
+      if (!isOvernight) {
+        rows.push({
+          label: t('dossierBasePrice'),
+          value: basePriceMain,
+          sub: basePriceSub
+        });
+      }
 
       const dossierLinesEl = document.getElementById('dossierLines');
       if (dossierLinesEl) {
@@ -3060,8 +3461,41 @@
         `).join('');
       }
 
+      const dossierPriceEl = document.getElementById('dossierPriceBlock');
+      if (dossierPriceEl) {
+        if (priceInfo.mode === 'calculated') {
+          dossierPriceEl.innerHTML = `
+            <div class="text-base font-bold text-white leading-snug">${escapeHTML(priceInfo.headline)}</div>
+            <div class="text-sm text-[#DCE6DC] leading-snug">${escapeHTML(priceInfo.breakdown)}</div>
+            <p class="text-sm text-[#BDCCBE] leading-relaxed pt-1">${escapeHTML(t('bindingBasePriceHint'))}</p>
+          `;
+        } else if (priceInfo.mode === 'on_request') {
+          dossierPriceEl.innerHTML = `
+            <div class="text-base font-bold text-white leading-snug">${escapeHTML(priceInfo.headline)}</div>
+          `;
+        } else {
+          dossierPriceEl.innerHTML = `
+            <div class="text-sm font-semibold text-[#FAF9F5] leading-snug">${escapeHTML(priceInfo.headline)}</div>
+          `;
+        }
+      }
+
       const mobileDrawer = document.getElementById('mobileBreakdownDrawer');
       if (mobileDrawer) {
+        const drawerPriceHTML = priceInfo.mode === 'calculated'
+          ? `
+              <div class="pt-2.5 border-t border-stoneRule/80 space-y-1">
+                <div class="font-bold text-pine">${escapeHTML(priceInfo.headline)}</div>
+                <div class="text-sm text-timber">${escapeHTML(priceInfo.breakdown)}</div>
+                <p class="text-sm text-slateMoss leading-relaxed pt-0.5">${escapeHTML(t('bindingBasePriceHint'))}</p>
+              </div>
+            `
+          : `
+              <div class="pt-2.5 border-t border-stoneRule/80 font-semibold text-pine">
+                ${escapeHTML(priceInfo.headline)}
+              </div>
+            `;
+
         mobileDrawer.innerHTML =
           `
             <div class="flex items-start justify-between gap-3">
@@ -3078,11 +3512,7 @@
               </div>
             </div>
           `).join('') +
-          `
-            <div class="pt-2 border-t border-stoneRule/80 font-semibold text-pine">
-              ${escapeHTML(t('dossierPriceByArrangement'))}
-            </div>
-          `;
+          drawerPriceHTML;
       }
     }
 
@@ -3092,17 +3522,23 @@
       const sCopy = getServiceText(service.id);
       const zCopy = getZoneText(zone.id);
       const isOvernight = service.billingType === 'overnight';
-      const periodDisplay = state.selectedDateStr
-        ? formatPeriodDisplay(state.selectedDateStr, state.endDateStr)
+      const hasDate = Boolean(state.selectedDateStr);
+      const stats = getRangeStats();
+      const daysCount = hasDate ? Math.max(1, stats.activeCount || stats.calendarDays || 1) : 1;
+      const periodDisplay = hasDate
+        ? getPeriodWithDaysText(stats.startISO, stats.endISO, daysCount)
         : t('dateNotSelected');
+      const priceInfo = computePriceInfo(service, zone, state.visitCount, hasDate);
 
       document.getElementById('recapService').textContent = `${sCopy.name} · ${zCopy.name} (${getZoneRateText(zone)})`;
-      document.getElementById('recapDateTime').textContent = !isOvernight
-        ? `${t('dossierPeriod')}: ${periodDisplay} · ${t('dossierFrequency')}: ${getFrequencyLabel(state.selectedFrequency)}`
+      document.getElementById('recapDateTime').textContent = !isOvernight && hasDate
+        ? `${t('dossierPeriod')}: ${periodDisplay} · ${t('dossierVisits')}: ${getVisitPlaintext(state.visitCount, daysCount, stats.startISO, stats.endISO, false)}`
         : `${t('dossierPeriod')}: ${periodDisplay}`;
       const recapPriceEl = document.getElementById('recapPrice');
       if (recapPriceEl) {
-        recapPriceEl.textContent = `${getServiceRateDetailText(service)} · ${t('dossierPriceByArrangement')}`;
+        recapPriceEl.textContent = priceInfo.mode === 'calculated'
+          ? `${priceInfo.headline} (${priceInfo.breakdown})`
+          : priceInfo.headline;
       }
     }
 
@@ -3143,10 +3579,9 @@
     function buildWeb3FormsPayload(booking) {
       const serviceNameDE = I18N.de.services[booking.service.id].name;
       const zoneNameDE = I18N.de.zones[booking.zone.id].name;
-      const periodDisplay = formatPeriodDisplay(booking.dateStr, booking.endDateStr);
-      const rateDE = booking.isOvernight
-        ? I18N.de.overnightRateLabel
-        : getServiceRateDetailTextDE(booking.service);
+      const daysCount = Math.max(1, booking.daysCount || 1);
+      const periodDE = getPeriodWithDaysText(booking.dateStr, booking.endDateStr, daysCount, 'de');
+      const priceDE = computePriceInfo(booking.service, booking.zone, booking.visitCount, true, 'de');
 
       const payload = {
         access_key: WEB3FORMS_ACCESS_KEY,
@@ -3161,12 +3596,15 @@
       }
 
       payload['Leistung'] = serviceNameDE;
-      payload['Ansatz'] = rateDE;
-      payload['Zeitraum'] = periodDisplay;
-      if (!booking.isOvernight && booking.frequencyId) {
-        payload['Häufigkeit / Wie oft'] = getFrequencyLabelDE(booking.frequencyId);
+      payload['Zeitraum'] = periodDE;
+      if (!booking.isOvernight) {
+        payload['Anzahl Besuche'] = getVisitPlaintext(booking.visitCount, daysCount, booking.dateStr, booking.endDateStr, true, 'de');
       }
-      payload['Anfahrtszone'] = `${zoneNameDE} (${getZoneRateTextDE(booking.zone)})`;
+      payload['Gebiet & Anfahrt'] = `${zoneNameDE} (${getZoneRateTextDE(booking.zone)})`;
+      if (!booking.isOvernight) {
+        payload['Grundpreis'] = getBasePriceDetailText(booking.service, I18N.de);
+      }
+      payload['Gesamt-Grundpreis'] = priceDE.payloadValue;
       payload['Telefon'] = booking.clientPhone;
       payload['PLZ & Ort'] = booking.clientLocation;
       payload['Tierart(en) & Anzahl'] = booking.petDetailsDE;
@@ -3183,6 +3621,8 @@
       const zone = getSelectedZone();
       const stats = getRangeStats();
       const isOvernight = service.billingType === 'overnight';
+      const daysCount = Math.max(1, stats.activeCount || stats.calendarDays || 1);
+      const visitCount = isOvernight ? null : Math.max(1, parseInt(state.visitCount, 10) || 1);
 
       const noPetsChecked = Boolean(document.getElementById('noPetsCheckbox') && document.getElementById('noPetsCheckbox').checked);
       const rawPets = document.getElementById('petDetails').value.trim();
@@ -3195,7 +3635,8 @@
         service,
         isOvernight,
         zone,
-        frequencyId: isOvernight ? null : state.selectedFrequency,
+        visitCount,
+        daysCount,
         visitDays: stats.activeCount,
         calendarDays: stats.calendarDays,
         skippedDates: stats.skippedDates,
@@ -3238,17 +3679,18 @@
           state.lastBooking = booking;
 
           const sCopy = getServiceText(booking.service.id);
-          const periodDisplay = formatPeriodDisplay(booking.dateStr, booking.endDateStr);
-          const freqPart = !booking.isOvernight && booking.frequencyId
-            ? ` · ${getFrequencyLabel(booking.frequencyId)}`
+          const periodDisplay = getPeriodWithDaysText(booking.dateStr, booking.endDateStr, booking.daysCount);
+          const visitsPart = !booking.isOvernight
+            ? ` · ${getVisitPlaintext(booking.visitCount, booking.daysCount, booking.dateStr, booking.endDateStr, false)}`
             : '';
+          const priceSummary = computePriceInfo(booking.service, booking.zone, booking.visitCount, true);
 
           state.pendingRequests.unshift({
             id: booking.id,
             client: `${booking.clientName}, ${booking.clientLocation}`,
             service: sCopy.name,
-            dateTime: `${periodDisplay}${freqPart}`,
-            rateSummary: getServiceRateShortText(booking.service),
+            dateTime: `${periodDisplay}${visitsPart}`,
+            rateSummary: priceSummary.mode === 'calculated' ? priceSummary.totalFormatted : priceSummary.headline,
             status: 'pending'
           });
           try {
@@ -3271,21 +3713,34 @@
     function renderConfirmation(booking) {
       const sCopy = getServiceText(booking.service.id);
       const zCopy = getZoneText(booking.zone.id);
-      const periodFormatted = formatPeriodDisplay(booking.dateStr, booking.endDateStr);
+      const daysCount = Math.max(1, booking.daysCount || 1);
+      const periodFormatted = getPeriodWithDaysText(booking.dateStr, booking.endDateStr, daysCount);
       const travelSummary = `${zCopy.name} · ${getZoneRateText(booking.zone)}`;
-      const rateSummary = getServiceRateDetailText(booking.service);
+      const priceInfo = computePriceInfo(booking.service, booking.zone, booking.visitCount, true);
       const petDisplay = booking.noPets ? t('noPetsLabel') : booking.petDetails;
 
       const rows = [
         { label: t('receiptService'), value: sCopy.name },
-        { label: t('receiptRate'), value: rateSummary },
         { label: t('receiptPeriod'), value: periodFormatted }
       ];
-      if (!booking.isOvernight && booking.frequencyId) {
-        rows.push({ label: t('receiptFrequency'), value: getFrequencyLabel(booking.frequencyId) });
+      if (!booking.isOvernight) {
+        rows.push({
+          label: t('receiptVisits'),
+          value: getVisitPlaintext(booking.visitCount, daysCount, booking.dateStr, booking.endDateStr, true)
+        });
       }
+      rows.push({ label: t('receiptTravel'), value: travelSummary });
+      if (!booking.isOvernight) {
+        rows.push({
+          label: t('receiptBasePrice'),
+          value: getBasePriceDetailText(booking.service)
+        });
+      }
+      rows.push({
+        label: t('receiptTotalPrice'),
+        value: priceInfo.mode === 'calculated' ? `${priceInfo.totalFormatted} (${priceInfo.breakdown})` : priceInfo.headline
+      });
       rows.push(
-        { label: t('receiptTravel'), value: travelSummary },
         { label: t('receiptName'), value: booking.clientName },
         { label: t('receiptPhone'), value: booking.clientPhone }
       );
@@ -3299,6 +3754,19 @@
 
       const card = document.getElementById('confirmationCard');
       if (card) {
+        const footerNote = priceInfo.mode === 'calculated'
+          ? `
+              <div class="pt-3 border-t border-stoneRule/80 space-y-1">
+                <div class="font-bold text-pine">${escapeHTML(priceInfo.headline)}</div>
+                <p class="text-sm text-slateMoss leading-relaxed">${escapeHTML(t('bindingBasePriceHint'))}</p>
+              </div>
+            `
+          : `
+              <div class="pt-3 border-t border-stoneRule/80 font-semibold text-pine">
+                ${escapeHTML(priceInfo.headline)}
+              </div>
+            `;
+
         card.innerHTML =
           rows.map(r => `
             <div class="confirm-row">
@@ -3311,10 +3779,8 @@
               <div class="text-slateMoss">${escapeHTML(t('receiptNotes'))}</div>
               <div class="font-medium text-timber leading-relaxed">${escapeHTML(booking.careNotes)}</div>
             </div>
-            <div class="pt-3 border-t border-stoneRule/80 font-semibold text-pine">
-              ${escapeHTML(t('dossierPriceByArrangement'))}
-            </div>
-          `;
+          ` +
+          footerNote;
       }
     }
 
@@ -3323,6 +3789,8 @@
       state.endDateStr = '';
       state.rangeStep = 'pick_start';
       state.hoverDateStr = '';
+      state.visitCount = 1;
+      state.visitPreset = '1x';
       state.maxReachedStep = 1;
       state.lastBooking = null;
       state.noPets = false;
