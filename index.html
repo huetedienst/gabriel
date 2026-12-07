@@ -1518,7 +1518,7 @@
         dossierVisits: 'Anzahl Besuche',
         dossierTravel: 'Anfahrt',
         dossierBasePrice: 'Grundpreis',
-        totalBasePriceLabel: 'Gesamt-Grundpreis: {total}',
+        totalBasePriceLabel: 'Richtpreis: {total}',
         priceAfterPeriod: 'Gesamtpreis nach Auswahl des Zeitraums',
         priceOnRequest: 'Preis auf Anfrage',
         bindingBasePriceHint: 'Verbindlicher Grundpreis für Besuche bis max. 60 Min. Allfälliger Mehraufwand nach persönlicher Absprache.',
@@ -1601,7 +1601,7 @@
         receiptVisits: 'Anzahl Besuche',
         receiptTravel: 'Gebiet & Anfahrt',
         receiptBasePrice: 'Grundpreis',
-        receiptTotalPrice: 'Gesamt-Grundpreis',
+        receiptTotalPrice: 'Richtpreis',
         receiptName: 'Name',
         receiptPhone: 'Telefon / WhatsApp',
         receiptEmail: 'E-Mail-Adresse',
@@ -1735,7 +1735,7 @@
         dossierVisits: 'Number of visits',
         dossierTravel: 'Travel',
         dossierBasePrice: 'Base price',
-        totalBasePriceLabel: 'Total base price: {total}',
+        totalBasePriceLabel: 'Estimated price: {total}',
         priceAfterPeriod: 'Total price after selecting dates',
         priceOnRequest: 'Price on request',
         bindingBasePriceHint: 'Binding base price for visits up to 60 min. Any additional time by personal arrangement.',
@@ -1818,7 +1818,7 @@
         receiptVisits: 'Number of visits',
         receiptTravel: 'Area & travel',
         receiptBasePrice: 'Base price',
-        receiptTotalPrice: 'Total base price',
+        receiptTotalPrice: 'Estimated price',
         receiptName: 'Name',
         receiptPhone: 'Phone / WhatsApp',
         receiptEmail: 'Email address',
@@ -3604,7 +3604,7 @@
       if (!booking.isOvernight) {
         payload['Grundpreis'] = getBasePriceDetailText(booking.service, I18N.de);
       }
-      payload['Gesamt-Grundpreis'] = priceDE.payloadValue;
+      payload['Richtpreis'] = priceDE.payloadValue;
       payload['Telefon'] = booking.clientPhone;
       payload['PLZ & Ort'] = booking.clientLocation;
       payload['Tierart(en) & Anzahl'] = booking.petDetailsDE;
