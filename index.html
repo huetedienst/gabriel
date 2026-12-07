@@ -2229,6 +2229,7 @@
       hideTimer: null,
       activeKey: null,
       anchorEl: null,
+      openedByClick: false,
       popupListenersBound: false
     };
 
@@ -2336,21 +2337,24 @@
       clearHoverTimers();
       hoverInfoState.activeKey = null;
       hoverInfoState.anchorEl = null;
+      hoverInfoState.openedByClick = false;
       syncCardInfoExpanded(null);
       const popup = document.getElementById('optionInfoPopup');
       if (popup) popup.classList.add('hidden');
     }
 
     function toggleCardInfoPopover(key, btnEl) {
-      if (hoverInfoState.activeKey === key) {
+      if (hoverInfoState.activeKey === key && hoverInfoState.openedByClick) {
         hideOptionInfoPopup();
         return;
       }
       clearHoverTimers();
       showOptionInfoPopup(key, btnEl);
+      hoverInfoState.openedByClick = true;
     }
 
     function scheduleHideOptionInfoPopup() {
+      if (hoverInfoState.openedByClick) return;
       if (hoverInfoState.hideTimer) clearTimeout(hoverInfoState.hideTimer);
       hoverInfoState.hideTimer = setTimeout(() => {
         hideOptionInfoPopup();
