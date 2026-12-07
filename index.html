@@ -1686,7 +1686,6 @@
         totalBasePriceLabel: 'Richtpreis: {total}',
         priceAfterPeriod: 'Gesamtpreis nach Auswahl des Zeitraums',
         priceOnRequest: 'Preis auf Anfrage',
-        bindingBasePriceHint: 'Verbindlicher Grundpreis für Besuche bis max. 60 Min. Allfälliger Mehraufwand nach persönlicher Absprache.',
         nonBindingHint: 'Ihre Anfrage ist unverbindlich. Alle Details klären wir zuerst persönlich.',
 
         cardBasePriceLabel: 'Grundpreis / Besuch',
@@ -1921,7 +1920,6 @@
         totalBasePriceLabel: 'Estimated price: {total}',
         priceAfterPeriod: 'Total price after selecting dates',
         priceOnRequest: 'Price on request',
-        bindingBasePriceHint: 'Binding base price for visits up to 60 min. Any additional time by personal arrangement.',
         nonBindingHint: 'Your inquiry is non-binding. We will clarify all details personally first.',
 
         cardBasePriceLabel: 'Base price / visit',
@@ -3964,7 +3962,6 @@
           dossierPriceEl.innerHTML = `
             <div class="text-base font-bold text-white leading-snug">${escapeHTML(priceInfo.headline)}</div>
             <div class="text-sm text-[#DCE6DC] leading-snug">${escapeHTML(priceInfo.breakdown)}</div>
-            <p class="text-sm text-[#BDCCBE] leading-relaxed pt-1">${escapeHTML(t('bindingBasePriceHint'))}</p>
           `;
         } else if (priceInfo.mode === 'on_request') {
           dossierPriceEl.innerHTML = `
@@ -3984,7 +3981,6 @@
               <div class="pt-2.5 border-t border-stoneRule/80 space-y-1">
                 <div class="font-bold text-pine">${escapeHTML(priceInfo.headline)}</div>
                 <div class="text-sm text-timber">${escapeHTML(priceInfo.breakdown)}</div>
-                <p class="text-sm text-slateMoss leading-relaxed pt-0.5">${escapeHTML(t('bindingBasePriceHint'))}</p>
               </div>
             `
           : `
@@ -4459,9 +4455,8 @@
       if (card) {
         const footerNote = priceInfo.mode === 'calculated'
           ? `
-              <div class="pt-3 border-t border-stoneRule/80 space-y-1">
-                <div class="font-bold text-pine">${escapeHTML(priceInfo.headline)}</div>
-                <p class="text-sm text-slateMoss leading-relaxed">${escapeHTML(t('bindingBasePriceHint'))}</p>
+              <div class="pt-3 border-t border-stoneRule/80 font-bold text-pine">
+                ${escapeHTML(priceInfo.headline)}
               </div>
             `
           : `
