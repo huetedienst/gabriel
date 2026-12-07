@@ -526,14 +526,44 @@
       overflow: visible;
       display: flex;
       flex-direction: column;
+      height: 100%;
+    }
+    .service-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 13px;
+      border-radius: 10px 10px 0 0;
+      border-bottom: 1px solid rgba(207, 214, 200, 0.72);
+      background-color: var(--sheet);
+    }
+    .service-card.is-active .service-card-header {
+      padding: 11px 12px;
+    }
+    .service-card-title {
+      font-weight: 700;
+      font-size: 0.91rem;
+      line-height: 1.28;
+      color: var(--timber);
+      min-width: 0;
+    }
+    @media (min-width: 768px) {
+      .service-card-header {
+        min-height: 64px;
+      }
+      .service-card.is-active .service-card-header {
+        min-height: 63px;
+      }
     }
     .service-photo-wrap {
       position: relative;
       width: 100%;
       aspect-ratio: 4 / 3;
       overflow: hidden;
-      border-radius: 10px 10px 0 0;
+      border-radius: 0;
       background-color: var(--ground);
+      border-bottom: 1px solid rgba(207, 214, 200, 0.72);
     }
     .service-photo-img {
       width: 100%;
@@ -557,13 +587,17 @@
       display: block;
     }
     .service-card-check {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      box-shadow: 0 2px 6px rgba(35, 30, 24, 0.2);
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
     .service-card.is-active .service-card-check {
-      box-shadow: 0 0 0 2px rgba(250, 249, 245, 0.92), 0 2px 6px rgba(35, 30, 24, 0.28);
+      box-shadow: 0 1px 4px rgba(30, 55, 41, 0.2);
     }
     .service-card-body {
       padding: 14px 16px 16px;
@@ -793,6 +827,64 @@
       align-items: center;
       min-height: 44px;
     }
+    .date-field-box {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--rule);
+      background-color: var(--sheet);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .date-field-box:hover:not(.is-active):not(.is-invalid) {
+      border-color: rgba(30, 55, 41, 0.5);
+    }
+    .date-field-box.is-active {
+      border: 2px solid var(--pine);
+      padding: 9px 11px;
+      background-color: rgba(220, 232, 221, 0.3);
+    }
+    .date-field-box.is-invalid {
+      border: 2px solid var(--russet);
+      padding: 9px 11px;
+      background-color: rgba(180, 76, 46, 0.06);
+    }
+    .date-field-input {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      padding: 2px 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--timber);
+      font-variant-numeric: tabular-nums;
+      outline: none;
+    }
+    .date-field-input::placeholder {
+      font-weight: 500;
+      color: rgba(77, 86, 75, 0.62);
+    }
+    .date-pick-status {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(30, 55, 41, 0.24);
+      background-color: rgba(220, 232, 221, 0.48);
+      color: var(--pine);
+      font-size: 0.85rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .date-field-error {
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(180, 76, 46, 0.36);
+      background-color: rgba(180, 76, 46, 0.08);
+      color: var(--russet);
+      font-size: 0.85rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
     .visit-stepper {
       display: inline-flex;
       align-items: stretch;
@@ -1010,27 +1102,60 @@
 
         <!-- STEP 2: VISIBLE START/END DATE RANGE PICKER, SWISS CALENDAR & VISIT COUNT -->
         <section id="step2" class="step-panel hidden divide-y divide-stoneRule">
-          <!-- Explicit Start & End Date Range Readout -->
-          <div class="p-5 sm:px-6 bg-ground/45 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <!-- Explicit Start & End Date Inputs + Calendar Guidance -->
+          <div class="p-5 sm:px-6 bg-ground/45 space-y-3.5">
+            <div class="flex flex-wrap items-start justify-between gap-2.5">
               <div>
-                <h3 data-i18n="rangeHeaderTitle" class="text-base font-bold text-timber">Zeitraum im Kalender wählen (Von – Bis)</h3>
-                <p id="rangeInstructionText" class="text-sm text-slateMoss mt-1">Für einen einzelnen Tag dasselbe Datum wählen.</p>
+                <h3 data-i18n="rangeHeaderTitle" class="text-base font-bold text-timber">Zeitraum wählen (Von – Bis)</h3>
+                <p id="rangeInstructionText" data-i18n="rangeHintIdle" class="text-sm text-slateMoss mt-1 leading-relaxed">Start- und Enddatum eintippen oder im Kalender wählen (1. Klick = Start, 2. Klick = Ende).</p>
               </div>
-              <button id="singleDayResetBtn" type="button" onclick="resetToSingleDay()" data-i18n="singleDayBtn" class="hidden px-3 py-1.5 rounded-lg border border-stoneRule bg-sheet hover:bg-tint text-sm font-semibold text-timber transition">Nur 1 Tag</button>
+              <button id="singleDayResetBtn" type="button" onclick="resetToSingleDay()" data-i18n="singleDayBtn" class="hidden px-3 py-1.5 rounded-lg border border-stoneRule bg-sheet hover:bg-tint text-sm font-semibold text-timber transition flex-shrink-0">Nur 1 Tag</button>
             </div>
 
-            <!-- Visible Start Date -> End Date Boxes -->
+            <!-- Manual Swiss-Format Start & End Date Fields (Bidirectionally Synced with Calendar) -->
             <div class="grid grid-cols-2 gap-2.5 sm:gap-3 tabular">
-              <button type="button" id="startBoxBtn" onclick="startFreshRangePick()" class="p-3 rounded-lg border bg-sheet text-left transition">
-                <div data-i18n="startDateLabel" class="text-sm font-semibold text-slateMoss">Startdatum (Von)</div>
-                <div id="startBoxValue" class="text-sm font-semibold text-slateMoss mt-0.5">Startdatum im Kalender wählen…</div>
-              </button>
-              <button type="button" id="endBoxBtn" onclick="armEndDatePick()" class="p-3 rounded-lg border bg-sheet text-left transition">
-                <div data-i18n="endDateLabel" class="text-sm font-semibold text-slateMoss">Enddatum (Bis)</div>
-                <div id="endBoxValue" class="text-sm font-semibold text-slateMoss mt-0.5">Enddatum im Kalender wählen…</div>
-              </button>
+              <label id="startFieldBox" for="startDateInput" class="date-field-box cursor-text">
+                <span data-i18n="startDateLabel" class="text-xs sm:text-sm font-semibold text-slateMoss">Von (Startdatum)</span>
+                <input
+                  id="startDateInput"
+                  type="text"
+                  inputmode="numeric"
+                  autocomplete="off"
+                  maxlength="10"
+                  data-i18n-placeholder="dateInputPlaceholder"
+                  placeholder="TT.MM.JJJJ"
+                  onfocus="onDateFieldFocus('start')"
+                  oninput="onDateFieldInput('start', this.value)"
+                  onblur="onDateFieldBlur('start')"
+                  onkeydown="onDateFieldKeydown(event, 'start')"
+                  class="date-field-input"
+                />
+              </label>
+              <label id="endFieldBox" for="endDateInput" class="date-field-box cursor-text">
+                <span data-i18n="endDateLabel" class="text-xs sm:text-sm font-semibold text-slateMoss">Bis (Enddatum)</span>
+                <input
+                  id="endDateInput"
+                  type="text"
+                  inputmode="numeric"
+                  autocomplete="off"
+                  maxlength="10"
+                  data-i18n-placeholder="dateInputPlaceholder"
+                  placeholder="TT.MM.JJJJ"
+                  onfocus="onDateFieldFocus('end')"
+                  oninput="onDateFieldInput('end', this.value)"
+                  onblur="onDateFieldBlur('end')"
+                  onkeydown="onDateFieldKeydown(event, 'end')"
+                  class="date-field-input"
+                />
+              </label>
             </div>
+
+            <div id="datePickStatus" class="date-pick-status hidden" aria-live="polite"></div>
+            <div id="dateInputError" class="date-field-error hidden" role="alert" aria-live="polite"></div>
+
+            <p id="nonConsecutiveHint" data-i18n="nonConsecutiveHint" class="text-xs sm:text-sm text-slateMoss leading-relaxed">
+              Für einzelne, nicht zusammenhängende Tage nutzen Sie bitte das Nachrichtenfeld.
+            </p>
           </div>
 
           <!-- Side-by-Side Calendar + Visit Count ("Wie viele Besuche wünschen Sie insgesamt in diesem Zeitraum?") -->
@@ -1184,7 +1309,7 @@
             <!-- Row 4: Tasks & Routine -->
             <div>
               <label for="careNotes" data-i18n="labelNotes" class="block text-sm font-bold text-timber mb-1.5">Aufgaben &amp; Ablauf *</label>
-              <textarea id="careNotes" name="aufgaben_ablauf" rows="5" required data-i18n-placeholder="phNotes" placeholder="Bitte beschreiben Sie den Einsatz kurz stichwortartig (z. B. Füttern, Ausmisten, Pflanzen giessen, Medikamente, gewünschte Tages- oder Fixzeiten)." class="w-full px-3.5 py-2.5 rounded-lg border border-stoneRule bg-sheet focus:border-pine text-sm text-timber placeholder:text-slateMoss/65 leading-relaxed"></textarea>
+              <textarea id="careNotes" name="aufgaben_ablauf" rows="5" required data-i18n-placeholder="phNotes" placeholder="Bitte beschreiben Sie den Einsatz kurz stichwortartig (z. B. Füttern, Ausmisten, Pflanzen giessen &amp; ernten, Medikamente, gewünschte Tages- oder Fixzeiten)." class="w-full px-3.5 py-2.5 rounded-lg border border-stoneRule bg-sheet focus:border-pine text-sm text-timber placeholder:text-slateMoss/65 leading-relaxed"></textarea>
             </div>
 
             <label class="flex items-start gap-3 p-3.5 rounded-lg bg-ground/65 border border-stoneRule cursor-pointer">
@@ -1543,15 +1668,23 @@
         zonesHeading: 'Wo findet der Einsatz statt?',
         zonesSubheading: 'Wählen Sie Ihr Gebiet – allfällige Fahrtspesen gelten pro Besuch.',
 
-        rangeHeaderTitle: 'Zeitraum im Kalender wählen (Von – Bis)',
-        rangeHintIdle: 'Für einen einzelnen Tag dasselbe Datum wählen.',
-        rangeHintPickEnd: 'Start: {start} · Enddatum wählen (für 1 Tag dasselbe Datum wählen).',
-        startDateLabel: 'Startdatum (Von)',
-        endDateLabel: 'Enddatum (Bis)',
+        rangeHeaderTitle: 'Zeitraum wählen (Von – Bis)',
+        rangeHintIdle: 'Start- und Enddatum eintippen oder im Kalender wählen (1. Klick = Start, 2. Klick = Ende).',
+        rangeHintPickEnd: 'Startdatum {start} gewählt – bitte jetzt das Enddatum wählen (für 1 Tag dasselbe Datum klicken).',
+        startDateLabel: 'Von (Startdatum)',
+        endDateLabel: 'Bis (Enddatum)',
+        dateInputPlaceholder: 'TT.MM.JJJJ',
+        nonConsecutiveHint: 'Für einzelne, nicht zusammenhängende Tage nutzen Sie bitte das Nachrichtenfeld.',
+        dateErrFormat: 'Bitte ein gültiges Datum im Format TT.MM.JJJJ eingeben (z. B. 14.07.2027).',
+        dateErrPast: 'Das Datum darf nicht in der Vergangenheit liegen.',
+        dateErrEndBeforeStart: 'Das Enddatum darf nicht vor dem Startdatum liegen.',
+        dateErrBlocked: 'Dieser Tag ist leider gesperrt – bitte wählen Sie ein anderes Datum.',
+        dateErrMaxRange: 'Bitte wählen Sie einen Zeitraum von maximal 90 Tagen.',
+        dateErrNeedStart: 'Bitte geben Sie zuerst das Startdatum (Von) ein.',
         startDatePending: 'Startdatum im Kalender wählen…',
         endDatePending: 'Enddatum im Kalender wählen…',
         dateNotSelected: 'Noch nicht gewählt',
-        dateNotSelectedHint: 'Noch kein Datum gewählt – klicken Sie im Kalender auf den gewünschten Tag.',
+        dateNotSelectedHint: 'Noch kein Datum gewählt – tippen Sie Start- und Enddatum ein oder wählen Sie im Kalender.',
         singleDayBtn: 'Nur 1 Tag',
         prevMonth: 'Vorheriger',
         nextMonth: 'Nächster',
@@ -1571,8 +1704,8 @@
         presetCustom: 'Individuell',
         visitsTimesHint: 'Die genauen Besuchstage und Zeiten besprechen wir persönlich.',
         blockedDayTitle: 'Gesperrter Tag (kein Einsatz)',
-        selectedSingle: 'Gewählt: {start} (1 Tag)',
-        selectedRange: 'Zeitraum: {start} – {end} ({active} {activeLabel})',
+        selectedSingle: 'Gewählter Zeitraum: 1 Tag ({start})',
+        selectedRange: 'Gewählter Zeitraum: {active} {activeLabel} ({start} – {end})',
         skippedNotice: '{count} Sperrtag im Zeitraum',
         skippedNoticePlural: '{count} Sperrtage im Zeitraum',
         changeBtn: 'Ändern',
@@ -1589,7 +1722,7 @@
         phPets: 'z. B. 2 Katzen, 1 Hund, 2 Pferde',
         noPetsLabel: 'Keine Tiere (nur Haus / Garten)',
         labelNotes: 'Aufgaben & Ablauf *',
-        phNotes: 'Bitte beschreiben Sie den Einsatz kurz stichwortartig (z. B. Füttern, Ausmisten, Pflanzen giessen, Medikamente, gewünschte Tages- oder Fixzeiten).',
+        phNotes: 'Bitte beschreiben Sie den Einsatz kurz stichwortartig (z. B. Füttern, Ausmisten, Pflanzen giessen & ernten, Medikamente, gewünschte Tages- oder Fixzeiten).',
         ndsgConsent: 'Ich stimme zu, dass meine Angaben gemäss Schweizer Datenschutzgesetz (nDSG) zur Terminprüfung und Kontaktaufnahme durch <strong class="text-timber">Hütedienst Gabriel</strong> verwendet werden. *',
 
         submitErrorBefore: 'Ihre Anfrage konnte leider nicht gesendet werden. Bitte versuchen Sie es noch einmal oder nehmen Sie direkt über ',
@@ -1632,7 +1765,7 @@
         adminApproveBtn: 'Bestätigen',
         adminConfirmedStatus: 'Bestätigt',
 
-        toastSelectDateFirst: 'Bitte wählen Sie zuerst ein Datum oder einen Zeitraum im Kalender.',
+        toastSelectDateFirst: 'Bitte geben Sie ein Datum ein oder wählen Sie einen Zeitraum im Kalender.',
         toastRuleUpdated: 'Verfügbarkeitsregel gespeichert',
         toastApproved: 'Anfrage {id} als bestätigt markiert!',
 
@@ -1643,7 +1776,7 @@
           group_a: {
             name: 'Haus · Garten · Haustiere',
             imageAlt: 'Katze im Garten, Hund und Meerschweinchen – Haus-, Garten- und Haustierbetreuung',
-            subtitle: 'Füttern, Kistchen/Käfige reinigen, Spaziergänge, Beschäftigung und Zuwendung, Fellpflege, einfache Medikamentengabe. Topf- und Gartenpflanzen giessen, Briefkasten leeren, Pakete versorgen, Lüften und Kontrollgänge.',
+            subtitle: 'Füttern, Kistchen/Käfige reinigen, Spaziergänge, Beschäftigung und Zuwendung, Fellpflege, einfache Medikamentengabe. Topf- und Gartenpflanzen giessen & ernten, Briefkasten leeren, Pakete versorgen, Lüften und Kontrollgänge.',
             infoPoints: [
               'Grundpreis: CHF 50 pro Besuch bis max. 60 Minuten (gilt auch bei kürzeren Einsätzen).',
               'Mehraufwand: CHF 25 pro weitere angebrochene halbe Stunde.',
@@ -1760,15 +1893,23 @@
         zonesHeading: 'Where will the service take place?',
         zonesSubheading: 'Choose your area – any travel fees apply per visit.',
 
-        rangeHeaderTitle: 'Select date range on calendar (From – Until)',
-        rangeHintIdle: 'Select the same date for a single day.',
-        rangeHintPickEnd: 'Start: {start} · Choose end date (select the same date for 1 day).',
-        startDateLabel: 'Start date (From)',
-        endDateLabel: 'End date (Until)',
+        rangeHeaderTitle: 'Choose period (From – Until)',
+        rangeHintIdle: 'Type start and end dates or pick on the calendar (1st click = start, 2nd click = end).',
+        rangeHintPickEnd: 'Start date {start} selected – now choose the end date (click the same date for 1 day).',
+        startDateLabel: 'From (Start date)',
+        endDateLabel: 'Until (End date)',
+        dateInputPlaceholder: 'DD.MM.YYYY',
+        nonConsecutiveHint: 'For individual, non-consecutive days, please use the message field.',
+        dateErrFormat: 'Please enter a valid date in DD.MM.YYYY format (e.g. 14.07.2027).',
+        dateErrPast: 'The date cannot be in the past.',
+        dateErrEndBeforeStart: 'The end date cannot be earlier than the start date.',
+        dateErrBlocked: 'This day is unavailable – please choose another date.',
+        dateErrMaxRange: 'Please choose a period of up to 90 days.',
+        dateErrNeedStart: 'Please enter the start date (From) first.',
         startDatePending: 'Choose start date on calendar…',
         endDatePending: 'Choose end date on calendar…',
         dateNotSelected: 'Not selected yet',
-        dateNotSelectedHint: 'No date selected yet – click the desired day on the calendar.',
+        dateNotSelectedHint: 'No date selected yet – type start and end dates or choose on the calendar.',
         singleDayBtn: 'Single day',
         prevMonth: 'Previous',
         nextMonth: 'Next',
@@ -1788,8 +1929,8 @@
         presetCustom: 'Custom',
         visitsTimesHint: 'We will discuss the exact visit days and times personally.',
         blockedDayTitle: 'Blocked day (no visit)',
-        selectedSingle: 'Selected: {start} (1 day)',
-        selectedRange: 'Range: {start} – {end} ({active} {activeLabel})',
+        selectedSingle: 'Selected period: 1 day ({start})',
+        selectedRange: 'Selected period: {active} {activeLabel} ({start} – {end})',
         skippedNotice: '{count} blocked day in period',
         skippedNoticePlural: '{count} blocked days in period',
         changeBtn: 'Edit',
@@ -1806,7 +1947,7 @@
         phPets: 'e.g. 2 cats, 1 dog, 2 horses',
         noPetsLabel: 'No pets (home / garden only)',
         labelNotes: 'Tasks & routine *',
-        phNotes: 'Please briefly describe the visit in bullet points (e.g. feeding, mucking out, watering plants, medication, preferred times of day or fixed times).',
+        phNotes: 'Please briefly describe the visit in bullet points (e.g. feeding, mucking out, watering & harvesting plants, medication, preferred times of day or fixed times).',
         ndsgConsent: 'I agree that my details may be used by <strong class="text-timber">Hütedienst Gabriel</strong> in accordance with the Swiss Federal Act on Data Protection (FADP) to review availability and contact me. *',
 
         submitErrorBefore: 'Unfortunately, your inquiry could not be sent. Please try again or contact me directly via ',
@@ -1849,7 +1990,7 @@
         adminApproveBtn: 'Confirm',
         adminConfirmedStatus: 'Confirmed',
 
-        toastSelectDateFirst: 'Please select a date or date range on the calendar first.',
+        toastSelectDateFirst: 'Please enter a date or select a period on the calendar first.',
         toastRuleUpdated: 'Availability rule saved',
         toastApproved: 'Request {id} marked as confirmed!',
 
@@ -1860,7 +2001,7 @@
           group_a: {
             name: 'Home · Garden · Pets',
             imageAlt: 'Cat in the garden, dog, and guinea pig – home, garden, and pet care',
-            subtitle: 'Feeding, cleaning litter boxes/cages, walks, play and attention, coat grooming, simple medication. Watering potted and garden plants, emptying mail, storing parcels, airing rooms, and checks.',
+            subtitle: 'Feeding, cleaning litter boxes/cages, walks, play and attention, coat grooming, simple medication. Watering & harvesting garden and potted plants, emptying mail, storing parcels, airing rooms, and checks.',
             infoPoints: [
               'Base price: CHF 50 per visit up to 60 minutes (also applies to shorter visits).',
               'Additional time: CHF 25 per additional started half hour.',
@@ -2020,6 +2161,8 @@
       endDateStr: '',
       hoverDateStr: '',
       rangeStep: 'pick_start',
+      dateInputError: null,
+      invalidDateField: null,
       hostEmail: DEFAULT_HOST_EMAIL,
       blockedWeekdays: safeGetJSONStorage('hg_blocked_weekdays', []),
       blockedDates: [],
@@ -2469,7 +2612,7 @@
 
       const cursor = new Date(startObj);
       let calendarDays = 0;
-      while (cursor <= endObj && calendarDays < 60) {
+      while (cursor <= endObj && calendarDays <= 91) {
         const iso = toISODate(cursor);
         if (isDateBlocked(cursor, iso)) {
           skippedDates.push(iso);
@@ -2657,6 +2800,13 @@
               ? 'is-active border-2 border-pine shadow-[0_4px_14px_rgba(30,55,41,0.08)]'
               : 'border border-stoneRule hover:border-pine/55'
           }">
+            <div class="service-card-header">
+              <div class="service-card-title">${copy.name}</div>
+              <span class="service-card-check ${
+                active ? 'bg-pine text-white' : 'border border-stoneRule bg-sheet text-transparent'
+              }">${CHECK_SVG}</span>
+            </div>
+
             <div class="service-photo-wrap">
               <img
                 src="${s.image}"
@@ -2664,15 +2814,11 @@
                 decoding="async"
                 class="service-photo-img"
               />
-              <span class="service-card-check w-5 h-5 rounded-full flex items-center justify-center transition ${
-                active ? 'bg-pine text-white' : 'border border-stoneRule bg-sheet text-transparent'
-              }">${CHECK_SVG}</span>
             </div>
 
             <div class="service-card-body">
               <div>
-                <div class="font-bold text-base text-timber leading-snug">${copy.name}</div>
-                <p class="text-xs sm:text-[13px] text-slateMoss mt-1.5 leading-relaxed">${copy.subtitle}</p>
+                <p class="text-xs sm:text-[13px] text-slateMoss leading-relaxed">${copy.subtitle}</p>
                 <div>
                   <button type="button" class="info-trigger-btn" data-card-info="${s.id}" aria-expanded="false" onclick="event.stopPropagation(); toggleCardInfoPopover('${s.id}', this)" onkeydown="event.stopPropagation();">
                     ${INFO_ICON_SVG}<span>${t('moreInfoLabel')}</span>
@@ -2741,20 +2887,279 @@
       }
     }
 
-    function startFreshRangePick() {
-      state.rangeStep = 'pick_start';
-      state.hoverDateStr = '';
-      renderMonthCalendar();
+    function parseSwissDateInput(raw) {
+      const cleaned = String(raw || '').trim();
+      const match = cleaned.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+      if (!match) return null;
+      const day = parseInt(match[1], 10);
+      const month = parseInt(match[2], 10);
+      const year = parseInt(match[3], 10);
+      if (month < 1 || month > 12 || day < 1 || day > 31 || year < 2000 || year > 2100) return null;
+      const d = new Date(year, month - 1, day);
+      if (d.getFullYear() !== year || d.getMonth() !== month - 1 || d.getDate() !== day) return null;
+      return {
+        date: d,
+        iso: toISODate(d),
+        formatted: formatSwissDateNumeric(d)
+      };
     }
 
-    function armEndDatePick() {
-      if (!state.selectedDateStr) {
+    function validateSingleSwissDate(parsed) {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      if (parsed.date < today) {
+        return { ok: false, errorKey: 'dateErrPast' };
+      }
+      if (isDateBlocked(parsed.date, parsed.iso)) {
+        return { ok: false, errorKey: 'dateErrBlocked' };
+      }
+      return { ok: true };
+    }
+
+    function setDateInputError(errorKey, invalidField = null) {
+      state.dateInputError = errorKey || null;
+      state.invalidDateField = errorKey ? invalidField : null;
+      renderDateFieldStates();
+    }
+
+    function renderDateFieldStates() {
+      const startBox = document.getElementById('startFieldBox');
+      const endBox = document.getElementById('endFieldBox');
+      const startInput = document.getElementById('startDateInput');
+      const endInput = document.getElementById('endDateInput');
+      const errEl = document.getElementById('dateInputError');
+      const statusEl = document.getElementById('datePickStatus');
+      const resetBtn = document.getElementById('singleDayResetBtn');
+
+      const hasSelection = Boolean(state.selectedDateStr);
+      const startInvalid = Boolean(state.dateInputError && state.invalidDateField === 'start');
+      const endInvalid = Boolean(state.dateInputError && state.invalidDateField === 'end');
+      const startActive = !startInvalid && ((!hasSelection && document.activeElement !== endInput) || document.activeElement === startInput);
+      const endActive = !endInvalid && ((hasSelection && state.rangeStep === 'pick_end') || document.activeElement === endInput);
+
+      if (startBox) {
+        startBox.classList.toggle('is-invalid', startInvalid);
+        startBox.classList.toggle('is-active', startActive && !endActive);
+      }
+      if (endBox) {
+        endBox.classList.toggle('is-invalid', endInvalid);
+        endBox.classList.toggle('is-active', endActive);
+      }
+      if (startInput) {
+        startInput.setAttribute('aria-invalid', startInvalid ? 'true' : 'false');
+      }
+      if (endInput) {
+        endInput.setAttribute('aria-invalid', endInvalid ? 'true' : 'false');
+      }
+      if (errEl) {
+        if (state.dateInputError) {
+          errEl.textContent = t(state.dateInputError);
+          errEl.classList.remove('hidden');
+        } else {
+          errEl.textContent = '';
+          errEl.classList.add('hidden');
+        }
+      }
+      if (statusEl) {
+        if (hasSelection && state.rangeStep === 'pick_end' && !state.dateInputError) {
+          const selStartObj = parseISODate(state.selectedDateStr);
+          statusEl.textContent = t('rangeHintPickEnd', { start: formatSwissDateNumeric(selStartObj) });
+          statusEl.classList.remove('hidden');
+        } else {
+          statusEl.textContent = '';
+          statusEl.classList.add('hidden');
+        }
+      }
+      if (resetBtn) {
+        resetBtn.classList.toggle('hidden', !hasSelection || (state.selectedDateStr === state.endDateStr && state.rangeStep === 'pick_start'));
+      }
+    }
+
+    function syncDateInputsFromState(forceAll = false) {
+      const startInput = document.getElementById('startDateInput');
+      const endInput = document.getElementById('endDateInput');
+      const hasSelection = Boolean(state.selectedDateStr);
+      const startStr = hasSelection ? formatSwissDateNumeric(parseISODate(state.selectedDateStr)) : '';
+      const endStr = hasSelection
+        ? (state.rangeStep === 'pick_end' && state.endDateStr === state.selectedDateStr
+            ? ''
+            : formatSwissDateNumeric(parseISODate(state.endDateStr || state.selectedDateStr)))
+        : '';
+
+      if (startInput && (forceAll || (document.activeElement !== startInput && state.invalidDateField !== 'start'))) {
+        startInput.value = startStr;
+      }
+      if (endInput && (forceAll || (document.activeElement !== endInput && state.invalidDateField !== 'end'))) {
+        endInput.value = endStr;
+      }
+    }
+
+    function onDateFieldFocus(which) {
+      const input = document.getElementById(which === 'start' ? 'startDateInput' : 'endDateInput');
+      if (which === 'start') {
         state.rangeStep = 'pick_start';
-      } else {
+      } else if (state.selectedDateStr) {
         state.rangeStep = 'pick_end';
       }
       state.hoverDateStr = '';
+      renderDateFieldStates();
+      if (input && input.value) {
+        try { input.select(); } catch (e) {}
+      }
+    }
+
+    function onDateFieldKeydown(event, which) {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        commitDateInputs(which, true);
+      }
+    }
+
+    function onDateFieldInput(which, rawVal) {
+      const trimmed = String(rawVal || '').trim();
+      if (trimmed === '') {
+        commitDateInputs(which, false);
+        return;
+      }
+      if (trimmed.length === 10) {
+        commitDateInputs(which, false);
+      } else if (state.invalidDateField === which && state.dateInputError) {
+        setDateInputError(null, null);
+      }
+    }
+
+    function onDateFieldBlur(which) {
+      commitDateInputs(which, true);
+    }
+
+    function commitDateInputs(source, isCommit) {
+      const startInput = document.getElementById('startDateInput');
+      const endInput = document.getElementById('endDateInput');
+      if (!startInput || !endInput) return true;
+
+      const startRaw = startInput.value.trim();
+      const endRaw = endInput.value.trim();
+
+      if (!startRaw && !endRaw) {
+        state.selectedDateStr = '';
+        state.endDateStr = '';
+        state.rangeStep = 'pick_start';
+        state.hoverDateStr = '';
+        state.dateInputError = null;
+        state.invalidDateField = null;
+        syncVisitDaysFromRange();
+        syncVisitCountWithRange();
+        renderMonthCalendar();
+        renderVisitCountPanel();
+        updateBottomBarAndDossier();
+        return true;
+      }
+
+      if (!startRaw && endRaw) {
+        const endParsed = parseSwissDateInput(endRaw);
+        if (!endParsed) {
+          if (isCommit || endRaw.length >= 10) {
+            setDateInputError('dateErrFormat', 'end');
+            return false;
+          }
+          return true;
+        }
+        const endCheck = validateSingleSwissDate(endParsed);
+        if (!endCheck.ok) {
+          setDateInputError(endCheck.errorKey, 'end');
+          return false;
+        }
+        if (isCommit) endInput.value = endParsed.formatted;
+        if (isCommit || source === 'next') {
+          setDateInputError('dateErrNeedStart', 'start');
+          return false;
+        }
+        setDateInputError(null, null);
+        return true;
+      }
+
+      const startParsed = parseSwissDateInput(startRaw);
+      if (!startParsed) {
+        if (isCommit || startRaw.length >= 10) {
+          setDateInputError('dateErrFormat', 'start');
+          return false;
+        }
+        return true;
+      }
+      const startCheck = validateSingleSwissDate(startParsed);
+      if (!startCheck.ok) {
+        setDateInputError(startCheck.errorKey, 'start');
+        return false;
+      }
+      if (isCommit) {
+        startInput.value = startParsed.formatted;
+      }
+
+      if (!endRaw) {
+        state.selectedDateStr = startParsed.iso;
+        state.endDateStr = startParsed.iso;
+        state.rangeStep = 'pick_start';
+        state.hoverDateStr = '';
+        state.dateInputError = null;
+        state.invalidDateField = null;
+        if (source === 'start' || source === 'next') {
+          endInput.value = startParsed.formatted;
+        }
+        state.calendarYear = startParsed.date.getFullYear();
+        state.calendarMonth = startParsed.date.getMonth();
+        syncVisitDaysFromRange();
+        syncVisitCountWithRange();
+        renderMonthCalendar();
+        renderVisitCountPanel();
+        updateBottomBarAndDossier();
+        return true;
+      }
+
+      const endParsed = parseSwissDateInput(endRaw);
+      if (!endParsed) {
+        if (source === 'end' || isCommit || endRaw.length >= 10) {
+          setDateInputError('dateErrFormat', 'end');
+          return false;
+        }
+        return true;
+      }
+      const endCheck = validateSingleSwissDate(endParsed);
+      if (!endCheck.ok) {
+        setDateInputError(endCheck.errorKey, 'end');
+        return false;
+      }
+      if (endParsed.iso < startParsed.iso) {
+        setDateInputError('dateErrEndBeforeStart', 'end');
+        return false;
+      }
+      const diffDays = Math.round((endParsed.date - startParsed.date) / 86400000);
+      if (diffDays > 90) {
+        setDateInputError('dateErrMaxRange', 'end');
+        return false;
+      }
+
+      if (isCommit) {
+        startInput.value = startParsed.formatted;
+        endInput.value = endParsed.formatted;
+      }
+
+      state.selectedDateStr = startParsed.iso;
+      state.endDateStr = endParsed.iso;
+      state.rangeStep = 'pick_start';
+      state.hoverDateStr = '';
+      state.dateInputError = null;
+      state.invalidDateField = null;
+
+      const focusDate = source === 'end' ? endParsed.date : startParsed.date;
+      state.calendarYear = focusDate.getFullYear();
+      state.calendarMonth = focusDate.getMonth();
+
+      syncVisitDaysFromRange();
+      syncVisitCountWithRange();
       renderMonthCalendar();
+      renderVisitCountPanel();
+      updateBottomBarAndDossier();
+      return true;
     }
 
     function resetToSingleDay() {
@@ -2762,6 +3167,9 @@
       state.endDateStr = state.selectedDateStr;
       state.rangeStep = 'pick_start';
       state.hoverDateStr = '';
+      state.dateInputError = null;
+      state.invalidDateField = null;
+      syncDateInputsFromState(true);
       syncVisitDaysFromRange();
       syncVisitCountWithRange();
       renderMonthCalendar();
@@ -2792,6 +3200,9 @@
     }
 
     function selectDate(iso) {
+      state.dateInputError = null;
+      state.invalidDateField = null;
+
       if (!state.selectedDateStr || state.rangeStep === 'pick_start') {
         state.selectedDateStr = iso;
         state.endDateStr = iso;
@@ -2826,6 +3237,7 @@
       state.calendarYear = focusDate.getFullYear();
       state.calendarMonth = focusDate.getMonth();
 
+      syncDateInputsFromState(true);
       syncVisitDaysFromRange();
       syncVisitCountWithRange();
       renderMonthCalendar();
@@ -2872,53 +3284,12 @@
 
       const selStartObj = hasSelection ? parseISODate(state.selectedDateStr) : null;
       const selEndObj = hasSelection ? parseISODate(state.endDateStr || state.selectedDateStr) : null;
-      const startBoxBtn = document.getElementById('startBoxBtn');
-      const endBoxBtn = document.getElementById('endBoxBtn');
-      const startBoxVal = document.getElementById('startBoxValue');
-      const endBoxVal = document.getElementById('endBoxValue');
       const rangeInstr = document.getElementById('rangeInstructionText');
-      const resetBtn = document.getElementById('singleDayResetBtn');
-
-      if (startBoxVal) {
-        if (!hasSelection) {
-          startBoxVal.textContent = t('startDatePending');
-          startBoxVal.className = 'text-sm font-semibold text-slateMoss mt-0.5';
-        } else {
-          startBoxVal.textContent = formatSwissDate(selStartObj);
-          startBoxVal.className = 'text-sm font-bold text-timber mt-0.5';
-        }
-      }
-      if (endBoxVal) {
-        if (!hasSelection) {
-          endBoxVal.textContent = t('endDatePending');
-          endBoxVal.className = 'text-sm font-semibold text-slateMoss mt-0.5';
-        } else if (state.rangeStep === 'pick_end' && state.endDateStr === state.selectedDateStr && !isHoverPreview) {
-          endBoxVal.textContent = t('endDatePending');
-          endBoxVal.className = 'text-sm font-semibold text-pine mt-0.5';
-        } else {
-          const shownEndObj = isHoverPreview ? parseISODate(effectiveEndISO) : selEndObj;
-          endBoxVal.textContent = formatSwissDate(shownEndObj);
-          endBoxVal.className = 'text-sm font-bold text-timber mt-0.5';
-        }
-      }
-      if (startBoxBtn) {
-        startBoxBtn.className = (!hasSelection || state.rangeStep === 'pick_start')
-          ? 'p-2.5 sm:p-3 rounded-lg border-2 border-pine bg-sheet text-left transition'
-          : 'p-2.5 sm:p-3 rounded-lg border border-stoneRule bg-sheet hover:bg-tint/40 text-left transition';
-      }
-      if (endBoxBtn) {
-        endBoxBtn.className = (hasSelection && state.rangeStep === 'pick_end')
-          ? 'p-2.5 sm:p-3 rounded-lg border-2 border-pine bg-pineSoft/35 text-left transition'
-          : 'p-2.5 sm:p-3 rounded-lg border border-stoneRule bg-sheet hover:bg-tint/40 text-left transition';
-      }
       if (rangeInstr) {
-        rangeInstr.textContent = (hasSelection && state.rangeStep === 'pick_end')
-          ? t('rangeHintPickEnd', { start: formatSwissDate(selStartObj) })
-          : t('rangeHintIdle');
+        rangeInstr.textContent = t('rangeHintIdle');
       }
-      if (resetBtn) {
-        resetBtn.classList.toggle('hidden', !hasSelection || (state.selectedDateStr === state.endDateStr && state.rangeStep === 'pick_start'));
-      }
+      syncDateInputsFromState(false);
+      renderDateFieldStates();
 
       const firstOfMonth = new Date(year, month, 1);
       const daysInMonth = new Date(year, month + 1, 0).getDate();
@@ -3334,8 +3705,17 @@
       if (state.step === 1) {
         goToStep(2);
       } else if (state.step === 2) {
+        const datesValid = commitDateInputs('next', true);
+        if (!datesValid || state.dateInputError) {
+          showToast(t(state.dateInputError || 'dateErrFormat'));
+          const badInput = document.getElementById(state.invalidDateField === 'end' ? 'endDateInput' : 'startDateInput');
+          if (badInput) badInput.focus();
+          return;
+        }
         if (!state.selectedDateStr) {
           showToast(t('toastSelectDateFirst'));
+          const startInput = document.getElementById('startDateInput');
+          if (startInput) startInput.focus();
           return;
         }
         goToStep(3);
@@ -3789,6 +4169,12 @@
       state.endDateStr = '';
       state.rangeStep = 'pick_start';
       state.hoverDateStr = '';
+      state.dateInputError = null;
+      state.invalidDateField = null;
+      const startInput = document.getElementById('startDateInput');
+      const endInput = document.getElementById('endDateInput');
+      if (startInput) startInput.value = '';
+      if (endInput) endInput.value = '';
       state.visitCount = 1;
       state.visitPreset = '1x';
       state.maxReachedStep = 1;
