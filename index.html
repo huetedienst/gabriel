@@ -533,33 +533,36 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      padding: 11px 11px;
+      padding: 11px 12px;
       border-radius: 10px 10px 0 0;
       border-bottom: 1px solid rgba(207, 214, 200, 0.72);
       background-color: var(--sheet);
     }
     .service-card.is-active .service-card-header {
-      padding: 10px 10px;
+      padding: 10px 11px;
     }
     .service-card-title {
       font-weight: 700;
-      font-size: 0.84rem;
+      font-size: 0.94rem;
       line-height: 1.25;
       letter-spacing: -0.012em;
       color: var(--timber);
       min-width: 0;
     }
-    @media (min-width: 1200px) {
-      .service-card-title {
-        font-size: 0.86rem;
-      }
-    }
     @media (min-width: 768px) {
       .service-card-header {
+        container-type: inline-size;
+        padding: 10px 9px;
+        gap: 5px;
         min-height: 46px;
       }
       .service-card.is-active .service-card-header {
+        padding: 9px 8px;
         min-height: 45px;
+      }
+      .service-card-title {
+        font-size: 0.8125rem;
+        font-size: clamp(0.71rem, 6.8cqi, 0.86rem);
       }
       @supports (grid-template-rows: subgrid) {
         #serviceList {
