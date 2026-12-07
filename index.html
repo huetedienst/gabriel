@@ -1301,15 +1301,15 @@
             <!-- Real Honeypot Field for Web3Forms Spam Protection -->
             <input type="checkbox" id="botcheck" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off" />
 
-            <!-- Row 1: Name & Phone/WhatsApp -->
+            <!-- Row 1: Name & Phone/Mobile -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="clientName" data-i18n="labelName" class="block text-sm font-bold text-timber mb-1.5">Vor- und Nachname *</label>
-                <input type="text" id="clientName" name="name" required autocomplete="name" aria-describedby="err_clientName" onblur="onFormFieldBlur('clientName')" oninput="onFormFieldInput('clientName')" data-i18n-placeholder="phName" placeholder="z. B. Anna &amp; Reto Odermatt" class="w-full px-3.5 py-2.5 rounded-lg border border-stoneRule bg-sheet focus:border-pine text-sm text-timber placeholder:text-slateMoss/65" />
+                <input type="text" id="clientName" name="name" required autocomplete="name" aria-describedby="err_clientName" onblur="onFormFieldBlur('clientName')" oninput="onFormFieldInput('clientName')" data-i18n-placeholder="phName" placeholder="z. B. Ida Durrer" class="w-full px-3.5 py-2.5 rounded-lg border border-stoneRule bg-sheet focus:border-pine text-sm text-timber placeholder:text-slateMoss/65" />
                 <p id="err_clientName" class="field-error-msg hidden" role="alert"></p>
               </div>
               <div>
-                <label for="clientPhone" data-i18n="labelPhone" class="block text-sm font-bold text-timber mb-1.5">Telefon / WhatsApp *</label>
+                <label for="clientPhone" data-i18n="labelPhone" class="block text-sm font-bold text-timber mb-1.5">Telefon / Handy *</label>
                 <input type="tel" id="clientPhone" name="telefon" required autocomplete="tel" aria-describedby="err_clientPhone" onblur="onFormFieldBlur('clientPhone')" oninput="onFormFieldInput('clientPhone')" data-i18n-placeholder="phPhone" placeholder="z. B. 079 123 45 67" class="w-full px-3.5 py-2.5 rounded-lg border border-stoneRule bg-sheet focus:border-pine text-sm text-timber tabular placeholder:text-slateMoss/65" />
                 <p id="err_clientPhone" class="field-error-msg hidden" role="alert"></p>
               </div>
@@ -1751,8 +1751,8 @@
         changeBtn: 'Ändern',
 
         labelName: 'Vor- und Nachname *',
-        phName: 'z. B. Anna & Reto Odermatt',
-        labelPhone: 'Telefon / WhatsApp *',
+        phName: 'z. B. Ida Durrer',
+        labelPhone: 'Telefon / Handy *',
         phPhone: 'z. B. 079 123 45 67',
         labelEmail: 'E-Mail-Adresse *',
         phEmail: 'name@beispiel.ch',
@@ -1786,7 +1786,7 @@
         receiptBasePrice: 'Grundpreis',
         receiptTotalPrice: 'Richtpreis',
         receiptName: 'Name',
-        receiptPhone: 'Telefon / WhatsApp',
+        receiptPhone: 'Telefon / Handy',
         receiptEmail: 'E-Mail-Adresse',
         receiptLocation: 'PLZ & Ort',
         receiptPets: 'Tierart(en) & Anzahl',
@@ -1986,8 +1986,8 @@
         changeBtn: 'Edit',
 
         labelName: 'Full name *',
-        phName: 'e.g. Anna & Reto Odermatt',
-        labelPhone: 'Phone / WhatsApp *',
+        phName: 'e.g. Ida Durrer',
+        labelPhone: 'Phone / Mobile *',
         phPhone: 'e.g. 079 123 45 67',
         labelEmail: 'Email address *',
         phEmail: 'name@example.ch',
@@ -2021,7 +2021,7 @@
         receiptBasePrice: 'Base price',
         receiptTotalPrice: 'Estimated price',
         receiptName: 'Name',
-        receiptPhone: 'Phone / WhatsApp',
+        receiptPhone: 'Phone / Mobile',
         receiptEmail: 'Email address',
         receiptLocation: 'Postal code & town',
         receiptPets: 'Pet species & count',
