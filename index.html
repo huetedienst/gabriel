@@ -906,6 +906,18 @@
       font-weight: 600;
       line-height: 1.4;
     }
+    .field-invalid {
+      border-color: var(--russet) !important;
+      box-shadow: 0 0 0 1px var(--russet);
+      background-color: rgba(180, 76, 46, 0.04) !important;
+    }
+    .field-error-msg {
+      margin-top: 5px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      line-height: 1.38;
+      color: var(--russet);
+    }
     .visit-stepper {
       display: inline-flex;
       align-items: stretch;
@@ -1285,7 +1297,7 @@
             <button type="button" onclick="goToStep(2)" data-i18n="changeBtn" class="px-3 py-1.5 rounded-md border border-stoneRule bg-sheet hover:bg-tint text-pine font-semibold text-sm transition">Ändern</button>
           </div>
 
-          <form id="bookingForm" class="space-y-4" onsubmit="event.preventDefault(); submitBooking();">
+          <form id="bookingForm" novalidate class="space-y-4" onsubmit="event.preventDefault(); submitBooking();">
             <!-- Real Honeypot Field for Web3Forms Spam Protection -->
             <input type="checkbox" id="botcheck" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off" />
 
@@ -1293,23 +1305,27 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="clientName" data-i18n="labelName" class="block text-sm font-bold text-timber mb-1.5">Vor- und Nachname *</label>
-                <input type="text" id="clientName" name="name" required autocomplete="name" data-i18n-placeholder="phName" placeholder="z. B. Anna &amp; Reto Odermatt" class="w-full px-3.5 py-2.5 rounded-lg border border-stoneRule bg-sheet focus:border-pine text-sm text-timber placeholder:text-slateMoss/65" />
+                <input type="text" id="clientName" name="name" required autocomplete="name" aria-describedby="err_clientName" onblur="onFormFieldBlur('clientName')" oninput="onFormFieldInput('clientName')" data-i18n-placeholder="phName" placeholder="z. B. Anna &amp; Reto Odermatt" class="w-full px-3.5 py-2.5 rounded-lg border border-stoneRule bg-sheet focus:border-pine text-sm text-timber placeholder:text-slateMoss/65" />
+                <p id="err_clientName" class="field-error-msg hidden" role="alert"></p>
               </div>
               <div>
                 <label for="clientPhone" data-i18n="labelPhone" class="block text-sm font-bold text-timber mb-1.5">Telefon / WhatsApp *</label>
-                <input type="tel" id="clientPhone" name="telefon" required autocomplete="tel" data-i18n-placeholder="phPhone" placeholder="z. B. 079 123 45 67" class="w-full px-3.5 py-2.5 rounded-lg border border-stoneRule bg-sheet focus:border-pine text-sm text-timber tabular placeholder:text-slateMoss/65" />
+                <input type="tel" id="clientPhone" name="telefon" required autocomplete="tel" aria-describedby="err_clientPhone" onblur="onFormFieldBlur('clientPhone')" oninput="onFormFieldInput('clientPhone')" data-i18n-placeholder="phPhone" placeholder="z. B. 079 123 45 67" class="w-full px-3.5 py-2.5 rounded-lg border border-stoneRule bg-sheet focus:border-pine text-sm text-timber tabular placeholder:text-slateMoss/65" />
+                <p id="err_clientPhone" class="field-error-msg hidden" role="alert"></p>
               </div>
             </div>
 
             <!-- Row 2: Email & PLZ/Ort -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label for="clientEmail" data-i18n="labelEmail" class="block text-sm font-bold text-timber mb-1.5">E-Mail-Adresse (optional)</label>
-                <input type="email" id="clientEmail" name="email" autocomplete="email" data-i18n-placeholder="phEmail" placeholder="name@beispiel.ch" class="w-full px-3.5 py-2.5 rounded-lg border border-stoneRule bg-sheet focus:border-pine text-sm text-timber placeholder:text-slateMoss/65" />
+                <label for="clientEmail" data-i18n="labelEmail" class="block text-sm font-bold text-timber mb-1.5">E-Mail-Adresse *</label>
+                <input type="email" id="clientEmail" name="email" required autocomplete="email" aria-describedby="err_clientEmail" onblur="onFormFieldBlur('clientEmail')" oninput="onFormFieldInput('clientEmail')" data-i18n-placeholder="phEmail" placeholder="name@beispiel.ch" class="w-full px-3.5 py-2.5 rounded-lg border border-stoneRule bg-sheet focus:border-pine text-sm text-timber placeholder:text-slateMoss/65" />
+                <p id="err_clientEmail" class="field-error-msg hidden" role="alert"></p>
               </div>
               <div>
                 <label for="clientLocation" data-i18n="labelLocation" class="block text-sm font-bold text-timber mb-1.5">PLZ &amp; Ort *</label>
-                <input type="text" id="clientLocation" name="plz_ort" required autocomplete="off" data-i18n-placeholder="phLocation" placeholder="PLZ und Wohnort" class="w-full px-3.5 py-2.5 rounded-lg border border-stoneRule bg-sheet focus:border-pine text-sm text-timber placeholder:text-slateMoss/65" />
+                <input type="text" id="clientLocation" name="plz_ort" required autocomplete="off" aria-describedby="err_clientLocation" onblur="onFormFieldBlur('clientLocation')" oninput="onFormFieldInput('clientLocation')" data-i18n-placeholder="phLocation" placeholder="PLZ und Wohnort" class="w-full px-3.5 py-2.5 rounded-lg border border-stoneRule bg-sheet focus:border-pine text-sm text-timber placeholder:text-slateMoss/65" />
+                <p id="err_clientLocation" class="field-error-msg hidden" role="alert"></p>
               </div>
             </div>
 
@@ -1317,7 +1333,8 @@
             <div class="space-y-2.5">
               <div>
                 <label for="petDetails" data-i18n="labelPets" class="block text-sm font-bold text-timber mb-1.5">Tierart(en) &amp; Anzahl *</label>
-                <input type="text" id="petDetails" name="tiere" required autocomplete="off" data-i18n-placeholder="phPets" placeholder="z. B. 2 Katzen, 1 Hund, 2 Pferde" class="w-full px-3.5 py-2.5 rounded-lg border border-stoneRule bg-sheet focus:border-pine text-sm text-timber placeholder:text-slateMoss/65 transition" />
+                <input type="text" id="petDetails" name="tiere" required autocomplete="off" aria-describedby="err_petDetails" onblur="onFormFieldBlur('petDetails')" oninput="onFormFieldInput('petDetails')" data-i18n-placeholder="phPets" placeholder="z. B. 2 Katzen, 1 Hund, 2 Pferde" class="w-full px-3.5 py-2.5 rounded-lg border border-stoneRule bg-sheet focus:border-pine text-sm text-timber placeholder:text-slateMoss/65 transition" />
+                <p id="err_petDetails" class="field-error-msg hidden" role="alert"></p>
               </div>
               <label class="inline-flex items-center gap-2.5 text-sm text-slateMoss cursor-pointer select-none">
                 <input type="checkbox" id="noPetsCheckbox" onchange="toggleNoPetsMode()" class="accent-[#1E3729] w-4 h-4 rounded flex-shrink-0" />
@@ -1328,15 +1345,19 @@
             <!-- Row 4: Tasks & Routine -->
             <div>
               <label for="careNotes" data-i18n="labelNotes" class="block text-sm font-bold text-timber mb-1.5">Aufgaben &amp; Ablauf *</label>
-              <textarea id="careNotes" name="aufgaben_ablauf" rows="5" required data-i18n-placeholder="phNotes" placeholder="Bitte beschreiben Sie den Einsatz kurz stichwortartig (z. B. Füttern, Ausmisten, Pflanzen giessen &amp; ernten, Medikamente, gewünschte Tages- oder Fixzeiten)." class="w-full px-3.5 py-2.5 rounded-lg border border-stoneRule bg-sheet focus:border-pine text-sm text-timber placeholder:text-slateMoss/65 leading-relaxed"></textarea>
+              <textarea id="careNotes" name="aufgaben_ablauf" rows="5" required aria-describedby="err_careNotes" onblur="onFormFieldBlur('careNotes')" oninput="onFormFieldInput('careNotes')" data-i18n-placeholder="phNotes" placeholder="Bitte beschreiben Sie den Einsatz kurz stichwortartig (z. B. Füttern, Ausmisten, Pflanzen giessen &amp; ernten, Medikamente, gewünschte Tages- oder Fixzeiten)." class="w-full px-3.5 py-2.5 rounded-lg border border-stoneRule bg-sheet focus:border-pine text-sm text-timber placeholder:text-slateMoss/65 leading-relaxed"></textarea>
+              <p id="err_careNotes" class="field-error-msg hidden" role="alert"></p>
             </div>
 
-            <label class="flex items-start gap-3 p-3.5 rounded-lg bg-ground/65 border border-stoneRule cursor-pointer">
-              <input type="checkbox" id="ndsgConsent" required class="mt-0.5 accent-[#1E3729] w-4 h-4 rounded flex-shrink-0" />
-              <span data-i18n-html="ndsgConsent" class="text-sm text-slateMoss leading-relaxed">
-                Ich stimme zu, dass meine Angaben gemäss Schweizer Datenschutzgesetz (nDSG) zur Terminprüfung und Kontaktaufnahme durch <strong class="text-timber">Hütedienst Gabriel</strong> verwendet werden. *
-              </span>
-            </label>
+            <div>
+              <label id="ndsgConsentBox" class="flex items-start gap-3 p-3.5 rounded-lg bg-ground/65 border border-stoneRule cursor-pointer transition">
+                <input type="checkbox" id="ndsgConsent" required aria-describedby="err_ndsgConsent" onchange="onFormFieldInput('ndsgConsent')" class="mt-0.5 accent-[#1E3729] w-4 h-4 rounded flex-shrink-0" />
+                <span data-i18n-html="ndsgConsent" class="text-sm text-slateMoss leading-relaxed">
+                  Ich stimme zu, dass meine Angaben gemäss Schweizer Datenschutzgesetz (nDSG) zur Terminprüfung und Kontaktaufnahme durch <strong class="text-timber">Hütedienst Gabriel</strong> verwendet werden. *
+                </span>
+              </label>
+              <p id="err_ndsgConsent" class="field-error-msg hidden" role="alert"></p>
+            </div>
 
             <div id="submitErrorBox" role="alert" class="submit-error-box hidden"></div>
 
@@ -1733,7 +1754,7 @@
         phName: 'z. B. Anna & Reto Odermatt',
         labelPhone: 'Telefon / WhatsApp *',
         phPhone: 'z. B. 079 123 45 67',
-        labelEmail: 'E-Mail-Adresse (optional)',
+        labelEmail: 'E-Mail-Adresse *',
         phEmail: 'name@beispiel.ch',
         labelLocation: 'PLZ & Ort *',
         phLocation: 'PLZ und Wohnort',
@@ -1743,6 +1764,16 @@
         labelNotes: 'Aufgaben & Ablauf *',
         phNotes: 'Bitte beschreiben Sie den Einsatz kurz stichwortartig (z. B. Füttern, Ausmisten, Pflanzen giessen & ernten, Medikamente, gewünschte Tages- oder Fixzeiten).',
         ndsgConsent: 'Ich stimme zu, dass meine Angaben gemäss Schweizer Datenschutzgesetz (nDSG) zur Terminprüfung und Kontaktaufnahme durch <strong class="text-timber">Hütedienst Gabriel</strong> verwendet werden. *',
+        errNameEmpty: 'Bitte geben Sie Ihren Vor- und Nachnamen ein.',
+        errPhoneEmpty: 'Bitte geben Sie Ihre Telefonnummer ein.',
+        errPhoneDoubleZero: 'Meinten Sie eine Schweizer Nummer mit einer einzelnen 0 (z. B. 079 123 45 67)? Für Auslandsnummern fehlen Ziffern.',
+        errPhoneInvalid: 'Bitte geben Sie eine gültige Telefonnummer ein (Schweiz: 10 Ziffern, z. B. 079 123 45 67; Ausland mit + oder 00).',
+        errEmailEmpty: 'Bitte geben Sie Ihre E-Mail-Adresse ein.',
+        errEmailInvalid: 'Bitte geben Sie eine gültige E-Mail-Adresse ein (z. B. name@beispiel.ch).',
+        errLocationEmpty: 'Bitte geben Sie PLZ und Ort ein.',
+        errPetsEmpty: 'Bitte geben Sie Tierart(en) und Anzahl ein (oder «Keine Tiere» anwählen).',
+        errNotesEmpty: 'Bitte beschreiben Sie kurz die gewünschten Aufgaben und den Ablauf.',
+        errConsentRequired: 'Bitte bestätigen Sie die Zustimmung zum Datenschutz.',
 
         submitErrorBefore: 'Ihre Anfrage konnte leider nicht gesendet werden. Bitte versuchen Sie es noch einmal oder nehmen Sie direkt über ',
         submitErrorAfter: ' Kontakt mit mir auf. Ihre Angaben bleiben hier erhalten.',
@@ -1958,7 +1989,7 @@
         phName: 'e.g. Anna & Reto Odermatt',
         labelPhone: 'Phone / WhatsApp *',
         phPhone: 'e.g. 079 123 45 67',
-        labelEmail: 'Email address (optional)',
+        labelEmail: 'Email address *',
         phEmail: 'name@example.ch',
         labelLocation: 'Postal code & town *',
         phLocation: 'Postal code and town',
@@ -1968,6 +1999,16 @@
         labelNotes: 'Tasks & routine *',
         phNotes: 'Please briefly describe the visit in bullet points (e.g. feeding, mucking out, watering & harvesting plants, medication, preferred times of day or fixed times).',
         ndsgConsent: 'I agree that my details may be used by <strong class="text-timber">Hütedienst Gabriel</strong> in accordance with the Swiss Federal Act on Data Protection (FADP) to review availability and contact me. *',
+        errNameEmpty: 'Please enter your full name.',
+        errPhoneEmpty: 'Please enter your phone number.',
+        errPhoneDoubleZero: 'Did you mean a Swiss number starting with a single 0 (e.g. 079 123 45 67)? Digits are missing for an international number.',
+        errPhoneInvalid: 'Please enter a valid phone number (Switzerland: 10 digits, e.g. 079 123 45 67; international with + or 00).',
+        errEmailEmpty: 'Please enter your email address.',
+        errEmailInvalid: 'Please enter a valid email address (e.g. name@example.ch).',
+        errLocationEmpty: 'Please enter your postal code and town.',
+        errPetsEmpty: 'Please enter pet species and count (or select "No pets").',
+        errNotesEmpty: 'Please briefly describe the tasks and routine.',
+        errConsentRequired: 'Please confirm your privacy consent.',
 
         submitErrorBefore: 'Unfortunately, your inquiry could not be sent. Please try again or contact me directly via ',
         submitErrorAfter: '. Your entries have been kept.',
@@ -2168,6 +2209,7 @@
       mobileDrawerOpen: false,
       isSubmitting: false,
       submitErrorVisible: false,
+      formErrors: {},
       selectedServiceId: 'group_a',
       selectedZoneId: 'included',
       visitCount: 1,
@@ -2501,6 +2543,7 @@
       if (state.submitErrorVisible) {
         renderSubmitErrorBox();
       }
+      refreshActiveFormErrors();
 
       updateStepHeader();
       renderStep1();
@@ -3656,6 +3699,7 @@
       input.classList.toggle('input-disabled', checked);
       if (checked) {
         input.value = '';
+        clearFieldError('petDetails');
       }
     }
 
@@ -3798,11 +3842,6 @@
         }
         goToStep(3);
       } else if (state.step === 3) {
-        const form = document.getElementById('bookingForm');
-        if (!form.checkValidity()) {
-          form.reportValidity();
-          return;
-        }
         submitBooking();
       }
     }
@@ -4034,6 +4073,210 @@
       updateBottomBarAndDossier();
     }
 
+    const STEP3_FIELD_ORDER = [
+      'clientName',
+      'clientPhone',
+      'clientEmail',
+      'clientLocation',
+      'petDetails',
+      'careNotes',
+      'ndsgConsent'
+    ];
+
+    function validatePhoneValue(raw) {
+      const trimmed = String(raw || '').trim();
+      if (!trimmed) {
+        return { ok: false, errorKey: 'errPhoneEmpty' };
+      }
+      // Strip allowed separators: spaces, hyphens, dots, slashes, parentheses
+      const cleaned = trimmed.replace(/[\s\-./()]+/g, '');
+      // Reject letters or any other special characters (only optional single leading + and digits)
+      if (!/^\+?\d+$/.test(cleaned)) {
+        return { ok: false, errorKey: 'errPhoneInvalid' };
+      }
+
+      // 1. Swiss international (+41 or 0041)
+      if (cleaned.startsWith('+41') || cleaned.startsWith('0041')) {
+        let rest = cleaned.startsWith('+41') ? cleaned.slice(3) : cleaned.slice(4);
+        if (rest.startsWith('0')) {
+          rest = rest.slice(1);
+        }
+        if (/^[1-9]\d{8}$/.test(rest)) {
+          return { ok: true };
+        }
+        return { ok: false, errorKey: 'errPhoneInvalid' };
+      }
+
+      // 2. Foreign international (+ or 00, excluding +41 / 0041)
+      if (cleaned.startsWith('+') || cleaned.startsWith('00')) {
+        const isDoubleZero = cleaned.startsWith('00');
+        const afterPrefix = isDoubleZero ? cleaned.slice(2) : cleaned.slice(1);
+        if (isDoubleZero && /^\d{9}$/.test(afterPrefix)) {
+          return { ok: false, errorKey: 'errPhoneDoubleZero' };
+        }
+        if (/^[1-9]\d{9,14}$/.test(afterPrefix)) {
+          return { ok: true };
+        }
+        return { ok: false, errorKey: 'errPhoneInvalid' };
+      }
+
+      // 3. Swiss national (starts with single 0, exact 10 digits, 2nd digit 1-9)
+      if (cleaned.startsWith('0')) {
+        if (/^0[1-9]\d{8}$/.test(cleaned)) {
+          return { ok: true };
+        }
+        return { ok: false, errorKey: 'errPhoneInvalid' };
+      }
+
+      return { ok: false, errorKey: 'errPhoneInvalid' };
+    }
+
+    function validateEmailValue(raw) {
+      const trimmed = String(raw || '').trim();
+      if (!trimmed) {
+        return { ok: false, errorKey: 'errEmailEmpty' };
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(trimmed)) {
+        return { ok: false, errorKey: 'errEmailInvalid' };
+      }
+      return { ok: true, normalized: trimmed };
+    }
+
+    function validateStep3Field(fieldId) {
+      const el = document.getElementById(fieldId);
+      if (!el) return { ok: true };
+
+      if (fieldId === 'clientName') {
+        return el.value.trim() ? { ok: true } : { ok: false, errorKey: 'errNameEmpty' };
+      }
+      if (fieldId === 'clientPhone') {
+        return validatePhoneValue(el.value);
+      }
+      if (fieldId === 'clientEmail') {
+        return validateEmailValue(el.value);
+      }
+      if (fieldId === 'clientLocation') {
+        return el.value.trim() ? { ok: true } : { ok: false, errorKey: 'errLocationEmpty' };
+      }
+      if (fieldId === 'petDetails') {
+        const noPets = Boolean(document.getElementById('noPetsCheckbox') && document.getElementById('noPetsCheckbox').checked);
+        if (noPets) return { ok: true };
+        return el.value.trim() ? { ok: true } : { ok: false, errorKey: 'errPetsEmpty' };
+      }
+      if (fieldId === 'careNotes') {
+        return el.value.trim() ? { ok: true } : { ok: false, errorKey: 'errNotesEmpty' };
+      }
+      if (fieldId === 'ndsgConsent') {
+        return el.checked ? { ok: true } : { ok: false, errorKey: 'errConsentRequired' };
+      }
+      return { ok: true };
+    }
+
+    function renderFieldError(fieldId) {
+      const el = document.getElementById(fieldId);
+      const errEl = document.getElementById(`err_${fieldId}`);
+      const errorKey = state.formErrors[fieldId] || null;
+      const isInvalid = Boolean(errorKey);
+
+      if (el) {
+        el.setAttribute('aria-invalid', isInvalid ? 'true' : 'false');
+        if (fieldId === 'ndsgConsent') {
+          const box = document.getElementById('ndsgConsentBox');
+          if (box) box.classList.toggle('field-invalid', isInvalid);
+        } else {
+          el.classList.toggle('field-invalid', isInvalid);
+        }
+      }
+      if (errEl) {
+        if (isInvalid) {
+          errEl.textContent = t(errorKey);
+          errEl.classList.remove('hidden');
+        } else {
+          errEl.textContent = '';
+          errEl.classList.add('hidden');
+        }
+      }
+    }
+
+    function clearFieldError(fieldId) {
+      if (state.formErrors[fieldId]) {
+        delete state.formErrors[fieldId];
+      }
+      renderFieldError(fieldId);
+    }
+
+    function clearAllFormErrors() {
+      state.formErrors = {};
+      STEP3_FIELD_ORDER.forEach(renderFieldError);
+    }
+
+    function refreshActiveFormErrors() {
+      STEP3_FIELD_ORDER.forEach(fieldId => {
+        if (state.formErrors[fieldId]) {
+          renderFieldError(fieldId);
+        }
+      });
+    }
+
+    function onFormFieldBlur(fieldId) {
+      if (fieldId === 'clientEmail') {
+        const emailEl = document.getElementById('clientEmail');
+        if (emailEl) emailEl.value = emailEl.value.trim();
+      }
+      const res = validateStep3Field(fieldId);
+      if (res.ok) {
+        delete state.formErrors[fieldId];
+      } else {
+        state.formErrors[fieldId] = res.errorKey;
+      }
+      renderFieldError(fieldId);
+    }
+
+    function onFormFieldInput(fieldId) {
+      if (!state.formErrors[fieldId]) return;
+      const res = validateStep3Field(fieldId);
+      if (res.ok) {
+        delete state.formErrors[fieldId];
+      } else {
+        state.formErrors[fieldId] = res.errorKey;
+      }
+      renderFieldError(fieldId);
+    }
+
+    function validateAllStep3Fields() {
+      const emailEl = document.getElementById('clientEmail');
+      if (emailEl) emailEl.value = emailEl.value.trim();
+
+      let firstInvalidId = null;
+      STEP3_FIELD_ORDER.forEach(fieldId => {
+        const res = validateStep3Field(fieldId);
+        if (res.ok) {
+          delete state.formErrors[fieldId];
+        } else {
+          state.formErrors[fieldId] = res.errorKey;
+          if (!firstInvalidId) firstInvalidId = fieldId;
+        }
+        renderFieldError(fieldId);
+      });
+
+      if (firstInvalidId) {
+        const target = document.getElementById(firstInvalidId);
+        if (target) {
+          const scrollTarget = firstInvalidId === 'ndsgConsent'
+            ? (document.getElementById('ndsgConsentBox') || target)
+            : target;
+          scrollTarget.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          try {
+            target.focus({ preventScroll: true });
+          } catch (e) {
+            target.focus();
+          }
+        }
+        return false;
+      }
+      return true;
+    }
+
     function buildWeb3FormsPayload(booking) {
       const serviceNameDE = I18N.de.services[booking.service.id].name;
       const zoneNameDE = I18N.de.zones[booking.zone.id].name;
@@ -4051,6 +4294,7 @@
 
       if (booking.clientEmail) {
         payload.email = booking.clientEmail;
+        payload.replyto = booking.clientEmail;
       }
 
       payload['Leistung'] = serviceNameDE;
@@ -4074,6 +4318,7 @@
 
     async function submitBooking() {
       if (state.isSubmitting) return;
+      if (!validateAllStep3Fields()) return;
 
       const service = getSelectedService();
       const zone = getSelectedZone();
@@ -4262,6 +4507,7 @@
 
       const form = document.getElementById('bookingForm');
       if (form) form.reset();
+      clearAllFormErrors();
       toggleNoPetsMode();
 
       syncVisitDaysFromRange();
