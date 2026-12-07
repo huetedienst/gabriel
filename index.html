@@ -1106,10 +1106,10 @@
           <div class="p-5 sm:px-6 bg-ground/45 space-y-3.5">
             <div class="flex flex-wrap items-start justify-between gap-2.5">
               <div>
-                <h3 data-i18n="rangeHeaderTitle" class="text-base font-bold text-timber">Zeitraum wählen (Von – Bis)</h3>
+                <h3 data-i18n="rangeHeaderTitle" class="text-base font-bold text-timber">Zeitraum wählen</h3>
                 <p id="rangeInstructionText" data-i18n="rangeHintIdle" class="text-sm text-slateMoss mt-1 leading-relaxed">Start- und Enddatum eintippen oder im Kalender wählen (1. Klick = Start, 2. Klick = Ende).</p>
               </div>
-              <button id="singleDayResetBtn" type="button" onclick="resetToSingleDay()" data-i18n="singleDayBtn" class="hidden px-3 py-1.5 rounded-lg border border-stoneRule bg-sheet hover:bg-tint text-sm font-semibold text-timber transition flex-shrink-0">Nur 1 Tag</button>
+              <button id="singleDayResetBtn" type="button" onmousedown="event.preventDefault()" onclick="resetToSingleDay()" data-i18n="singleDayBtn" class="hidden px-3 py-1.5 rounded-lg border border-stoneRule bg-sheet hover:bg-tint text-sm font-semibold text-timber transition flex-shrink-0">Nur 1 Tag</button>
             </div>
 
             <!-- Manual Swiss-Format Start & End Date Fields (Bidirectionally Synced with Calendar) -->
@@ -1119,9 +1119,8 @@
                 <input
                   id="startDateInput"
                   type="text"
-                  inputmode="numeric"
                   autocomplete="off"
-                  maxlength="10"
+                  maxlength="14"
                   data-i18n-placeholder="dateInputPlaceholder"
                   placeholder="TT.MM.JJJJ"
                   onfocus="onDateFieldFocus('start')"
@@ -1136,9 +1135,8 @@
                 <input
                   id="endDateInput"
                   type="text"
-                  inputmode="numeric"
                   autocomplete="off"
-                  maxlength="10"
+                  maxlength="14"
                   data-i18n-placeholder="dateInputPlaceholder"
                   placeholder="TT.MM.JJJJ"
                   onfocus="onDateFieldFocus('end')"
@@ -1165,14 +1163,14 @@
               <div class="flex items-center justify-between gap-2 mb-4">
                 <span id="monthLabel" class="font-display font-bold text-lg text-timber cal-month-label">Dezember 2026</span>
                 <div class="flex items-center gap-1.5 flex-shrink-0">
-                  <button id="prevMonthBtn" type="button" onclick="shiftMonth(-1)" aria-label="Vorheriger Monat" class="cal-nav-btn rounded-lg border border-stoneRule hover:bg-tint disabled:opacity-35 disabled:cursor-not-allowed text-sm font-semibold text-timber transition">
+                  <button id="prevMonthBtn" type="button" onmousedown="event.preventDefault()" onclick="shiftMonth(-1)" aria-label="Vorheriger Monat" class="cal-nav-btn rounded-lg border border-stoneRule hover:bg-tint disabled:opacity-35 disabled:cursor-not-allowed text-sm font-semibold text-timber transition">
                     <span class="cal-nav-mobile-arrow" aria-hidden="true">‹</span>
                     <span class="cal-nav-desktop-only">
                       <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
                       <span data-i18n="prevMonth">Vorheriger</span>
                     </span>
                   </button>
-                  <button id="nextMonthBtn" type="button" onclick="shiftMonth(1)" aria-label="Nächster Monat" class="cal-nav-btn rounded-lg border border-stoneRule hover:bg-tint text-sm font-semibold text-timber transition">
+                  <button id="nextMonthBtn" type="button" onmousedown="event.preventDefault()" onclick="shiftMonth(1)" aria-label="Nächster Monat" class="cal-nav-btn rounded-lg border border-stoneRule hover:bg-tint text-sm font-semibold text-timber transition">
                     <span class="cal-nav-mobile-arrow" aria-hidden="true">›</span>
                     <span class="cal-nav-desktop-only">
                       <span data-i18n="nextMonth">Nächster</span>
@@ -1668,14 +1666,14 @@
         zonesHeading: 'Wo findet der Einsatz statt?',
         zonesSubheading: 'Wählen Sie Ihr Gebiet – allfällige Fahrtspesen gelten pro Besuch.',
 
-        rangeHeaderTitle: 'Zeitraum wählen (Von – Bis)',
+        rangeHeaderTitle: 'Zeitraum wählen',
         rangeHintIdle: 'Start- und Enddatum eintippen oder im Kalender wählen (1. Klick = Start, 2. Klick = Ende).',
-        rangeHintPickEnd: 'Startdatum {start} gewählt – bitte jetzt das Enddatum wählen (für 1 Tag dasselbe Datum klicken).',
+        rangeHintPickEnd: 'Startdatum {start} gewählt – bitte jetzt das Enddatum eintippen oder im Kalender wählen (für 1 Tag dasselbe Datum).',
         startDateLabel: 'Von (Startdatum)',
         endDateLabel: 'Bis (Enddatum)',
         dateInputPlaceholder: 'TT.MM.JJJJ',
         nonConsecutiveHint: 'Für einzelne, nicht zusammenhängende Tage nutzen Sie bitte das Nachrichtenfeld.',
-        dateErrFormat: 'Bitte ein gültiges Datum im Format TT.MM.JJJJ eingeben (z. B. 14.07.2027).',
+        dateErrFormat: 'Bitte ein gültiges Datum eingeben (z. B. 14.07.2027 oder 12.2.27).',
         dateErrPast: 'Das Datum darf nicht in der Vergangenheit liegen.',
         dateErrEndBeforeStart: 'Das Enddatum darf nicht vor dem Startdatum liegen.',
         dateErrBlocked: 'Dieser Tag ist leider gesperrt – bitte wählen Sie ein anderes Datum.',
@@ -1893,14 +1891,14 @@
         zonesHeading: 'Where will the service take place?',
         zonesSubheading: 'Choose your area – any travel fees apply per visit.',
 
-        rangeHeaderTitle: 'Choose period (From – Until)',
+        rangeHeaderTitle: 'Choose period',
         rangeHintIdle: 'Type start and end dates or pick on the calendar (1st click = start, 2nd click = end).',
-        rangeHintPickEnd: 'Start date {start} selected – now choose the end date (click the same date for 1 day).',
+        rangeHintPickEnd: 'Start date {start} selected – now type the end date or pick on the calendar (same date for 1 day).',
         startDateLabel: 'From (Start date)',
         endDateLabel: 'Until (End date)',
         dateInputPlaceholder: 'DD.MM.YYYY',
         nonConsecutiveHint: 'For individual, non-consecutive days, please use the message field.',
-        dateErrFormat: 'Please enter a valid date in DD.MM.YYYY format (e.g. 14.07.2027).',
+        dateErrFormat: 'Please enter a valid date (e.g. 14.07.2027 or 12.2.27).',
         dateErrPast: 'The date cannot be in the past.',
         dateErrEndBeforeStart: 'The end date cannot be earlier than the start date.',
         dateErrBlocked: 'This day is unavailable – please choose another date.',
@@ -2157,8 +2155,12 @@
       visitDays: 0,
       calendarYear: new Date().getFullYear(),
       calendarMonth: new Date().getMonth(),
-      selectedDateStr: '',
-      endDateStr: '',
+      startDate: '',
+      endDate: '',
+      get selectedDateStr() { return this.startDate; },
+      set selectedDateStr(v) { this.startDate = v; },
+      get endDateStr() { return this.endDate; },
+      set endDateStr(v) { this.endDate = v; },
       hoverDateStr: '',
       rangeStep: 'pick_start',
       dateInputError: null,
@@ -2887,20 +2889,24 @@
       }
     }
 
+    let suppressDateBlur = false;
+
     function parseSwissDateInput(raw) {
       const cleaned = String(raw || '').trim();
-      const match = cleaned.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+      const match = cleaned.match(/^(\d{1,2})\s*[.\/\s]\s*(\d{1,2})\s*[.\/\s]\s*(\d{2}|\d{4})$/);
       if (!match) return null;
       const day = parseInt(match[1], 10);
       const month = parseInt(match[2], 10);
-      const year = parseInt(match[3], 10);
+      const rawYear = match[3];
+      const year = rawYear.length === 2 ? 2000 + parseInt(rawYear, 10) : parseInt(rawYear, 10);
       if (month < 1 || month > 12 || day < 1 || day > 31 || year < 2000 || year > 2100) return null;
       const d = new Date(year, month - 1, day);
       if (d.getFullYear() !== year || d.getMonth() !== month - 1 || d.getDate() !== day) return null;
       return {
         date: d,
         iso: toISODate(d),
-        formatted: formatSwissDateNumeric(d)
+        formatted: formatSwissDateNumeric(d),
+        yearDigits: rawYear.length
       };
     }
 
@@ -2931,7 +2937,7 @@
       const statusEl = document.getElementById('datePickStatus');
       const resetBtn = document.getElementById('singleDayResetBtn');
 
-      const hasSelection = Boolean(state.selectedDateStr);
+      const hasSelection = Boolean(state.startDate);
       const startInvalid = Boolean(state.dateInputError && state.invalidDateField === 'start');
       const endInvalid = Boolean(state.dateInputError && state.invalidDateField === 'end');
       const startActive = !startInvalid && ((!hasSelection && document.activeElement !== endInput) || document.activeElement === startInput);
@@ -2962,7 +2968,7 @@
       }
       if (statusEl) {
         if (hasSelection && state.rangeStep === 'pick_end' && !state.dateInputError) {
-          const selStartObj = parseISODate(state.selectedDateStr);
+          const selStartObj = parseISODate(state.startDate);
           statusEl.textContent = t('rangeHintPickEnd', { start: formatSwissDateNumeric(selStartObj) });
           statusEl.classList.remove('hidden');
         } else {
@@ -2971,20 +2977,16 @@
         }
       }
       if (resetBtn) {
-        resetBtn.classList.toggle('hidden', !hasSelection || (state.selectedDateStr === state.endDateStr && state.rangeStep === 'pick_start'));
+        const isConfirmedSingle = hasSelection && state.endDate === state.startDate && state.rangeStep === 'pick_start';
+        resetBtn.classList.toggle('hidden', !hasSelection || isConfirmedSingle);
       }
     }
 
     function syncDateInputsFromState(forceAll = false) {
       const startInput = document.getElementById('startDateInput');
       const endInput = document.getElementById('endDateInput');
-      const hasSelection = Boolean(state.selectedDateStr);
-      const startStr = hasSelection ? formatSwissDateNumeric(parseISODate(state.selectedDateStr)) : '';
-      const endStr = hasSelection
-        ? (state.rangeStep === 'pick_end' && state.endDateStr === state.selectedDateStr
-            ? ''
-            : formatSwissDateNumeric(parseISODate(state.endDateStr || state.selectedDateStr)))
-        : '';
+      const startStr = state.startDate ? formatSwissDateNumeric(parseISODate(state.startDate)) : '';
+      const endStr = state.endDate ? formatSwissDateNumeric(parseISODate(state.endDate)) : '';
 
       if (startInput && (forceAll || (document.activeElement !== startInput && state.invalidDateField !== 'start'))) {
         startInput.value = startStr;
@@ -2998,7 +3000,7 @@
       const input = document.getElementById(which === 'start' ? 'startDateInput' : 'endDateInput');
       if (which === 'start') {
         state.rangeStep = 'pick_start';
-      } else if (state.selectedDateStr) {
+      } else if (state.startDate) {
         state.rangeStep = 'pick_end';
       }
       state.hoverDateStr = '';
@@ -3021,7 +3023,8 @@
         commitDateInputs(which, false);
         return;
       }
-      if (trimmed.length === 10) {
+      const parsed = parseSwissDateInput(trimmed);
+      if (parsed) {
         commitDateInputs(which, false);
       } else if (state.invalidDateField === which && state.dateInputError) {
         setDateInputError(null, null);
@@ -3029,7 +3032,12 @@
     }
 
     function onDateFieldBlur(which) {
+      if (suppressDateBlur) return;
       commitDateInputs(which, true);
+    }
+
+    function onCalendarDayMouseDown(event) {
+      if (event) event.preventDefault();
     }
 
     function commitDateInputs(source, isCommit) {
@@ -3040,25 +3048,49 @@
       const startRaw = startInput.value.trim();
       const endRaw = endInput.value.trim();
 
+      const prevStart = state.startDate;
+      const prevEnd = state.endDate;
+      const prevYear = state.calendarYear;
+      const prevMonth = state.calendarMonth;
+
+      const applySyncedState = (forceCalendar = false) => {
+        const rangeChanged = state.startDate !== prevStart || state.endDate !== prevEnd;
+        const calChanged =
+          forceCalendar ||
+          rangeChanged ||
+          state.calendarYear !== prevYear ||
+          state.calendarMonth !== prevMonth;
+
+        if (rangeChanged) {
+          syncVisitDaysFromRange();
+          syncVisitCountWithRange();
+        }
+        if (calChanged) {
+          renderMonthCalendar();
+        } else {
+          renderDateFieldStates();
+        }
+        if (rangeChanged) {
+          renderVisitCountPanel();
+          updateBottomBarAndDossier();
+        }
+      };
+
       if (!startRaw && !endRaw) {
-        state.selectedDateStr = '';
-        state.endDateStr = '';
+        state.startDate = '';
+        state.endDate = '';
         state.rangeStep = 'pick_start';
         state.hoverDateStr = '';
         state.dateInputError = null;
         state.invalidDateField = null;
-        syncVisitDaysFromRange();
-        syncVisitCountWithRange();
-        renderMonthCalendar();
-        renderVisitCountPanel();
-        updateBottomBarAndDossier();
+        applySyncedState(false);
         return true;
       }
 
       if (!startRaw && endRaw) {
         const endParsed = parseSwissDateInput(endRaw);
         if (!endParsed) {
-          if (isCommit || endRaw.length >= 10) {
+          if (isCommit) {
             setDateInputError('dateErrFormat', 'end');
             return false;
           }
@@ -3066,21 +3098,31 @@
         }
         const endCheck = validateSingleSwissDate(endParsed);
         if (!endCheck.ok) {
+          if (!isCommit && endCheck.errorKey === 'dateErrPast' && endParsed.yearDigits === 2) {
+            return true;
+          }
           setDateInputError(endCheck.errorKey, 'end');
           return false;
         }
         if (isCommit) endInput.value = endParsed.formatted;
+        state.startDate = '';
+        state.endDate = endParsed.iso;
+        state.rangeStep = 'pick_start';
+        state.calendarYear = endParsed.date.getFullYear();
+        state.calendarMonth = endParsed.date.getMonth();
         if (isCommit || source === 'next') {
           setDateInputError('dateErrNeedStart', 'start');
           return false;
         }
-        setDateInputError(null, null);
+        state.dateInputError = null;
+        state.invalidDateField = null;
+        applySyncedState(false);
         return true;
       }
 
       const startParsed = parseSwissDateInput(startRaw);
       if (!startParsed) {
-        if (isCommit || startRaw.length >= 10) {
+        if (isCommit) {
           setDateInputError('dateErrFormat', 'start');
           return false;
         }
@@ -3088,6 +3130,9 @@
       }
       const startCheck = validateSingleSwissDate(startParsed);
       if (!startCheck.ok) {
+        if (!isCommit && startCheck.errorKey === 'dateErrPast' && startParsed.yearDigits === 2) {
+          return true;
+        }
         setDateInputError(startCheck.errorKey, 'start');
         return false;
       }
@@ -3096,28 +3141,28 @@
       }
 
       if (!endRaw) {
-        state.selectedDateStr = startParsed.iso;
-        state.endDateStr = startParsed.iso;
-        state.rangeStep = 'pick_start';
+        state.startDate = startParsed.iso;
         state.hoverDateStr = '';
         state.dateInputError = null;
         state.invalidDateField = null;
-        if (source === 'start' || source === 'next') {
-          endInput.value = startParsed.formatted;
-        }
         state.calendarYear = startParsed.date.getFullYear();
         state.calendarMonth = startParsed.date.getMonth();
-        syncVisitDaysFromRange();
-        syncVisitCountWithRange();
-        renderMonthCalendar();
-        renderVisitCountPanel();
-        updateBottomBarAndDossier();
+
+        if (source === 'next') {
+          state.endDate = startParsed.iso;
+          state.rangeStep = 'pick_start';
+          endInput.value = startParsed.formatted;
+        } else {
+          state.endDate = '';
+          state.rangeStep = 'pick_end';
+        }
+        applySyncedState(false);
         return true;
       }
 
       const endParsed = parseSwissDateInput(endRaw);
       if (!endParsed) {
-        if (source === 'end' || isCommit || endRaw.length >= 10) {
+        if (isCommit) {
           setDateInputError('dateErrFormat', 'end');
           return false;
         }
@@ -3125,6 +3170,9 @@
       }
       const endCheck = validateSingleSwissDate(endParsed);
       if (!endCheck.ok) {
+        if (!isCommit && endCheck.errorKey === 'dateErrPast' && endParsed.yearDigits === 2) {
+          return true;
+        }
         setDateInputError(endCheck.errorKey, 'end');
         return false;
       }
@@ -3143,8 +3191,8 @@
         endInput.value = endParsed.formatted;
       }
 
-      state.selectedDateStr = startParsed.iso;
-      state.endDateStr = endParsed.iso;
+      state.startDate = startParsed.iso;
+      state.endDate = endParsed.iso;
       state.rangeStep = 'pick_start';
       state.hoverDateStr = '';
       state.dateInputError = null;
@@ -3154,17 +3202,13 @@
       state.calendarYear = focusDate.getFullYear();
       state.calendarMonth = focusDate.getMonth();
 
-      syncVisitDaysFromRange();
-      syncVisitCountWithRange();
-      renderMonthCalendar();
-      renderVisitCountPanel();
-      updateBottomBarAndDossier();
+      applySyncedState(false);
       return true;
     }
 
     function resetToSingleDay() {
-      if (!state.selectedDateStr) return;
-      state.endDateStr = state.selectedDateStr;
+      if (!state.startDate) return;
+      state.endDate = state.startDate;
       state.rangeStep = 'pick_start';
       state.hoverDateStr = '';
       state.dateInputError = null;
@@ -3178,8 +3222,8 @@
     }
 
     function previewRangeEnd(iso) {
-      if (state.rangeStep !== 'pick_end' || !state.selectedDateStr) return;
-      if (iso < state.selectedDateStr) {
+      if (state.rangeStep !== 'pick_end' || !state.startDate) return;
+      if (iso < state.startDate) {
         if (state.hoverDateStr !== '') {
           state.hoverDateStr = '';
           renderMonthCalendar();
@@ -3203,19 +3247,19 @@
       state.dateInputError = null;
       state.invalidDateField = null;
 
-      if (!state.selectedDateStr || state.rangeStep === 'pick_start') {
-        state.selectedDateStr = iso;
-        state.endDateStr = iso;
+      if (!state.startDate || state.rangeStep === 'pick_start') {
+        state.startDate = iso;
+        state.endDate = '';
         state.rangeStep = 'pick_end';
         state.hoverDateStr = '';
       } else {
-        if (iso < state.selectedDateStr) {
-          state.selectedDateStr = iso;
-          state.endDateStr = iso;
+        if (iso < state.startDate) {
+          state.startDate = iso;
+          state.endDate = '';
           state.rangeStep = 'pick_end';
           state.hoverDateStr = '';
         } else {
-          const startObj = parseISODate(state.selectedDateStr);
+          const startObj = parseISODate(state.startDate);
           const candidateEnd = parseISODate(iso);
           const diffDays = Math.round((candidateEnd - startObj) / 86400000);
           if (diffDays > 90) {
@@ -3224,9 +3268,9 @@
             while (isDateBlocked(capped) && capped > startObj) {
               capped.setDate(capped.getDate() - 1);
             }
-            state.endDateStr = toISODate(capped);
+            state.endDate = toISODate(capped);
           } else {
-            state.endDateStr = iso;
+            state.endDate = iso;
           }
           state.rangeStep = 'pick_start';
           state.hoverDateStr = '';
@@ -3236,6 +3280,13 @@
       const focusDate = parseISODate(iso);
       state.calendarYear = focusDate.getFullYear();
       state.calendarMonth = focusDate.getMonth();
+
+      const activeEl = document.activeElement;
+      if (activeEl && (activeEl.id === 'startDateInput' || activeEl.id === 'endDateInput')) {
+        suppressDateBlur = true;
+        try { activeEl.blur(); } catch (e) {}
+        suppressDateBlur = false;
+      }
 
       syncDateInputsFromState(true);
       syncVisitDaysFromRange();
@@ -3354,10 +3405,12 @@
         }
 
         const hoverHandler = !isDisabled ? `onmouseenter="previewRangeEnd('${iso}')"` : '';
+        const mouseDownHandler = !isDisabled ? `onmousedown="onCalendarDayMouseDown(event)"` : '';
         const clickHandler = !isDisabled ? `onclick="selectDate('${iso}')"` : 'disabled';
 
         cells.push(`
           <button type="button"
+            ${mouseDownHandler}
             ${clickHandler}
             ${hoverHandler}
             aria-pressed="${isStart || (isEnd && !isHoverPreview)}"
