@@ -1013,9 +1013,31 @@
       align-items: flex-start;
       gap: 10px;
     }
+    .callback-hint {
+      margin: -8px auto 18px;
+      text-align: center;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      color: var(--slate-moss);
+    }
+    .callback-hint a {
+      color: var(--pine);
+      font-weight: 500;
+      text-decoration: underline;
+      text-decoration-color: rgba(30, 55, 41, 0.45);
+      text-underline-offset: 2px;
+      transition: text-decoration-color 0.15s ease, color 0.15s ease;
+    }
+    .callback-hint a:hover {
+      color: var(--pine-hover);
+      text-decoration-color: var(--pine);
+    }
     @media (min-width: 640px) {
       .visit-summary-wrap {
         padding: 16px 24px;
+      }
+      .callback-hint {
+        margin: -14px auto 22px;
       }
     }
   </style>
@@ -1067,7 +1089,11 @@
 
   <!-- MAIN WORKSPACE: ASYMMETRIC LEDGER SHEET + LIVE BUCHUNGSBLATT -->
   <main class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-1 flex-1 space-y-8">
-    <div id="workspaceGrid" class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-6 lg:gap-8 items-start">
+    <div>
+      <p id="callbackHint" data-i18n-html="callbackHintHtml" class="callback-hint">
+        Wünschen Sie zuerst einen Rückruf? Senden Sie mir Ihre Nummer an <a href="mailto:info@huetedienst-gabriel.ch?subject=R%C3%BCckrufwunsch">info@huetedienst-gabriel.ch</a>.
+      </p>
+      <div id="workspaceGrid" class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-6 lg:gap-8 items-start">
 
       <!-- LEFT COLUMN: INTERACTIVE BOOKING SHEET -->
       <div class="bg-sheet rounded-xl border border-stoneRule shadow-[0_2px_10px_rgba(35,30,24,0.04)] overflow-hidden">
@@ -1093,8 +1119,8 @@
 
           <div class="px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
             <div class="min-w-0">
-              <h2 id="stepTitle" class="font-display font-bold text-xl sm:text-2xl text-timber leading-snug">Welche Betreuung benötigen Sie?</h2>
-              <p id="stepSubtitle" class="text-sm text-slateMoss mt-0.5">Schritt 1 von 3</p>
+              <h2 id="stepTitle" class="font-display font-bold text-xl sm:text-2xl text-timber leading-snug">1. Angebot wählen</h2>
+              <p id="stepSubtitle" class="text-sm text-slateMoss mt-0.5 hidden"></p>
             </div>
           </div>
         </div>
@@ -1434,6 +1460,7 @@
         </div>
       </aside>
     </div>
+    </div>
 
     <!-- PERSONAL TRUST & PROCESS SECTION ("SO LÄUFT ES AB") -->
     <section aria-labelledby="trustSectionTitle" class="bg-sheet rounded-xl border border-stoneRule p-5 sm:p-7">
@@ -1662,7 +1689,8 @@
         stepNav2Short: 'Zeitraum',
         stepNav3Short: 'Kontakt',
 
-        step1Title: 'Welche Betreuung benötigen Sie?',
+        callbackHintHtml: 'Wünschen Sie zuerst einen Rückruf? Senden Sie mir Ihre Nummer an <a href="mailto:info@huetedienst-gabriel.ch?subject=R%C3%BCckrufwunsch">info@huetedienst-gabriel.ch</a>.',
+        step1Title: '1. Angebot wählen',
         step1Subtitle: 'Schritt 1 von 3',
         step2Title: 'In welchem Zeitraum benötigen Sie Unterstützung?',
         step2TitleOvernight: 'In welchem Zeitraum benötigen Sie Unterstützung?',
@@ -1896,7 +1924,8 @@
         stepNav2Short: 'Dates',
         stepNav3Short: 'Contact',
 
-        step1Title: 'What kind of care do you need?',
+        callbackHintHtml: 'Prefer a quick call back first? Send your number to <a href="mailto:info@huetedienst-gabriel.ch?subject=R%C3%BCckrufwunsch">info@huetedienst-gabriel.ch</a>.',
+        step1Title: '1. Choose service',
         step1Subtitle: 'Step 1 of 3',
         step2Title: 'During which period do you need support?',
         step2TitleOvernight: 'During which period do you need support?',
@@ -3761,8 +3790,8 @@
         desktopDossier.classList.remove('lg:hidden');
         workspaceGrid.className = 'grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-6 lg:gap-8 items-start';
         stepTitle.textContent = t('step1Title');
-        stepSubtitle.textContent = t('step1Subtitle');
-        stepSubtitle.classList.remove('hidden');
+        stepSubtitle.textContent = '';
+        stepSubtitle.classList.add('hidden');
       } else if (state.step === 2) {
         bottomBar.classList.remove('hidden');
         stepRail.classList.remove('hidden');
